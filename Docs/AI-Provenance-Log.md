@@ -24,4 +24,35 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Human Actions / Input:** Rejected creation of Resources folder (audio and images act as Ren'pY native resource folders), rejected gitattributes (LFS to be avoided). Modified renpy-standards to reflect this, and to add the prinicple of minimal edits to the standards. Modified file structure, added language support and distribution sections. GDD accepted as a template. 
 - **Validation Method:** Manual review of created paths and file contents; Ren'Py project still launches from existing `game/` core files.
 - **Final Approver:** Christopher B. Del Gesso
-- **Commit Hash**: *To be added by moddel following commit*
+- **Commit Hash**: 961b7614c67ccdd39ff553309128b20e17c2b3a0
+
+### 2026-03-15 - Cursor (Agent)
+
+- **Task Purpose:** Draft a GDD section that identifies mechanics required by the prototype GDD framework: explicit systems from the framework, implicit systems needed to support them, basic script descriptions (enumerations and functions), and script dependencies. No commit requested; log in provenance only.
+- **Input Materials Used:** `Docs/ThesisDraft.md` (framework: state model, rupture types, repair affordances, outcomes, interpretation engine, feedback policy, authoring strategy); `Docs/RelationshipRepairSystemSpecs.md` (architecture, core systems, data model, enums, cross-system flows, response cascades); existing `Docs/GDD.md`.
+- **AI Produced:** New section “Mechanics Required by the Prototype GDD Framework” in `Docs/GDD.md`: tables of explicit systems (State Machine, Event Mapper, Interpretation Engine, History/Pattern Tracker, Process Mode Tracker, Repair Affordance, Response Resolver, Narrative Gate Evaluator, Character Profile Store, Save/Load, Debug/Authoring) and implicit systems (game/narrative interface, scene/variant selection, content/archetype registry, rupture–repair compatibility, state derivation/outcome rules); outline of shared enums (RuptureType, RepairStrategy, OutcomeState, ProcessMode, InterpretationTag, state vector axes) and per-script responsibilities/functions; dependency summary and data-flow paragraph. Reference in GDD updated to `RelationshipRepairSystemSpecs.md` and `ThesisDraft.md`.
+- **Human Actions / Input:** Not yet committed; user requested no commit. Pending: human review and approval of GDD section and provenance entry.
+- **Validation Method:** Manual review of GDD against thesis draft and system spec; consistency of system names and flow with RelationshipRepairSystemSpecs §4–§7.
+- **Final Approver:** Christopher B. Del Gesso
+- **Commit Hash:** (none; not committed)
+
+### 2026-03-15 - Cursor (Agent) — GDD update from audit feedback
+
+- **Task Purpose:** Address audit feedback so the GDD captures full thesis design intent: fill top-level framing, add missing repair affordance, add feedback policy and scope/validation sections, tighten interpretation tags. Mark audit as user-provided feedback in provenance; add a new entry documenting this update.
+- **Input Materials Used:** User-provided audit summary (above); `Docs/GDD.md`; thesis design intent from `Docs/ThesisDraft.md`.
+- **AI Produced:** (1) **Overview:** Replaced placeholders with thesis-aligned summary (eudaimonic play, anti-optimization, stateful variation, non-restorative outcomes, authorability). (2) **Core pillars:** Four explicit pillars—repair over approval, interpretation over right answers, non-restorative outcomes valid, authorable stateful variation. (3) **Features:** Bullet list of relationship state model, rupture/repair taxonomy (including care/maintenance labor), interpretation layer, repair affordances and response resolution, narrative gating and scene variants, scope constraints. (4) **Care/maintenance labor:** Added to RepairStrategy enum (`care_maintenance_labor`) and to Repair Affordance System table and features. (5) **Interpretation tags:** InterpretationTag enum and Interpretation Engine table now explicitly name thesis tag families (voluntariness, perceived_accountability, congruence_with_prior_behavior, shared_reality_increase/decrease). (6) **Feedback policy:** New subsection specifying no visible meters/percentages/right-answer loops; permitted channels (tone, cooperation, scene availability, silence/friction, ending texture). (7) **Scope and authoring constraints:** New subsection (one or two relationships, mostly linear, bounded tags, persistent outcomes, reconverging scene families). (8) **Validation and instrumentation:** New subsection (evaluation dimensions: distinguish attempt vs outcome, legible non-restorative endings, reduced obvious optimization, manageable content; self-report + trace data). (9) **Provenance:** User-provided feedback audit entry and this update entry.
+- **Human Actions / Input:** User provided audit; requested feedback marked as user-provided (no review needed for that entry) and a new entry noting update details.
+- **Validation Method:** Cross-check GDD against audit checklist; ensure care_maintenance_labor, feedback policy, scope, validation, and tag families are present and aligned with thesis language.
+- **Final Approver:** N/A (draft; no review required for this entry)
+- **Commit Hash:** (none)
+
+### 2026-03-15 - Cursor (Agent) — GDD MVP section and provenance
+
+- **Task Purpose:** Add an MVP section to the GDD with a conceptual subsection (minimum conditions for thesis/framework) and a mechanical subsection left blank; add a provenance entry. End state is draft; no review needed for this entry.
+- **Input Materials Used:** User request; `Docs/GDD.md`; thesis/framework conditions implied by pillars and scope.
+- **AI Produced:** GDD: new section “MVP (minimum viable prototype)” with (1) **Conceptual:** seven conditions that must hold at minimum (repair not approval, interpretation in the loop, non-restorative outcomes legible, multi-axis state, feedback policy, bounded scope, authorability) and a closing sentence that the prototype does not minimally satisfy the thesis if any fail; (2) **Mechanical MVP:** placeholder “To be completed in the first development meeting.” Provenance: this entry.
+- **Human Actions / Input:** User requested MVP section (conceptual + mechanical blank), provenance entry, draft state, no review needed; verification = first development meeting; placeholder for hash.
+- **Validation Method:** Completing the GDD (including mechanical MVP) in the first development meeting. Commit hash when verified: [fill when GDD completed in first development meeting]
+- **Final Approver:** N/A (draft; no review required for this entry)
+- **Finalization Hash:** [To be filled in when GDD is finalized by human devs]
+- **Commit Hash:** [fill when verified]
