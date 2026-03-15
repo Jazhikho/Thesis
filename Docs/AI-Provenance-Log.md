@@ -34,7 +34,7 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Human Actions / Input:** Not yet committed; user requested no commit. Pending: human review and approval of GDD section and provenance entry.
 - **Validation Method:** Manual review of GDD against thesis draft and system spec; consistency of system names and flow with RelationshipRepairSystemSpecs §4–§7.
 - **Final Approver:** Christopher B. Del Gesso
-- **Commit Hash:** (none; not committed)
+- **Commit Hash:** abcfb0e5fc784609f492853c57d00f2216a4947c
 
 ### 2026-03-15 - Cursor (Agent) — GDD update from audit feedback
 
@@ -44,7 +44,7 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Human Actions / Input:** User provided audit; requested feedback marked as user-provided (no review needed for that entry) and a new entry noting update details.
 - **Validation Method:** Cross-check GDD against audit checklist; ensure care_maintenance_labor, feedback policy, scope, validation, and tag families are present and aligned with thesis language.
 - **Final Approver:** N/A (draft; no review required for this entry)
-- **Commit Hash:** (none)
+- **Commit Hash:** abcfb0e5fc784609f492853c57d00f2216a4947c
 
 ### 2026-03-15 - Cursor (Agent) — GDD MVP section and provenance
 
@@ -55,4 +55,14 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Validation Method:** Completing the GDD (including mechanical MVP) in the first development meeting. Commit hash when verified: [fill when GDD completed in first development meeting]
 - **Final Approver:** N/A (draft; no review required for this entry)
 - **Finalization Hash:** [To be filled in when GDD is finalized by human devs]
-- **Commit Hash:** [fill when verified]
+- **Commit Hash:** abcfb0e5fc784609f492853c57d00f2216a4947c
+
+### 2026-03-15 - Cursor (Agent) — GDD Ren'Py reframe and minimal-additions alignment
+
+- **Task Purpose:** Reframe GDD implementation for Ren'Py and minimal-additions discipline per user feedback: fix GDScript naming mismatch, collapse heavyweight “systems” into three buckets (native / small extensions / deferred), tighten taxonomy (rupture families, restitution optional, stable outcomes vs condition bands), add implementation rule to GDD and renpy-standards.
+- **Input Materials Used:** User-provided feedback (structural overbuilding, engine-agnostic framing, GDScript leftover; three-bucket recommendation; disrespect as modifier; restitution optional; outcome bands; implementation-rule phrasing); `Docs/GDD.md`; `.cursor/rules/renpy-standards.mdc`.
+- **AI Produced:** GDD: replaced Explicit/Implicit systems and per-script subsections with “Implementation rule (Ren'Py-native, minimal additions)” and “Implementation in three buckets” (1. Ren'Py-native: dialogue, menus, gating, scene variants, save/load as labels/variables/conditions; 2. Small extensions: relationship state object, event classification + interpretation helpers, profile/archetype table, response resolver; 3. Deferred: history compression, simulators/visualizers/trace viewers, separate registry/trackers). Design taxonomy: RuptureType MVP minimum + disrespect as modifier; RepairStrategy with restitution optional/case-dependent; stable outcomes vs runtime condition bands (healthy/strained); naming PascalCase/snake_case per Ren'Py. “How the pieces fit together” simplified to native flow + helpers. Ren'Py standards: new “Implementation discipline (minimal additions)” section with same rule.
+- **Human Actions / Input:** User supplied audit-style feedback; requested version and provenance update and doc-only commit.
+- **Validation Method:** Consistency with minimal-edits standard and Ren'Py-native framing; taxonomy aligned with thesis (four rupture families, optional betrayal/restitution, distinct endpoints).
+- **Final Approver:** (pending)
+- **Commit Hash:** (to be filled after commit)

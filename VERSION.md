@@ -1,5 +1,13 @@
 # Version history
 
+## 0.0.0.2
+
+- **docs:** GDD reframed for Ren'Py-native implementation; minimal-additions rule; provenance.
+  - Mechanics section: three buckets (Ren'Py-native, small extensions, deferred). Removed engine-agnostic/heavyweight “systems” framing; dialogue, gating, save/load as native + light helpers; relationship state object, event/interpretation helpers, profile table, response resolver as small Python layer; history compression, dev tools, separate trackers deferred.
+  - Design taxonomy: rupture MVP minimum (four families, betrayal optional); disrespect as severity/context modifier; restitution optional/case-dependent; stable outcomes vs runtime condition bands (healthy/strained); naming fixed to PascalCase/snake_case per Ren'Py.
+  - Implementation rule added to GDD and `.cursor/rules/renpy-standards.mdc`: native first, small helpers where needed, new subsystems only when necessary.
+  - AI-Provenance-Log: entry for GDD/standards revision (user feedback: structural overbuilding, GDScript mismatch).
+
 ## 0.0.0.1
 
 - **docs:** GDD mechanics section, MVP section, audit alignment, provenance entries.

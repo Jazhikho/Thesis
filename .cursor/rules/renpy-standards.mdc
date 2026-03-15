@@ -41,6 +41,9 @@ alwaysApply: false
 - Target ~10 callable labels or functions per file; split by route/chapter or responsibility when larger.
 - Keep screens and their styles together; colocate image definitions with the feature that uses them when it aids clarity.
 
+## Implementation discipline (minimal additions)
+- Use Ren'Py-native labels, menus, conditions, variables, and save behavior wherever possible. Add small Python helpers only where native script becomes repetitive or unclear. Build new subsystems only when neither native Ren'Py flow nor a modest extension can support the required mechanic without distortion.
+
 ## Engine-First Configuration
 - Use the Ren'Py launcher/game preferences for build and options where possible.
 - Prefer pre-existing systems and attempt to find solutions using what exists rather before extending the systems, and extend before creating new systems.

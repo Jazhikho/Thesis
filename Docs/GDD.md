@@ -28,108 +28,79 @@ The game uses a **mostly linear macro-structure** with **stateful relational var
 
 ## Mechanics Required by the Prototype GDD Framework
 
-This section identifies the systems, scripts, and dependencies required to implement the repair-centered relationship framework described in the thesis draft and specified in `RelationshipRepairSystemSpecs.md`. The prototype is a mostly linear narrative with stateful relational variation; mechanics support interpretation, trajectory, and non-restorative outcomes without a single approval meter.
+This section identifies how the repair-centered framework (thesis draft, `RelationshipRepairSystemSpecs.md`) is implemented in this project. The prototype is a mostly linear narrative with stateful relational variation; mechanics support interpretation, trajectory, and non-restorative outcomes without a single approval meter.
 
-### Explicit Systems (from the framework)
+### Implementation rule (Ren'Py-native, minimal additions)
 
-These systems are named and specified in the thesis framework and system spec:
+Use Ren'Py-native labels, menus, conditions, variables, and save behavior wherever possible. Add small Python helpers only where native script becomes repetitive or unclear. Build new subsystems only when neither native Ren'Py flow nor a modest extension can support the required thesis mechanic without distortion.
 
-| System | Purpose |
-|--------|--------|
-| **Relationship State Machine** | Owns and updates runtime state per relationship: state vector (trust, warmth, boundary respect, motive intelligibility, shared reality), rupture/repair history, current outcome state, process mode, trust ceiling, probation, repair fatigue. Applies interpreted rupture/repair effects; derives stable outcome state; exposes queries to narrative. |
-| **Event Mapper** | Maps game-layer actions to rupture or repair categories with base severity/quality and context (voluntariness, cost, affected relationships). Outputs closed categorical types, not one-off events. |
-| **Interpretation Engine** | Mediates between observable action and relational meaning. Consumes rupture/repair category + context; outputs perceived sincerity, accountability, effectiveness, and machine-readable interpretation tags. **Tag families that must be supported:** voluntariness, perceived accountability (vs impression management), congruence with prior behavior, shared-reality increase/decrease. Same action can land differently by attribution, prior, timing, process mode. |
-| **History and Pattern Tracker** | Tracks recurrence, follow-through, drift: repeated rupture types, severity trends, broken promises vs demonstrated change, “words are cheap” signals. Supplies recent-window summaries to interpretation. |
-| **Process Mode Tracker** | Tracks ambient post-rupture interaction pattern (normal, co-reflection, co-brooding, co-avoidance, unilateral processing, guarded functionality). Feeds slow drift and receptivity into state and interpretation. |
-| **Repair Affordance System** | Decides which repair-oriented actions are currently available (apology, disclosure, restitution, proof-of-change, renegotiation, space, mediation, **care/maintenance labor**). Uses soft narrowing, not full pre-solving. |
-| **Response Resolver** | Maps interpretation result + relationship state + process mode + tags to authored dialogue node, behavior, tone. Uses cascades (character → archetype → generic) and slot-filled templates. |
-| **Narrative Gate Evaluator** | Evaluates conditions for scene/quest availability (e.g. outcome at least cautious, trust above threshold, no unresolved betrayal). Queries state configurations, not a single number. |
-| **Character Profile Store** | Holds NPC interpretation tendencies and priorities: attribution style, axis weights, rupture sensitivities, repair receptivities, thresholds, default process tendency. Layered: global defaults → archetype templates → character overrides. |
-| **Save/Load and Compression** | Persists state vector, outcome state, process mode, unresolved ruptures, recent window, trust ceiling, repair fatigue, probation, summary counts. Compresses older history into aggregates (counts by rupture type, follow-through score, etc.). |
-| **Debug and Authoring Tools** | Profile validator, event-mapping validator, scenario simulator, state timeline visualizer, interpretation trace viewer, response/gate debuggers. |
+This aligns with the minimal-edits standard already established for the Ren'Py setup: the thesis justifies persistent state, interpretation, process sensitivity, and foldback authoring, but the GDD should not spin these into a miniature middleware stack. Prefer native Ren'Py flow plus a small Python layer.
 
-### Implicit Systems (required to support the above)
+### Implementation in three buckets
 
-These are not called out as named “systems” in the framework but are needed for the prototype to function:
+#### 1. Ren'Py-native (no bespoke “systems” in MVP)
 
-| Implicit system | Role |
-|-----------------|------|
-| **Game / narrative interface** | Dialogue presentation, quest triggers, world state, player action hooks, time progression. Source of events for Event Mapper and consumer of Response Resolver and Narrative Gate outputs. |
-| **Scene and variant selection** | Chooses which scene variant or dialogue branch to show from scene families keyed by rupture type, outcome band, process mode, state bands, narrative flags. Depends on Narrative Gate and state. |
-| **Content and archetype registry** | Stores archetype templates, character overrides, response nodes, tone layers, slot definitions. Used by Response Resolver and Character Profile Store; writers author against tags and states, not raw combinatorics. |
-| **Rupture–repair compatibility** | Defines which repair strategies are valid or plausible for which rupture types (e.g. apology vs disclosure vs proof-of-change). Informs Event Mapper and Repair Affordance System. |
-| **State derivation / outcome rules** | Rules that map state vector + history + process mode to a stable outcome state (healthy, strained, reconciled, cautious, functional cooperation, distant, terminated). Used by State Machine and gates. |
+Dialogue presentation, menu choices, conditional gating, scene availability, foldback structure, ending texture, and save/load are **native Ren'Py behavior** with light helper code where needed. They do not require separate heavyweight systems:
 
-### Scripts: Enumerations and Functions (outline)
+- **Dialogue and menus** — Labels, `menu`, `if`/`elif` on relationship state or flags. Source of player choices and display of NPC lines.
+- **Scene availability and variant selection** — `if` conditions on outcome state, state-vector bands, or process mode; `jump`/`call` to the appropriate label or branch. Scene families are authored as label trees with conditional jumps, not a dedicated “Narrative Gate Evaluator” subsystem.
+- **Save/load** — Ren'Py’s built-in save/load; persist relationship state (e.g. a Python object or dict registered for persistence) so it is included in save data. No custom “Save/Load and Compression” system required for MVP; standard persistence plus a small amount of state is sufficient.
 
-Scripts are described at the level of **enumerations** (closed sets the system uses) and **main responsibilities** (functions/capabilities). Naming follows project conventions (PascalCase files, snake_case in GDScript). Exact signatures and file splits can be refined during implementation.
+The thesis requires conditional gating, foldback, and stateful variation; Ren'Py’s labels, variables, and control flow deliver that without a separate game/narrative interface or scene/variant “system” in name.
 
-#### Enumerations (shared data / constants)
+#### 2. Small extensions of native behavior (minimal Python layer)
 
-- **RuptureType**: misunderstanding, boundary_violation, betrayal, neglect, disrespect, value_conflict.
-- **RepairStrategy**: accountable_apology, restitution, truth_disclosure, changed_behavior, boundary_renegotiation, time_space, mediation, **care_maintenance_labor**.
-- **OutcomeState**: healthy, strained, reconciled, cautious, functional_cooperation, distant, terminated.
-- **ProcessMode**: normal, co_reflection, co_brooding, co_avoidance, unilateral_processing, guarded_functionality.
-- **InterpretationTag** — The thesis calls out these tag families as implementation-critical: **voluntariness** (e.g. voluntary vs forced), **perceived_accountability** (vs impression_management), **congruence_with_prior_behavior**, **shared_reality_increase** / **shared_reality_decrease**. Broader vocabulary: sincerity/effort (genuine, impression_management, words_are_cheap, costly_signal), attribution/risk (situational, who_they_are, confirms_suspicion), pattern (first_time, pattern_forming, clear_pattern, broke_pattern), timing, understanding, context. Keep bounded and stable.
+These are **modest extensions**, not standalone middleware:
 
-State vector axes are **trust**, **warmth**, **boundary_respect**, **motive_intelligibility**, **shared_reality** (five axes per thesis revision).
+- **Relationship state** — A single relationship state object or dictionary per tracked relationship: state vector (trust, warmth, boundary_respect, motive_intelligibility, shared_reality), current **stable outcome** (see taxonomy below), optional process mode and a small recent-history window. Updated when rupture or repair is applied; read by labels and menus for conditions. No “Relationship State Machine” as a separate heavyweight system—just a clear data shape and a few update/query helpers.
+- **Event classification** — A small set of Python helpers that map a game event (e.g. choice id, label name, or flag) to a rupture or repair category and base severity/quality. Closed categorical set (see taxonomy). Used when the player takes an action that the script needs to interpret; output feeds into interpretation.
+- **Interpretation** — A small set of Python helpers that take rupture/repair category + context (and optionally character profile, recent history) and return effective magnitude and interpretation tags. Tag families: voluntariness, perceived accountability (vs impression management), congruence with prior behavior, shared-reality increase/decrease. The thesis asks for **authored mediation**, not a black-box psychology simulator; a bounded resolver function is enough.
+- **Profile/archetype table** — A compact table (e.g. dict or small module) of character (or archetype) interpretation tendencies: attribution style, axis weights, rupture sensitivities, repair receptivities. Used by the interpretation helpers. No separate “Character Profile Store” as a named system; just data that the helpers read.
+- **Response resolver** — A single function (or small set) that, given interpretation result, outcome state, process mode, and character id, returns which dialogue variant or tone to use. Can implement a simple cascade (character+tag → archetype+tag → generic → fallback). Dialogue is still authored in Ren'Py script; the resolver picks the label or variant key, and script branches on it.
 
-#### Event Mapper
+Together, these give the interpretive loop the thesis requires without a cathedral of abstractions.
 
-- **Enums / config**: RuptureType, RepairStrategy; mapping table from game event IDs or tags to rupture/repair category and base severity/quality.
-- **Functions**: `classify_event(game_event) -> (RuptureType | RepairStrategy, severity_or_quality, context)`, `get_affected_relationships(event)`, `infer_voluntariness(event)`, `infer_visible_cost(event)`.
+#### 3. Deferred unless proven necessary (not first-pass MVP)
 
-#### Interpretation Engine
+The following are **not** required for the MVP conditions (repair-not-approval, interpretation in the loop, non-restorative outcomes, multi-axis state, indirect feedback, bounded scope, authorability):
 
-- **Inputs**: Rupture or repair category, raw severity/quality, target rupture if repair, interpretation context, recent history summary.
-- **Functions**: `interpret_rupture(rupture_type, severity, context, history) -> (effective_damage, tags)`, `interpret_repair(repair_strategy, quality, target_rupture, context, history) -> (effectiveness, backfire_risk, tags)`. Outputs feed State Machine and Response Resolver.
+- **History compression** — Aggregating older history into counts or follow-through scores. Defer until persistence or authoring demands it.
+- **Scenario simulators, timeline visualizers, interpretation trace viewers** — Valuable for a larger project or deep tuning; not day-one requirements for a thesis prototype.
+- **Separate “content/archetype registry” as a named system** — Archetype and response data can live in a compact table or module used by the resolver; no need to formalize as a standalone registry for MVP.
+- **Dedicated “Process Mode Tracker” or “History and Pattern Tracker” as separate subsystems** — Process mode and recent history can be fields on the relationship state object and updated by the same small helpers that apply rupture/repair effects. Add dedicated trackers only if native flow plus state object proves insufficient.
 
-#### Relationship State Machine (per-relationship instance)
+### Design taxonomy (enums and outcome bands)
 
-- **Owns**: state vector (five axes), rupture/repair history, current outcome state, process mode, trust ceiling, probation flags, repair fatigue, compressed stats.
-- **Functions**: `apply_rupture_effect(interpreted_damage, tags)`, `apply_repair_effect(interpreted_effect, tags)`, `derive_outcome_state() -> OutcomeState`, `get_state_for_query()`, `get_trust_ceiling()`, `get_probation_state()`.
+Naming follows project conventions: **PascalCase for script files** (e.g. `RelationshipState.rpy`), **snake_case for labels and Python** (see `.cursor/rules/renpy-standards.mdc`). Enumerations and data shapes below are the closed sets the implementation uses.
 
-#### History and Pattern Tracker
+#### Rupture types
 
-- **Functions**: `record_rupture(relationship_id, rupture_type, severity, time)`, `record_repair(relationship_id, strategy, outcome, time)`, `get_recent_summary(relationship_id, window)`, `get_pattern_signals(relationship_id)` (e.g. words_are_cheap, broke_pattern).
+- **RuptureType (MVP minimum per thesis):** misunderstanding, boundary_violation, neglect, value_conflict. **Optional if scope allows:** betrayal.
+- **Disrespect:** For a Ren'Py MVP under minimal additions, consider treating **disrespect** as a **severity or context modifier** attached to other rupture types (e.g. boundary_violation + disrespect, neglect + disrespect) rather than a sixth full rupture family. That keeps the authored matrix smaller; promote to its own family only if content demands it.
 
-#### Process Mode Tracker
+#### Repair strategies
 
-- **Functions**: `update_process_mode(relationship_id, interaction_signals)`, `get_process_mode(relationship_id) -> ProcessMode`, `get_drift_effects(mode)` for warmth/motive_clarity/receptivity.
+- **RepairStrategy:** accountable_apology, truth_disclosure, changed_behavior, boundary_renegotiation, time_space, mediation, **care_maintenance_labor**. **Restitution** is **optional / case-dependent** per thesis (fiction-dependent; not mandatory in every case). Include in the enum only where the story supports it; do not harden into “every rupture supports every affordance.” Differentiated meaning and conditional success matter more than exhaustive symmetry.
 
-#### Repair Affordance System
+#### Stable outcomes vs runtime condition bands
 
-- **Functions**: `get_available_repair_actions(relationship_id, current_context) -> list of RepairStrategy`. Uses state, unresolved ruptures, and rupture–repair compatibility; soft narrowing only.
+The thesis’s **stable outcome states** (persistent endpoints) are: **renewed_trust**, **cautious_trust** (probation), **functional_cooperation** (without restored intimacy), **distance** (limited contact), and **termination** (if scope supports it). These are what gates and ending texture should key on.
 
-#### Response Resolver
+**Healthy** and **strained** are useful as **runtime condition bands** (transient or non-terminal states), not as the same kind of persistent endpoint as cautious trust or distance. In the implementation, keep them distinct: e.g. an `OutcomeState` enum for stable outcomes only, and separate state-vector bands or condition labels (e.g. “healthy band,” “strained band”) for mid-flow logic. That avoids muddying “reconciled” vs “cautious” vs “distant” as endpoints.
 
-- **Inputs**: interpretation result, outcome state, process mode, state vector bands, rupture type if relevant, character/archetype id.
-- **Functions**: `resolve_response(interpretation, state, mode, character_id) -> (dialogue_node_id, behavior_set, tone_layer)`. Implements cascade (character+tag → archetype+tag → generic → fallback) and slot-filled templates.
+#### Process mode and interpretation tags
 
-#### Narrative Gate Evaluator
+- **ProcessMode:** normal, co_reflection, co_brooding, co_avoidance, unilateral_processing, guarded_functionality. Can be a field on the relationship state; no separate tracker required for MVP unless needed.
+- **InterpretationTag** — Implementation-critical families: **voluntariness**, **perceived_accountability** (vs impression_management), **congruence_with_prior_behavior**, **shared_reality_increase** / **shared_reality_decrease**. Broader vocabulary for response resolution: sincerity/effort (genuine, words_are_cheap, costly_signal), attribution/risk (situational, who_they_are, confirms_suspicion), pattern (first_time, pattern_forming, clear_pattern, broke_pattern), timing, understanding, context. Keep bounded and stable.
 
-- **Functions**: `evaluate_gate(gate_definition, relationship_id) -> pass | fail | barely_pass`, `select_scene_variant(beat_id, relationship_state)`. Gates inspect state configurations (e.g. outcome, trust threshold, unresolved betrayal).
+State vector axes: **trust**, **warmth**, **boundary_respect**, **motive_intelligibility**, **shared_reality** (five axes per thesis revision).
 
-#### Character Profile Store
+### How the pieces fit together
 
-- **Data**: attribution style, axis weights, rupture sensitivities, repair receptivities, thresholds, default process tendency; layered defaults → archetype → character.
-- **Functions**: `get_profile(character_id)`, `get_archetype(archetype_id)`, `get_effective_weights(character_id)`.
-
-#### Save/Load and Compression
-
-- **Functions**: `serialize_relationship(relationship_id)`, `deserialize_relationship(data)`, `compress_history(relationship_id)` to aggregates. Save includes state vector, outcome, process mode, unresolved ruptures, recent window, trust ceiling, repair fatigue, probation, summary counts.
-
-### How Scripts Rely on One Another
-
-- **Game layer** produces events and calls **Event Mapper**; receives scene/dialogue choices from **Scene/variant selection**, which uses **Narrative Gate Evaluator** and **Response Resolver**.
-- **Event Mapper** outputs (rupture or repair category + context) to **Interpretation Engine**. Interpretation uses **Character Profile Store** and **History and Pattern Tracker** (and optionally **Process Mode Tracker**) to produce tags and effective magnitude.
-- **Interpretation Engine** output goes to **Relationship State Machine**, which updates state and derives **OutcomeState**. State Machine reads/writes **History and Pattern Tracker** and **Process Mode Tracker**.
-- **Repair Affordance System** reads State Machine (state, unresolved ruptures) and rupture–repair compatibility to expose available repair actions to the game layer.
-- **Response Resolver** reads Interpretation result, State Machine (outcome, process mode, state bands), **Character Profile Store**, and content/archetype registry to pick dialogue and tone.
-- **Narrative Gate Evaluator** reads State Machine (and optionally History) to allow/block scenes and select variants.
-- **Save/Load** reads State Machine, History, and Process Mode to persist and restore; **Debug/authoring tools** read across State Machine, Event Mapper, Interpretation Engine, and Response Resolver for validation and inspection.
-
-Data flow summary: **Game → Event Mapper → Interpretation Engine ← (Character Profile, History, Process Mode) → State Machine ← History/Process Mode**. **State Machine** is the central state owner; **Response Resolver** and **Narrative Gate Evaluator** are the main consumers for narrative presentation and gating.
+- **Ren'Py script** (labels, menus, `if` on state) drives flow and presents choices; when the player takes an action that affects a relationship, script calls the **event classification** helper, then the **interpretation** helper (which may read **profile/archetype** data and recent state).
+- **Interpretation** output is applied to the **relationship state object** (update state vector, outcome, optional process mode and recent window). No separate “State Machine” process—just update functions that keep the state object consistent.
+- **Response resolver** is called when dialogue or tone must vary by state; it returns a key or label, and script branches accordingly. **Scene and variant selection** are conditional jumps in script based on outcome state and state bands, not a separate evaluator service.
+- **Save/load** includes the relationship state object via Ren'Py’s persistence; no custom compression layer required for MVP.
 
 ### Feedback policy (how the player perceives change)
 
