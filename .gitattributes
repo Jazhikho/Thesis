@@ -1,0 +1,12 @@
+# Ren'Py / Thesis — large binary files
+# Mark as binary to avoid line-ending/diff issues. Use Git LFS for large repos if needed.
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.webm binary
+*.mp4 binary

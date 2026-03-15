@@ -1,0 +1,52 @@
+---
+description: Ren'Py coding standards and project layout (adapted from Cursor project rules)
+globs: "**/*.rpy"
+alwaysApply: false
+---
+
+# Ren'Py Project Standards
+
+## Files and Folders
+- File names: **PascalCase** for custom scripts (e.g. `CharacterDefinitions.rpy`, `RouteCommon.rpy`). Core engine files (`script.rpy`, `options.rpy`, `screens.rpy`, `gui.rpy`) stay as-is.
+- Folder names: **PascalCase** under `game/` (e.g. `game/Scripts/`, `game/Resources/`). Use `images/`, `audio/`, `gui/` per Ren'Py convention.
+
+## Project Layout (under repo root)
+- `game/Scripts/` — story, labels, and flow (chapter/route .rpy files).
+- `game/images/` — sprites, backgrounds (subfolders OK: e.g. `images/Backgrounds/`, `images/Characters/`).
+- `game/audio/` — music and SFX.
+- `game/gui/` — GUI assets and screen assets.
+- `Docs/` — GDD.md, Assets.md, other design docs.
+- `Tests/` — test scenes or test-runner notes for critical logic.
+
+## Ren'Py and Python Style
+- **Labels**: `snake_case` (Ren'Py convention). **Python in `init python:` / `python:`**: functions and variables `snake_case`.
+- No ternary operators; use explicit `if`/`else`.
+- All parameters and variables in Python blocks should be explicitly typed where practical.
+- Prefer `default`/`define` for config; no magic numbers—use named constants.
+
+## Documentation and Comments
+- Above every custom function (in `init python:` or `python:` blocks), add a docstring: purpose, parameters, returns.
+- Comment **why**, not what. No commented-out legacy blocks or "replace later" notes.
+
+## Control Flow and Architecture
+- Use **jump**/ **call**/ **return** explicitly; do not rely on fall-through between files (end of file = implicit return).
+- Keep behavior with the owning entity (e.g. screen logic in the screen, character logic in character definitions).
+- Prefer **callbacks, events, and Custom()** over polling; single source of truth for state (e.g. in `Resources/` or a single variables file).
+
+## Error Handling and Warnings
+- Treat warnings as errors; fix or document.
+- Fail loudly: use `renpy.notify()`, assertions, or raise with clear messages—no silent fallbacks.
+
+## Script Size and Structure
+- Target ~10 callable labels or functions per file; split by route/chapter or responsibility when larger.
+- Keep screens and their styles together; colocate image definitions with the feature that uses them when it aids clarity.
+
+## Engine-First Configuration
+- Use the Ren'Py launcher/game preferences for build and options where possible.
+- Prefer pre-existing systems and attempt to find solutions using what exists rather before extending the systems, and extend before creating new systems.
+- Define inputs in `config.keymap` or project keybindings; avoid hard-coded key names.
+- Use Ren'Py's image tag system and auto-import from `images/`; keep UI assets in `gui/`.
+
+## Prohibitions
+- No ternary operators. No duplicated IDs or constants across scripts.
+- No silent fallbacks; push descriptive errors. Remove commented-out replacement code.
