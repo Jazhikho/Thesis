@@ -8,11 +8,20 @@ init python:
 
         state = get_relationship_state(rel_id)
 
+        classification = classify_event(
+            action_id=action_id,
+            action_tags=action_tags,
+            context_tags=context_tags,
+        )
+        profile = get_relationship_profile(rel_id)
+
         resolved = _classify_and_interpret_action(
             state=state,
             action_id=action_id,
             action_tags=action_tags,
             context_tags=context_tags,
+            classification=classification,
+            profile=profile,
         )
 
         _apply_effect(
@@ -29,12 +38,36 @@ init python:
         recompute_relational_condition(rel_id)
 
 
-    def _classify_and_interpret_action(state, action_id, action_tags, context_tags):
+    def _classify_and_interpret_action(state, action_id, action_tags, context_tags, classification, profile):
         deltas = {}
         tags = []
         scar_updates = {}
         temporal_updates = {}
         unresolved_rupture_change = None
+
+        if classification.rupture_type is not None:
+            _apply_rupture_effects(
+                state=state,
+                deltas=deltas,
+                tags=tags,
+                scar_updates=scar_updates,
+                classification=classification,
+                profile=profile,
+                context_tags=context_tags,
+            )
+            unresolved_rupture_change = "add"
+
+        if classification.repair_strategy is not None:
+            _apply_repair_effects(
+                state=state,
+                deltas=deltas,
+                tags=tags,
+                scar_updates=scar_updates,
+                temporal_updates=temporal_updates,
+                classification=classification,
+                profile=profile,
+                context_tags=context_tags,
+            )
 
         return {
             "deltas": deltas,
@@ -140,4 +173,77 @@ init python:
         state.recent_events.append(event_record)
         if len(state.recent_events) > 10:
             state.recent_events.pop(0)
+
+
+    def _apply_rupture_effects(state, deltas, tags, scar_updates, classification, profile, context_tags):
+        severity = classification.base_severity
+        rupture_type = classification.rupture_type
+
+        sensitivity = profile.rupture_sensitivity.get(rupture_type, 1.0)
+        effective = severity * sensitivity
+
+        trust_weight = profile.axis_weights.get("trust", 1.0)
+        warmth_weight = profile.axis_weights.get("warmth", 1.0)
+        boundary_weight = profile.axis_weights.get("boundary_respect", 1.0)
+
+        deltas["trust"] = deltas.get("trust", 0.0) - effective * trust_weight
+        deltas["warmth"] = deltas.get("warmth", 0.0) - effective * warmth_weight
+
+        if rupture_type == "boundary_violation":
+            deltas["boundary_respect"] = deltas.get("boundary_respect", 0.0) - effective * boundary_weight
+            tags.append("rupture_boundary")
+        elif rupture_type == "betrayal":
+            tags.append("rupture_betrayal")
+        elif rupture_type == "neglect":
+            tags.append("rupture_neglect")
+        elif rupture_type == "misunderstanding":
+            tags.append("rupture_misunderstanding")
+        elif rupture_type == "value_conflict":
+            tags.append("rupture_value_conflict")
+
+        if "pattern_forming" in context_tags:
+            tags.append("pattern_forming")
+        if "public" in context_tags:
+            tags.append("public")
+
+
+    def _apply_repair_effects(state, deltas, tags, scar_updates, temporal_updates, classification, profile, context_tags):
+        quality = classification.base_quality
+        strategy = classification.repair_strategy
+
+        receptivity = profile.repair_receptivity.get(strategy, 1.0)
+        effective = quality * receptivity
+
+        trust_weight = profile.axis_weights.get("trust", 1.0)
+        warmth_weight = profile.axis_weights.get("warmth", 1.0)
+
+        if strategy == "accountable_apology":
+            deltas["trust"] = deltas.get("trust", 0.0) + effective * 0.4 * trust_weight
+            deltas["warmth"] = deltas.get("warmth", 0.0) + effective * 0.3 * warmth_weight
+            tags.append("repair_accountable_apology")
+        elif strategy == "truth_disclosure":
+            deltas["motive_intelligibility"] = deltas.get("motive_intelligibility", 0.0) + effective * 0.5
+            deltas["trust"] = deltas.get("trust", 0.0) + effective * 0.2 * trust_weight
+            tags.append("repair_truth_disclosure")
+        elif strategy == "changed_behavior":
+            deltas["trust"] = deltas.get("trust", 0.0) + effective * 0.6 * trust_weight
+            tags.append("repair_changed_behavior")
+        elif strategy == "boundary_renegotiation":
+            deltas["boundary_respect"] = deltas.get("boundary_respect", 0.0) + effective * 0.5
+            tags.append("repair_boundary_renegotiation")
+        elif strategy == "time_space":
+            tags.append("repair_time_space")
+        elif strategy == "mediation":
+            deltas["shared_reality"] = deltas.get("shared_reality", 0.0) + effective * 0.4
+            tags.append("repair_mediation")
+        elif strategy == "care_maintenance_labor":
+            deltas["warmth"] = deltas.get("warmth", 0.0) + effective * 0.4 * warmth_weight
+            tags.append("care_maintenance_labor")
+
+        if "high_effort" in context_tags or "costly" in context_tags:
+            tags.append("costly_signal")
+        if "low_effort" in context_tags or "impression_management" in context_tags:
+            tags.append("impression_management")
+
+        temporal_updates["repair_attempts_since_last_rupture"] = state.repair_attempts_since_last_rupture + 1
 

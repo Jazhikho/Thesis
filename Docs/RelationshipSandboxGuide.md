@@ -40,6 +40,9 @@ Key principles:
   - Defines `RelationshipProfile` archetypes and per-character profiles.
   - Helper: `get_relationship_profile(character_id)` for interpretation helpers.
 
+- `game/Scripts/RelationshipEventClassification.rpy`
+  - Defines `EventClassification` and `classify_event(...)` to map `action_id` + tags into rupture or repair categories with base severity/quality.
+
 - `game/Scripts/RelationshipOutcomeRules.rpy`
   - Functions:
     - `resolve_outcome_state(rel_id)` – updates `outcome_state` based on axes, caps, scars, and constraints.

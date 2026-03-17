@@ -1,5 +1,12 @@
 # Version history
 
+## 0.0.3.0
+
+- **feat:** Event classification and profile-aware interpretation helpers.
+  - Added `game/Scripts/RelationshipEventClassification.rpy` with `EventClassification` and `classify_event(...)` to turn action tags into rupture/repair categories plus base severity/quality.
+  - Extended `RelationshipInterpretationAPI.rpy` so `interpret_action` calls `classify_event` and `get_relationship_profile`, then routes through `_apply_rupture_effects` and `_apply_repair_effects` to produce axis deltas, interpretation tags, scar/temporal updates.
+  - Updated `Docs/RelationshipSandboxGuide.md` to document the classification module.
+
 ## 0.0.2.0
 
 - **feat:** Relationship profile and archetype scaffold for interpretation.
