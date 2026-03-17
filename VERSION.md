@@ -1,5 +1,12 @@
 # Version history
 
+## 0.0.2.0
+
+- **feat:** Relationship profile and archetype scaffold for interpretation.
+  - Implemented `RelationshipProfile` archetype and per-character profile definitions in `game/Scripts/RelationshipProfiles.rpy`.
+  - Added `get_relationship_profile(character_id)` helper used by interpretation helpers to read axis weights, rupture sensitivities, and repair receptivities.
+  - Updated `Docs/RelationshipSandboxGuide.md` to include the profiles module in the file overview.
+
 ## 0.0.1.0
 
 - **feat:** Relationship state scaffold and sandbox for testing.

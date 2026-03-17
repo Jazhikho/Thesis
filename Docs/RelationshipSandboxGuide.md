@@ -36,6 +36,10 @@ Key principles:
   - Holds the runtime container: `default relationships = {}`.
   - Provides helpers like `get_relationship_state(rel_id)`, `is_outcome(rel_id, outcome)`, `has_unresolved_ruptures(rel_id)`.
 
+- `game/Scripts/RelationshipProfiles.rpy`
+  - Defines `RelationshipProfile` archetypes and per-character profiles.
+  - Helper: `get_relationship_profile(character_id)` for interpretation helpers.
+
 - `game/Scripts/RelationshipOutcomeRules.rpy`
   - Functions:
     - `resolve_outcome_state(rel_id)` – updates `outcome_state` based on axes, caps, scars, and constraints.
