@@ -43,6 +43,12 @@ Key principles:
 - `game/Scripts/RelationshipEventClassification.rpy`
   - Defines `EventClassification` and `classify_event(...)` to map `action_id` + tags into rupture or repair categories with base severity/quality.
 
+- `game/Scripts/RelationshipResponseResolver.rpy`
+  - Defines `resolve_response_key(rel_id, last_event_tags)` which returns a label key based on the latest event tags and the relationship condition band.
+
+- `game/Scripts/RelationshipTraceLogging.rpy`
+  - Optional trace utilities: `log_relationship_event(...)`, `get_trace_events()`, `clear_trace_events()` for debugging trajectories.
+
 - `game/Scripts/RelationshipOutcomeRules.rpy`
   - Functions:
     - `resolve_outcome_state(rel_id)` – updates `outcome_state` based on axes, caps, scars, and constraints.

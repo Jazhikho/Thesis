@@ -1,6 +1,16 @@
 # Version history
 
-## 0.0.3.0
+## 0.0.5.0
+
+- **feat:** Response resolution helpers and trace logging utilities.
+  - Added `game/Scripts/RelationshipResponseResolver.rpy` with `resolve_response_key(rel_id, last_event_tags)` and a starter response table keyed by relationship id, interpretation tag, and condition band.
+  - Wired the relationship sandbox in `game/script.rpy` to call `resolve_response_key` after sample actions and display the last response key for inspection.
+  - Added `game/Scripts/RelationshipTraceLogging.rpy` with `log_relationship_event(...)`, `get_trace_events()`, and `clear_trace_events()`; hooked logging into `interpret_action` so each interpreted event records before/after state and tags.
+  - Updated `Docs/RelationshipSandboxGuide.md` to document the response resolver and trace logging utilities.
+
+## 0.0.4.0
+
+- **feat:** Event classification and profile-aware interpretation helpers.
 
 - **feat:** Event classification and profile-aware interpretation helpers.
   - Added `game/Scripts/RelationshipEventClassification.rpy` with `EventClassification` and `classify_event(...)` to turn action tags into rupture/repair categories plus base severity/quality.
