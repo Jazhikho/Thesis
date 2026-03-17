@@ -24,6 +24,15 @@ init python:
             profile=profile,
         )
 
+        before_state = RelationshipState(state.id)
+        before_state.trust = state.trust
+        before_state.warmth = state.warmth
+        before_state.boundary_respect = state.boundary_respect
+        before_state.motive_intelligibility = state.motive_intelligibility
+        before_state.shared_reality = state.shared_reality
+        before_state.outcome_state = state.outcome_state
+        before_state.condition_band = state.condition_band
+
         _apply_effect(
             rel_id=rel_id,
             action_id=action_id,
@@ -36,6 +45,16 @@ init python:
 
         resolve_outcome_state(rel_id)
         recompute_relational_condition(rel_id)
+        after_state = get_relationship_state(rel_id)
+
+        log_relationship_event(
+            rel_id=rel_id,
+            action_id=action_id,
+            resolved_deltas=resolved.get("deltas", {}),
+            resolved_tags=resolved.get("tags", []),
+            before_state=before_state,
+            after_state=after_state,
+        )
 
 
     def _classify_and_interpret_action(state, action_id, action_tags, context_tags, classification, profile):

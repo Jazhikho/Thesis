@@ -6,7 +6,7 @@ This document defines the thesis prototype: a narrative game whose relationship 
 
 - **Working title:** Thesis  
 - **Genre:** Narrative / relationship-focused (Ren'Py).  
-- **Platform:** PC (Ren'Py).
+- **Platform:** PC (Ren'Py), Web, Android.
 
 The game uses a **mostly linear macro-structure** with **stateful relational variation** at the scene, dialogue, and affordance level. Relationships are modeled as trajectories that can stabilize into renewed trust, cautious trust, functional cooperation without intimacy, distance, or termination—not only “repaired” or “failed.” The system resists optimization: the player cannot reliably solve for a single “best” relationship outcome via obvious right answers or meter farming.
 

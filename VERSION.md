@@ -1,5 +1,11 @@
 # Version history
 
+## 0.0.5.1
+
+- **fix:** Wire trace logging into interpretation and sync docs.
+  - Hooked `log_relationship_event(...)` into `interpret_action` in `RelationshipInterpretationAPI.rpy` so each interpreted action records before/after state and tags.
+  - Synced `Docs/GDD.md` platform line with actual target platforms and ensured version history reflects previous feature commits.
+
 ## 0.0.5.0
 
 - **feat:** Response resolution helpers and trace logging utilities.
