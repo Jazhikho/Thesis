@@ -1,5 +1,14 @@
 # Version history
 
+## 0.0.1.0
+
+- **feat:** Relationship state scaffold and sandbox for testing.
+  - Implemented `RelationshipState` data model (axes, outcome_state, process_mode, scars/caps, temporal trackers, recent_events) and helpers in `game/Scripts/RelationshipState.rpy`.
+  - Added outcome and condition resolvers in `game/Scripts/RelationshipOutcomeRules.rpy`.
+  - Created interpretive entrypoint `interpret_action` and internal `_apply_effect` scaffold in `game/Scripts/RelationshipInterpretationAPI.rpy`.
+  - Updated `game/script.rpy` to offer a start-menu choice between the original intro and a `relationship_sandbox` label that displays key state fields and triggers sample actions.
+  - Added `Docs/RelationshipSandboxGuide.md` to document how to use and extend the sandbox and relationship-state layer.
+
 ## 0.0.0.2
 
 - **docs:** GDD reframed for Ren'Py-native implementation; minimal-additions rule; provenance.

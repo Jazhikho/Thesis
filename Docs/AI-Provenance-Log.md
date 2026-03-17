@@ -54,7 +54,6 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Human Actions / Input:** User requested MVP section (conceptual + mechanical blank), provenance entry, draft state, no review needed; verification = first development meeting; placeholder for hash.
 - **Validation Method:** Completing the GDD (including mechanical MVP) in the first development meeting. Commit hash when verified: [fill when GDD completed in first development meeting]
 - **Final Approver:** N/A (draft; no review required for this entry)
-- **Finalization Hash:** [To be filled in when GDD is finalized by human devs]
 - **Commit Hash:** abcfb0e5fc784609f492853c57d00f2216a4947c
 
 ### 2026-03-15 - Cursor (Agent) — GDD Ren'Py reframe and minimal-additions alignment
@@ -65,4 +64,15 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Human Actions / Input:** User supplied audit-style feedback; requested version and provenance update and doc-only commit.
 - **Validation Method:** Consistency with minimal-edits standard and Ren'Py-native framing; taxonomy aligned with thesis (four rupture families, optional betrayal/restitution, distinct endpoints).
 - **Final Approver:** (pending)
-- **Commit Hash:** (to be filled after commit)
+- **Finalization Hash:** [To be filled in when GDD is finalized by human devs]
+- **Commit Hash:** 0c1008bfb0456683d2e3a3c615676abf66aa7aa5
+
+### 2026-03-16 - Cursor (Agent) — Relationship state system scaffold and sandbox
+
+- **Task Purpose:** Implement a first-pass scaffold of the thesis-aligned relationship state system in Ren'Py (runtime-only state, scars/caps, temporal trackers, outcome/condition resolvers) and add a relationship sandbox entry point for mechanic-focused “what if” testing.
+- **Input Materials Used:** `Docs/GDD.md` (Mechanics / Implementation in three buckets / taxonomy sections); `Docs/RelationshipRepairSystemSpecs.md` (relationship state, interpretation, outcomes, constraints); `Docs/ThesisDraft.md` where relevant; plan file `relationship-state-system-design_fd378762.plan.md`.
+- **AI Produced:** New scripts in `game/Scripts/`: `RelationshipState.rpy` (RelationshipState data model with axes, outcome_state, process_mode, caps, locked_outcomes, hard_break_flags, active_boundaries, scar_tags, temporal proof-of-change fields, recent_events; helpers like get_relationship_state, is_outcome, has_unresolved_ruptures; `default relationships = {}`); `RelationshipInterpretationAPI.rpy` (`interpret_action` entrypoint, `_classify_and_interpret_action` stub for authored classification/interpretation, internal `_apply_effect` that mutates axes within caps, applies scars/temporal updates, maintains unresolved_ruptures and recent_events, then calls outcome/condition resolvers); `RelationshipOutcomeRules.rpy` (`resolve_outcome_state` and `recompute_relational_condition` using axis bands, caps, hard_break/probation flags, and locked outcomes, plus `_axis_band`). Updated `game/script.rpy` so `label start` offers a choice between `play_intro` (original Ren'Py sample intro) and `relationship_sandbox`, and implemented `relationship_sandbox` as a menu-driven testing label for a sample relationship `"alex"` that displays key state fields and triggers sample `interpret_action` calls and reset.
+- **Human Actions / Input:** User requested implementation of the relationship state system per attached plan and emphasized per-playthrough state (no `persistent`), interpretive entrypoints (no direct numeric mutators), scars/caps/constraints, temporal proof-of-change, and a sandbox/debug layer for isolated mechanics testing. Human review and tuning still required for `_classify_and_interpret_action` logic, per-character outcome rules, thresholds, and narrative integration.
+- **Validation Method:** Project loads with new scripts; Ren'Py start menu routes correctly to intro or sandbox; basic state fields update in sandbox without errors. Further validation to come from manual sandbox experiments and later story integration tests.
+- **Final Approver:** (pending)
+- **Commit Hash:** [to be filled after human review and commit]
