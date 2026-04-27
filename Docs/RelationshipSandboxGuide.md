@@ -63,8 +63,12 @@ Key principles:
 
 - `game/script.rpy`
   - Adds a dev menu at start:
-    - `"Play intro"` – runs the sample intro.
+    - `"Prologue (M1)"` – calls `label prologue_m1` (skimmer crash prologue), then returns to the start menu.
+    - `"Play intro"` – runs the short sample intro.
     - `"Relationship sandbox"` – jumps to `label relationship_sandbox` for mechanic testing.
+
+- `game/Scripts/PrologueDefinitions.rpy` / `game/Scripts/PrologueM1.rpy`
+  - Prologue characters, placeholder art/audio wiring, and the `prologue_m1` label.
 
 ---
 

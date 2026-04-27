@@ -170,13 +170,53 @@ init python:
             },
         )
 
+        _register_archetype(
+            archetype_id="proud_boundary_keeper",
+            description="Confronts directly; reads restraint as control; values actions over words; highly sensitive to boundary violations and value conflicts.",
+            axis_weights={
+                "trust": 1.0,
+                "warmth": 0.8,
+                "boundary_respect": 1.2,
+                "motive_intelligibility": 1.0,
+                "shared_reality": 1.0,
+            },
+            rupture_sensitivity={
+                "boundary_violation": 1.4,
+                "betrayal": 1.1,
+                "neglect": 0.9,
+                "misunderstanding": 0.9,
+                "value_conflict": 1.3,
+            },
+            repair_receptivity={
+                "accountable_apology": 0.8,
+                "truth_disclosure": 1.1,
+                "changed_behavior": 1.3,
+                "boundary_renegotiation": 1.2,
+                "time_space": 1.0,
+                "mediation": 0.8,
+                "care_maintenance_labor": 1.0,
+            },
+            interpretation_bias={
+                "impression_management": 1.3,
+                "words_are_cheap": 1.2,
+                "costly_signal": 0.8,
+                "genuine": 0.9,
+            },
+        )
+
         _register_character(
-            character_id="alex",
-            archetype_id="guarded_survivor",
+            character_id="iria",
+            archetype_id="proud_boundary_keeper",
             overrides={
-                "description": "Alex has survived previous ruptures; they are cautious about trusting repair, but they do notice consistent changed behavior.",
+                "description": "Iria Rodriguez. Post-crash, she reads Jack's restraint as abandonment disguised as procedure. She responds to proof-of-change far more than to apology, and she needs the story between them to be named clearly.",
                 "axis_weights": {
                     "shared_reality": 1.1,
+                },
+                "repair_receptivity": {
+                    "changed_behavior": 1.4,
+                },
+                "interpretation_bias": {
+                    "words_are_cheap": 1.3,
                 },
             },
         )

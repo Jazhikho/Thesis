@@ -1,0 +1,47 @@
+[
+  {
+    "id": "a2bed1fd2f8e",
+    "name": "play_intro",
+    "kind": "label",
+    "source": {
+      "file": "script.rpy",
+      "line": 24
+    }
+  },
+  {
+    "id": "8863b691f128",
+    "name": "prologue_m1",
+    "kind": "label",
+    "source": {
+      "file": "Scripts/PrologueM1.rpy",
+      "line": 3
+    }
+  },
+  {
+    "id": "e76624f72cc6",
+    "name": "relationship_sandbox",
+    "kind": "label",
+    "source": {
+      "file": "script.rpy",
+      "line": 35
+    }
+  },
+  {
+    "id": "6343c6042d3e",
+    "name": "relationship_sandbox_menu",
+    "kind": "label",
+    "source": {
+      "file": "script.rpy",
+      "line": 41
+    }
+  },
+  {
+    "id": "3d8562120aa6",
+    "name": "start",
+    "kind": "label",
+    "source": {
+      "file": "script.rpy",
+      "line": 11
+    }
+  }
+]

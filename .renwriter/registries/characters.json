@@ -1,0 +1,101 @@
+[
+  {
+    "id": "e7d892aec436",
+    "name": "e",
+    "kind": "character",
+    "source": {
+      "file": "script.rpy",
+      "line": 6
+    }
+  },
+  {
+    "id": "bc8d1f955c9c",
+    "name": "i",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 10
+    }
+  },
+  {
+    "id": "7d82852e2da4",
+    "name": "j",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 9
+    }
+  },
+  {
+    "id": "97382bcf1a70",
+    "name": "mira",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 11
+    }
+  },
+  {
+    "id": "49ed05e4c2a4",
+    "name": "n",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 8
+    }
+  },
+  {
+    "id": "90bac6d207c2",
+    "name": "other_students",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 15
+    }
+  },
+  {
+    "id": "4f78dd9c4303",
+    "name": "pilot",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 12
+    }
+  },
+  {
+    "id": "2f8ad32dd3ab",
+    "name": "scattered_laughter",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 16
+    }
+  },
+  {
+    "id": "9723a6b1267f",
+    "name": "silence_beat",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 17
+    }
+  },
+  {
+    "id": "fa2eac24966f",
+    "name": "underclassman1",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 13
+    }
+  },
+  {
+    "id": "19c4425c1412",
+    "name": "underclassman2",
+    "kind": "character",
+    "source": {
+      "file": "Scripts/PrologueDefinitions.rpy",
+      "line": 14
+    }
+  }
+]

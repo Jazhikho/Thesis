@@ -1,0 +1,738 @@
+[
+  {
+    "id": "185414a5a1e0",
+    "name": "alarm_soft",
+    "kind": "audio",
+    "relPath": "audio/alarm_soft.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "0f587ee285fa",
+    "name": "crash_sequence",
+    "kind": "audio",
+    "relPath": "audio/crash_sequence.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "879b2f8f1bc6",
+    "name": "hatch_forced",
+    "kind": "audio",
+    "relPath": "audio/hatch_forced.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "33ccf21b1c04",
+    "name": "intercom_static",
+    "kind": "audio",
+    "relPath": "audio/intercom_static.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "4504b109d8c5",
+    "name": "prologue_after",
+    "kind": "audio",
+    "relPath": "audio/prologue_after.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "405cf2f9d231",
+    "name": "prologue_soft",
+    "kind": "audio",
+    "relPath": "audio/prologue_soft.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "a5f707e37cc7",
+    "name": "rain_far",
+    "kind": "audio",
+    "relPath": "audio/rain_far.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "1d0b2937aad1",
+    "name": "rain_near_hull",
+    "kind": "audio",
+    "relPath": "audio/rain_near_hull.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "6882fffac165",
+    "name": "ringing",
+    "kind": "audio",
+    "relPath": "audio/ringing.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "3fe1dc501ae2",
+    "name": "skimmer_interior",
+    "kind": "audio",
+    "relPath": "audio/skimmer_interior.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "cf0572564413",
+    "name": "turbulence_hit",
+    "kind": "audio",
+    "relPath": "audio/turbulence_hit.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "9501ae8a51ba",
+    "name": "warning_alarm",
+    "kind": "audio",
+    "relPath": "audio/warning_alarm.ogg",
+    "ext": "ogg",
+    "size": 3468
+  },
+  {
+    "id": "9da53afe01ba",
+    "name": "bottom",
+    "kind": "image",
+    "relPath": "gui/bar/bottom.png",
+    "ext": "png",
+    "size": 838
+  },
+  {
+    "id": "53db696da3fb",
+    "name": "left",
+    "kind": "image",
+    "relPath": "gui/bar/left.png",
+    "ext": "png",
+    "size": 522
+  },
+  {
+    "id": "8b13aec2e5b0",
+    "name": "right",
+    "kind": "image",
+    "relPath": "gui/bar/right.png",
+    "ext": "png",
+    "size": 522
+  },
+  {
+    "id": "009685b308e7",
+    "name": "top",
+    "kind": "image",
+    "relPath": "gui/bar/top.png",
+    "ext": "png",
+    "size": 838
+  },
+  {
+    "id": "75747319107f",
+    "name": "bubble",
+    "kind": "image",
+    "relPath": "gui/bubble.png",
+    "ext": "png",
+    "size": 6886
+  },
+  {
+    "id": "8c7c932d5725",
+    "name": "check_foreground",
+    "kind": "image",
+    "relPath": "gui/button/check_foreground.png",
+    "ext": "png",
+    "size": 104
+  },
+  {
+    "id": "3c26e7c934a4",
+    "name": "check_selected_foreground",
+    "kind": "image",
+    "relPath": "gui/button/check_selected_foreground.png",
+    "ext": "png",
+    "size": 158
+  },
+  {
+    "id": "7f1d202eff05",
+    "name": "choice_hover_background",
+    "kind": "image",
+    "relPath": "gui/button/choice_hover_background.png",
+    "ext": "png",
+    "size": 1751
+  },
+  {
+    "id": "6fc3286e98b0",
+    "name": "choice_idle_background",
+    "kind": "image",
+    "relPath": "gui/button/choice_idle_background.png",
+    "ext": "png",
+    "size": 1777
+  },
+  {
+    "id": "bc3ca943e65c",
+    "name": "hover_background",
+    "kind": "image",
+    "relPath": "gui/button/hover_background.png",
+    "ext": "png",
+    "size": 465
+  },
+  {
+    "id": "e51caf4d4a5b",
+    "name": "idle_background",
+    "kind": "image",
+    "relPath": "gui/button/idle_background.png",
+    "ext": "png",
+    "size": 465
+  },
+  {
+    "id": "7037ac018732",
+    "name": "quick_hover_background",
+    "kind": "image",
+    "relPath": "gui/button/quick_hover_background.png",
+    "ext": "png",
+    "size": 198
+  },
+  {
+    "id": "964b601764b8",
+    "name": "quick_idle_background",
+    "kind": "image",
+    "relPath": "gui/button/quick_idle_background.png",
+    "ext": "png",
+    "size": 198
+  },
+  {
+    "id": "dc90486a96f3",
+    "name": "radio_foreground",
+    "kind": "image",
+    "relPath": "gui/button/radio_foreground.png",
+    "ext": "png",
+    "size": 104
+  },
+  {
+    "id": "220c49316420",
+    "name": "radio_selected_foreground",
+    "kind": "image",
+    "relPath": "gui/button/radio_selected_foreground.png",
+    "ext": "png",
+    "size": 158
+  },
+  {
+    "id": "ec292a011583",
+    "name": "slot_hover_background",
+    "kind": "image",
+    "relPath": "gui/button/slot_hover_background.png",
+    "ext": "png",
+    "size": 3054
+  },
+  {
+    "id": "9cd95556e9bb",
+    "name": "slot_idle_background",
+    "kind": "image",
+    "relPath": "gui/button/slot_idle_background.png",
+    "ext": "png",
+    "size": 2989
+  },
+  {
+    "id": "ba57d45973df",
+    "name": "frame",
+    "kind": "image",
+    "relPath": "gui/frame.png",
+    "ext": "png",
+    "size": 7255
+  },
+  {
+    "id": "e0338e973657",
+    "name": "game_menu",
+    "kind": "image",
+    "relPath": "gui/game_menu.png",
+    "ext": "png",
+    "size": 38669
+  },
+  {
+    "id": "21452ad2852a",
+    "name": "main_menu",
+    "kind": "image",
+    "relPath": "gui/main_menu.png",
+    "ext": "png",
+    "size": 38669
+  },
+  {
+    "id": "a52ae65d6bc2",
+    "name": "namebox",
+    "kind": "image",
+    "relPath": "gui/namebox.png",
+    "ext": "png",
+    "size": 503
+  },
+  {
+    "id": "7ce360b3e92c",
+    "name": "notify",
+    "kind": "image",
+    "relPath": "gui/notify.png",
+    "ext": "png",
+    "size": 1889
+  },
+  {
+    "id": "b4456dcf9e94",
+    "name": "nvl",
+    "kind": "image",
+    "relPath": "gui/nvl.png",
+    "ext": "png",
+    "size": 40383
+  },
+  {
+    "id": "9fafee0a871b",
+    "name": "confirm",
+    "kind": "image",
+    "relPath": "gui/overlay/confirm.png",
+    "ext": "png",
+    "size": 38668
+  },
+  {
+    "id": "a1bfc1917de0",
+    "name": "game_menu",
+    "kind": "image",
+    "relPath": "gui/overlay/game_menu.png",
+    "ext": "png",
+    "size": 39462
+  },
+  {
+    "id": "9ea6666d064f",
+    "name": "main_menu",
+    "kind": "image",
+    "relPath": "gui/overlay/main_menu.png",
+    "ext": "png",
+    "size": 39525
+  },
+  {
+    "id": "8fcf0d13ead8",
+    "name": "bottom",
+    "kind": "image",
+    "relPath": "gui/phone/bar/bottom.png",
+    "ext": "png",
+    "size": 838
+  },
+  {
+    "id": "7f7b763d8350",
+    "name": "left",
+    "kind": "image",
+    "relPath": "gui/phone/bar/left.png",
+    "ext": "png",
+    "size": 522
+  },
+  {
+    "id": "2aba859179d1",
+    "name": "right",
+    "kind": "image",
+    "relPath": "gui/phone/bar/right.png",
+    "ext": "png",
+    "size": 522
+  },
+  {
+    "id": "60b4b1a6192a",
+    "name": "top",
+    "kind": "image",
+    "relPath": "gui/phone/bar/top.png",
+    "ext": "png",
+    "size": 838
+  },
+  {
+    "id": "9e4fd5eca890",
+    "name": "check_foreground",
+    "kind": "image",
+    "relPath": "gui/phone/button/check_foreground.png",
+    "ext": "png",
+    "size": 111
+  },
+  {
+    "id": "d5ee2f52b1be",
+    "name": "check_selected_foreground",
+    "kind": "image",
+    "relPath": "gui/phone/button/check_selected_foreground.png",
+    "ext": "png",
+    "size": 176
+  },
+  {
+    "id": "f095df9fead8",
+    "name": "choice_hover_background",
+    "kind": "image",
+    "relPath": "gui/phone/button/choice_hover_background.png",
+    "ext": "png",
+    "size": 1751
+  },
+  {
+    "id": "5842035e3856",
+    "name": "choice_idle_background",
+    "kind": "image",
+    "relPath": "gui/phone/button/choice_idle_background.png",
+    "ext": "png",
+    "size": 1777
+  },
+  {
+    "id": "bba1bd9bbefa",
+    "name": "hover_background",
+    "kind": "image",
+    "relPath": "gui/phone/button/hover_background.png",
+    "ext": "png",
+    "size": 583
+  },
+  {
+    "id": "d660a3097bfd",
+    "name": "idle_background",
+    "kind": "image",
+    "relPath": "gui/phone/button/idle_background.png",
+    "ext": "png",
+    "size": 583
+  },
+  {
+    "id": "893e51c9aa96",
+    "name": "radio_foreground",
+    "kind": "image",
+    "relPath": "gui/phone/button/radio_foreground.png",
+    "ext": "png",
+    "size": 111
+  },
+  {
+    "id": "39e4d30094df",
+    "name": "radio_selected_foreground",
+    "kind": "image",
+    "relPath": "gui/phone/button/radio_selected_foreground.png",
+    "ext": "png",
+    "size": 176
+  },
+  {
+    "id": "7336ae3057ce",
+    "name": "slot_hover_background",
+    "kind": "image",
+    "relPath": "gui/phone/button/slot_hover_background.png",
+    "ext": "png",
+    "size": 3054
+  },
+  {
+    "id": "c53125f8c603",
+    "name": "slot_idle_background",
+    "kind": "image",
+    "relPath": "gui/phone/button/slot_idle_background.png",
+    "ext": "png",
+    "size": 2989
+  },
+  {
+    "id": "3f770db24a63",
+    "name": "nvl",
+    "kind": "image",
+    "relPath": "gui/phone/nvl.png",
+    "ext": "png",
+    "size": 38668
+  },
+  {
+    "id": "1cb83478e211",
+    "name": "game_menu",
+    "kind": "image",
+    "relPath": "gui/phone/overlay/game_menu.png",
+    "ext": "png",
+    "size": 39477
+  },
+  {
+    "id": "cde3698faf9e",
+    "name": "main_menu",
+    "kind": "image",
+    "relPath": "gui/phone/overlay/main_menu.png",
+    "ext": "png",
+    "size": 39624
+  },
+  {
+    "id": "39f7b6890e2a",
+    "name": "horizontal_hover_bar",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/horizontal_hover_bar.png",
+    "ext": "png",
+    "size": 462
+  },
+  {
+    "id": "e226e5fdd4e8",
+    "name": "horizontal_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/horizontal_hover_thumb.png",
+    "ext": "png",
+    "size": 465
+  },
+  {
+    "id": "cd00a01f250e",
+    "name": "horizontal_idle_bar",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/horizontal_idle_bar.png",
+    "ext": "png",
+    "size": 464
+  },
+  {
+    "id": "4671fa546053",
+    "name": "horizontal_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/horizontal_idle_thumb.png",
+    "ext": "png",
+    "size": 464
+  },
+  {
+    "id": "e5c507b88f26",
+    "name": "vertical_hover_bar",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/vertical_hover_bar.png",
+    "ext": "png",
+    "size": 803
+  },
+  {
+    "id": "9511a72f505e",
+    "name": "vertical_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/vertical_hover_thumb.png",
+    "ext": "png",
+    "size": 805
+  },
+  {
+    "id": "b5ea3a1bfce0",
+    "name": "vertical_idle_bar",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/vertical_idle_bar.png",
+    "ext": "png",
+    "size": 804
+  },
+  {
+    "id": "cf21a065cb7a",
+    "name": "vertical_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/scrollbar/vertical_idle_thumb.png",
+    "ext": "png",
+    "size": 804
+  },
+  {
+    "id": "3ebfa43dc395",
+    "name": "horizontal_hover_bar",
+    "kind": "image",
+    "relPath": "gui/phone/slider/horizontal_hover_bar.png",
+    "ext": "png",
+    "size": 702
+  },
+  {
+    "id": "cfe739c4fd8b",
+    "name": "horizontal_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/slider/horizontal_hover_thumb.png",
+    "ext": "png",
+    "size": 141
+  },
+  {
+    "id": "c239740057fb",
+    "name": "horizontal_idle_bar",
+    "kind": "image",
+    "relPath": "gui/phone/slider/horizontal_idle_bar.png",
+    "ext": "png",
+    "size": 703
+  },
+  {
+    "id": "10770b556190",
+    "name": "horizontal_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/slider/horizontal_idle_thumb.png",
+    "ext": "png",
+    "size": 140
+  },
+  {
+    "id": "79697f406101",
+    "name": "vertical_hover_bar",
+    "kind": "image",
+    "relPath": "gui/phone/slider/vertical_hover_bar.png",
+    "ext": "png",
+    "size": 1371
+  },
+  {
+    "id": "a6c665c8127e",
+    "name": "vertical_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/slider/vertical_hover_thumb.png",
+    "ext": "png",
+    "size": 146
+  },
+  {
+    "id": "ba4ecbda8336",
+    "name": "vertical_idle_bar",
+    "kind": "image",
+    "relPath": "gui/phone/slider/vertical_idle_bar.png",
+    "ext": "png",
+    "size": 1373
+  },
+  {
+    "id": "0a1fdd20cc4e",
+    "name": "vertical_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/phone/slider/vertical_idle_thumb.png",
+    "ext": "png",
+    "size": 145
+  },
+  {
+    "id": "931ab4a00130",
+    "name": "textbox",
+    "kind": "image",
+    "relPath": "gui/phone/textbox.png",
+    "ext": "png",
+    "size": 13292
+  },
+  {
+    "id": "5d57e8514242",
+    "name": "horizontal_hover_bar",
+    "kind": "image",
+    "relPath": "gui/scrollbar/horizontal_hover_bar.png",
+    "ext": "png",
+    "size": 462
+  },
+  {
+    "id": "d1e18a7f51c8",
+    "name": "horizontal_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/scrollbar/horizontal_hover_thumb.png",
+    "ext": "png",
+    "size": 465
+  },
+  {
+    "id": "9bbc88102293",
+    "name": "horizontal_idle_bar",
+    "kind": "image",
+    "relPath": "gui/scrollbar/horizontal_idle_bar.png",
+    "ext": "png",
+    "size": 464
+  },
+  {
+    "id": "6d9a7ec4ce53",
+    "name": "horizontal_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/scrollbar/horizontal_idle_thumb.png",
+    "ext": "png",
+    "size": 464
+  },
+  {
+    "id": "c55dd94740de",
+    "name": "vertical_hover_bar",
+    "kind": "image",
+    "relPath": "gui/scrollbar/vertical_hover_bar.png",
+    "ext": "png",
+    "size": 803
+  },
+  {
+    "id": "f0f2da830cd2",
+    "name": "vertical_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/scrollbar/vertical_hover_thumb.png",
+    "ext": "png",
+    "size": 805
+  },
+  {
+    "id": "2c407ed72857",
+    "name": "vertical_idle_bar",
+    "kind": "image",
+    "relPath": "gui/scrollbar/vertical_idle_bar.png",
+    "ext": "png",
+    "size": 804
+  },
+  {
+    "id": "57c9b208d8c5",
+    "name": "vertical_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/scrollbar/vertical_idle_thumb.png",
+    "ext": "png",
+    "size": 804
+  },
+  {
+    "id": "d338bd3cac11",
+    "name": "skip",
+    "kind": "image",
+    "relPath": "gui/skip.png",
+    "ext": "png",
+    "size": 721
+  },
+  {
+    "id": "9593c2bae0dc",
+    "name": "horizontal_hover_bar",
+    "kind": "image",
+    "relPath": "gui/slider/horizontal_hover_bar.png",
+    "ext": "png",
+    "size": 521
+  },
+  {
+    "id": "a1b473cc69d7",
+    "name": "horizontal_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/slider/horizontal_hover_thumb.png",
+    "ext": "png",
+    "size": 114
+  },
+  {
+    "id": "7e3a2316bfdd",
+    "name": "horizontal_idle_bar",
+    "kind": "image",
+    "relPath": "gui/slider/horizontal_idle_bar.png",
+    "ext": "png",
+    "size": 522
+  },
+  {
+    "id": "1f940952c06d",
+    "name": "horizontal_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/slider/horizontal_idle_thumb.png",
+    "ext": "png",
+    "size": 114
+  },
+  {
+    "id": "83398416257c",
+    "name": "vertical_hover_bar",
+    "kind": "image",
+    "relPath": "gui/slider/vertical_hover_bar.png",
+    "ext": "png",
+    "size": 836
+  },
+  {
+    "id": "2e9e1e315c03",
+    "name": "vertical_hover_thumb",
+    "kind": "image",
+    "relPath": "gui/slider/vertical_hover_thumb.png",
+    "ext": "png",
+    "size": 111
+  },
+  {
+    "id": "7f86f860a44f",
+    "name": "vertical_idle_bar",
+    "kind": "image",
+    "relPath": "gui/slider/vertical_idle_bar.png",
+    "ext": "png",
+    "size": 838
+  },
+  {
+    "id": "3ffb03e99fdf",
+    "name": "vertical_idle_thumb",
+    "kind": "image",
+    "relPath": "gui/slider/vertical_idle_thumb.png",
+    "ext": "png",
+    "size": 111
+  },
+  {
+    "id": "b659a5dd73b8",
+    "name": "textbox",
+    "kind": "image",
+    "relPath": "gui/textbox.png",
+    "ext": "png",
+    "size": 10916
+  },
+  {
+    "id": "82e4d9ddfd5b",
+    "name": "thoughtbubble",
+    "kind": "image",
+    "relPath": "gui/thoughtbubble.png",
+    "ext": "png",
+    "size": 4215
+  },
+  {
+    "id": "6960f7799a04",
+    "name": "window_icon",
+    "kind": "image",
+    "relPath": "gui/window_icon.png",
+    "ext": "png",
+    "size": 18037
+  }
+]

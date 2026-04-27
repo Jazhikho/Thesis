@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "name": "",
+  "created_with": "",
+  "characters": [
+    {
+      "id": "char_e_4fe27b",
+      "description": "",
+      "renpy_name": "e",
+      "display_name": "Eileen",
+      "color": null,
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_j_f8c5ea",
+      "description": "",
+      "renpy_name": "j",
+      "display_name": "Jack",
+      "color": "#a8c0e8",
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_i_5c9f7a",
+      "description": "",
+      "renpy_name": "i",
+      "display_name": "Iria",
+      "color": "#e8b8c8",
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_mira_4a2519",
+      "description": "",
+      "renpy_name": "mira",
+      "display_name": "Mira",
+      "color": "#c8e8b8",
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_pilot_4211eb",
+      "description": "",
+      "renpy_name": "pilot",
+      "display_name": "Pilot",
+      "color": "#b8b8d8",
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_underclassman1_b29dc2",
+      "description": "",
+      "renpy_name": "underclassman1",
+      "display_name": "First-year",
+      "color": "#a0a0a0",
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_underclassman2_a953a5",
+      "description": "",
+      "renpy_name": "underclassman2",
+      "display_name": "First-year",
+      "color": "#909090",
+      "voice_tag": null,
+      "advanced": {}
+    },
+    {
+      "id": "char_other_students_26b2a0",
+      "description": "",
+      "renpy_name": "other_students",
+      "display_name": "Other students",
+      "color": "#888888",
+      "voice_tag": null,
+      "advanced": {}
+    }
+  ],
+  "variables": [],
+  "flags": [],
+  "items": [],
+  "locations": [],
+  "unmanaged": [],
+  "preferences": {
+    "simple_mode": false,
+    "tutorial_dismissed": false
+  }
+}

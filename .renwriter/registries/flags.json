@@ -1,0 +1,12 @@
+[
+  {
+    "id": "7f9a74b870f5",
+    "name": "quick_menu",
+    "kind": "flag",
+    "value": "True",
+    "source": {
+      "file": "screens.rpy",
+      "line": 264
+    }
+  }
+]

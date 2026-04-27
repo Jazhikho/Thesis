@@ -1,11 +1,32 @@
 init python:
 
     _RESPONSE_TABLE = {
-        ("alex", "rupture_boundary", "healthy"): "alex_boundary_rupture_healthy",
-        ("alex", "rupture_boundary", "strained"): "alex_boundary_rupture_strained",
-        ("alex", "rupture_boundary", "mixed"): "alex_boundary_rupture_mixed",
-        ("alex", "repair_accountable_apology", "cautious_trust"): "alex_apology_cautious",
-        ("alex", "care_maintenance_labor", "mixed"): "alex_care_maintenance_mixed",
+        # Iria — rupture responses by condition band
+        ("iria", "rupture_boundary", "healthy"): "iria_boundary_rupture_healthy",
+        ("iria", "rupture_boundary", "strained"): "iria_boundary_rupture_strained",
+        ("iria", "rupture_boundary", "mixed"): "iria_boundary_rupture_mixed",
+        ("iria", "rupture_value_conflict", "healthy"): "iria_value_conflict_healthy",
+        ("iria", "rupture_value_conflict", "strained"): "iria_value_conflict_strained",
+        ("iria", "rupture_value_conflict", "mixed"): "iria_value_conflict_mixed",
+        ("iria", "rupture_neglect", "strained"): "iria_neglect_strained",
+        ("iria", "rupture_neglect", "mixed"): "iria_neglect_mixed",
+
+        # Iria — repair responses by condition band
+        ("iria", "repair_accountable_apology", "healthy"): "iria_apology_healthy",
+        ("iria", "repair_accountable_apology", "strained"): "iria_apology_strained",
+        ("iria", "repair_accountable_apology", "mixed"): "iria_apology_mixed",
+        ("iria", "repair_changed_behavior", "strained"): "iria_changed_behavior_strained",
+        ("iria", "repair_changed_behavior", "mixed"): "iria_changed_behavior_mixed",
+        ("iria", "repair_truth_disclosure", "strained"): "iria_truth_disclosure_strained",
+        ("iria", "repair_truth_disclosure", "mixed"): "iria_truth_disclosure_mixed",
+        ("iria", "repair_boundary_renegotiation", "mixed"): "iria_boundary_renegotiation_mixed",
+        ("iria", "care_maintenance_labor", "strained"): "iria_care_maintenance_strained",
+        ("iria", "care_maintenance_labor", "mixed"): "iria_care_maintenance_mixed",
+
+        # Iria — generic fallbacks by condition band
+        ("iria", "generic", "healthy"): "iria_generic_healthy",
+        ("iria", "generic", "strained"): "iria_generic_strained",
+        ("iria", "generic", "mixed"): "iria_generic_mixed",
     }
 
 
