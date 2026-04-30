@@ -46,6 +46,18 @@ define faculty_officer = Character("Faculty Officer", color="#a0a0a8")
 
 ## Game-wide flags — set by story choices, read by gating logic
 
+default iria_state.trust = 0.5
+default iria_state.warmth = 0.5
+default iria_state.boundary_respect = 0.7
+default iria_state.motive_intelligibility = 0.5
+default iria_state.shared_reality = 0.75
+default iria_state.outcome_state = "RENEWED_TRUST"
+default renewed_trust.trust = 0.5
+default renewed_trust.warmth = 0.5
+default renewed_trust.boundary_respect = 0.7
+default renewed_trust.motive_intelligibility = 0.5
+default renewed_trust.shared_reality = 0.75
+
 default day1_morning_jack_response_1 = ""
 
 

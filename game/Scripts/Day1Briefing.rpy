@@ -28,36 +28,86 @@ label day1_briefing:
 
     vale "Covier. Rodriguez. Start at the point after impact."
 
-    hide vale
     show jack neutral at left
-    show iria neutral at right
     with dissolve
+    show vale neutral at right
+    with move
+    
 
     j "Immediately after the impact, the emergency lights came on. The cabin was tilted. The pilot was unconscious. We had multiple injured students and a breach near the rear."
 
-
-
-    i "Two students were thrown clear. We did not know that yet. We were still counting inside."
-
     vale "Who took charge of the cabin?"
 
-    j "I initiated triage and headcount."
+    menu:
+        "I did":
+            $ day1_briefing_jack_response_1 = "triage"
+            j "I initiated triage and headcount."
+        "No one exactly took charge":
+            $ day1_briefing_jack_response_1 = "no_charge"
+            j "No one exactly took charge. We all did what we could."
+        "I checked the outside for survivors. I found nothing." if prologue_action == "check_outside":
+            $ day1_briefing_jack_response_1 = "outside"
+            j "I checked the outside for survivors. I found nothing."
+        "I went for the pilot. Iria stayed behind to count the students." if prologue_action == "secure_pilot":
+            $ day1_briefing_jack_response_1 = "outside"
+            j "I went outside the craft to check on the pilot. Iria stayed behind to count the students."
 
-    i "We both did."
+    show value neutral at center
+    with move
+    show iria neutral at right
+    with dissolve
 
-    j "I called the hold."
+    if day1_briefing_jack_response_1 == "outside":
+        i "Right, *YOU* could run outside, but *I* couldn't?"
+        vale "Ms. Rodriguez, please."
+        n "Iria crossed her arms and looked away."
+    else:
+        if rupture_tone == "order":
+            i "No, you ran outside, then came back in trying to tell us what to do like some kinda hero."
+        elif rupture_tone == "plead":
+            i "You went outside first."
+        elif rupture_tone == "calm":
+            i "Pfft. Right. You were running around all over the place trying to figure out what to do."
+        elif rupture_tone == "move" and day1_briefing_jack_response_1 == "no_charge":
+            i "You're being too vague. You went —"
+            vale "Ms. Rodriguez, please."
+            n "Iria crossed her arms and looked away."
+        else: 
+            i "Bullshit."
 
-    i "Loudly."
+    n "A short silence. Vale watched them closely."
 
-    n "A short silence. Vale watched them the way you watch two wires that might be touching."
+    vale "Well, Ms. Rodriguez? You might as well clarify the record."
 
-    vale "Ms. Rodriguez."
+    hide jack
+    with dissolve
+    show vale at left
+    with move
 
-    i "There was an open breach. Mira Santos was missing. Her harness was open. Her notebook was still in the cabin."
+    if prologue_action == "secure_pilot":
+        i "When we crashed, Jack asked me to check the others while he checked on the pilot. The door to the cockpit was jammed shut, so Jack went outside to go around the craft."
+    else:
+        i "When we crashed, Jack rushed outside. I thought it was important to check on the others."
 
-    safety_officer "And your conclusion."
+    i "When he returned, he ordered everyone to stay in the transport."
 
-    i "That she had gone out through the breach."
+    if day1_morning_jack_response_1 != "shutting down" and day1_morning_jack_response_2 != "shutting down":
+        show vale neutral at center
+        with move
+        show jack neutral at left
+        with dissolve
+        if day1_morning_jack_response_2 == "doubt":
+            j "... It seemed like the right thing to do at the time."
+        elif day1_morning_jack_response_1 == "defensiveness" or day1_morning_jack_response_2 == "defensiveness":
+            j "I was trying to make sure that no one wandered off into the storm."
+        elif day1_morning_jack_response_2 == "doubling down":
+            j "I made a judgement call."
+        else: 
+            j "I was trying to make sure that no one wandered off into the storm."
+
+    i "I had completed a count by then and realized that we were missing someone."
+
+    n "There was a pause."
 
     j "That she was not in the cabin. Not that pursuit was safe."
 

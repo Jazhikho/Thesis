@@ -4,15 +4,6 @@ label prologue_m1:
 
     # Initialize the Jack-Iria relationship at a healthy baseline.
     # They are close before the crash — trust and warmth are high.
-    python:
-        iria_state = ensure_relationship_state("iria")
-        iria_state.trust = 0.5
-        iria_state.warmth = 0.5
-        iria_state.boundary_respect = 0.7
-        iria_state.motive_intelligibility = 0.5
-        iria_state.shared_reality = 0.75
-        iria_state.outcome_state = OutcomeState.RENEWED_TRUST
-        iria_state.condition_band = "healthy"
 
     scene black
     play ambience "audio/rain_far.ogg" fadein 2.0
@@ -50,12 +41,14 @@ label prologue_m1:
     menu:
         "Who knows?":
             $ prologue_tone = "dense"
+            $ iria_state.shared_reality -= 0.05
             j "I don't know. Maybe they're just curious."
             i "Maybe they're just stupid."
             j "Iria."
             show iria neutral
         "Maybe they think we're a couple.":
             $ prologue_tone = "tease"
+            $ iria_state.shared_reality += 0.05
             j "Maybe they think we're a couple."
             i "That's not a thing."
             j "Oh?"
@@ -93,7 +86,7 @@ label prologue_m1:
         i "There’s a pool?"
 
     n "Mira Santos sat two rows up with her harness unfastened halfway and her field notebook tucked under one leg like it might jump ship."
-    n "Second-year. Eighteen and already too smart when she got nervous. Too brave when she got embarrassed."
+    n "Second-year. Nineteen and already too smart when she got nervous. Too brave when she got embarrassed."
     n "The kind of student faculty called promising when they meant exhausting."
 
     j "Harness."
