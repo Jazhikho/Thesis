@@ -11,25 +11,35 @@ label day1_briefing:
     n "Mid-morning. The briefing room smelled like damp coats and hard white light."
     n "Route maps were pinned along the rear wall. A recorder was already running. Several crash survivors sat along the back row, quiet and restless."
 
-    show jack guarded at left
-    show iria controlled_distance at right
+    show jack neutral at left
+    show iria neutral at right
     with dissolve
 
     n "Jack and Iria stood on opposite sides of the same table. Neither sat."
-
+    hide jack
+    hide iria
+    show director vale neutral at center
+    with dissolve
     vale "This is a preliminary review, not a fault hearing."
 
-    safety_officer "We are establishing sequence, conditions, and current needs."
+    vale "We are establishing sequence, conditions, and current needs."
 
     vale "Accuracy matters. Precision matters. If you are uncertain, say uncertain."
 
     vale "Covier. Rodriguez. Start at the point after impact."
 
-    j "Emergency lights came on. The cabin was tilted. Pilot Venn was unconscious. We had multiple injured students and one damaged breach near the rear."
+    hide vale
+    show jack neutral at left
+    show iria neutral at right
+    with dissolve
+
+    j "Immediately after the impact, the emergency lights came on. The cabin was tilted. The pilot was unconscious. We had multiple injured students and a breach near the rear."
+
+
 
     i "Two students were thrown clear. We did not know that yet. We were still counting inside."
 
-    safety_officer "Who took charge of the cabin?"
+    vale "Who took charge of the cabin?"
 
     j "I initiated triage and headcount."
 

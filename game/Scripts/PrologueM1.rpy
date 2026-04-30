@@ -54,27 +54,23 @@ label prologue_m1:
             i "Maybe they're just stupid."
             j "Iria."
             show iria neutral
-            $ interpret_action("iria", "prologue_tone_dense", action_tags=["motive_intelligibility"], context_tags=["low_stakes"]) 
         "Maybe they think we're a couple.":
             $ prologue_tone = "tease"
             j "Maybe they think we're a couple."
             i "That's not a thing."
             j "Oh?"
             show iria happy
-            $ interpret_action("iria", "prologue_tone_tease", action_tags=["shared_reality"], context_tags=["low_stakes"])
         "Maybe I got something on my face?":
             $ prologue_tone = "deflect"
             j "Maybe I got something on my face?"
             show iria neutral
             i "What?"
             j "I don't know. Maybe it's just a coincidence."
-            $ interpret_action("iria", "prologue_tone_deflect", action_tags=["shared_reality"], context_tags=["low_stakes"])
         "It's not often they see their sempais outside of class.":
             $ prologue_tone = "direct"
             j "It's not often they see their sempais outside of class."
             show iria neutral
             i "Huh. I guess that makes sense."
-            $ interpret_action("iria", "prologue_tone_direct", action_tags=["motive_intelligibility"], context_tags=["low_stakes"])
 
     n "With a shrug, she looked out the window."
 
@@ -201,7 +197,7 @@ label prologue_m1:
     with vpunch
     play ambience "audio/ringing.ogg"
 
-    pause 1.0
+    pause 3.0
 
     scene bg_crash_interior_dark
     with dissolve
@@ -230,6 +226,7 @@ label prologue_m1:
 
     menu:
         "Secure the pilot":
+            $ prologue_action = "secure_pilot"
             j "Check the others, I'm going to check the pilot."
             i "Yeah, I'm fine, nothing broken."
             j "I... I could see you're ok, I meant —"
@@ -237,12 +234,11 @@ label prologue_m1:
             n "After a beat, Jack moved toward the front of the cabin, but stopped - the door was jammed shut."
             n "Making a quick decision, Jack moved through the open hatch, and disappeared into the rain filled darkness."
             hide jack
-            $ interpret_action("iria", "prologue_priority_pilot", action_tags=["care_maintenance"], context_tags=["high_effort", "costly"])
         "Check the outside for survivors":
+            $ prologue_action = "check_outside"
             n "Jack moved through the open hatch, and disappeared into the rain filled darkness."
             hide jack
             i "Ugh. Typical."
-            $ interpret_action("iria", "prologue_priority_cabin", action_tags=["rupture_neglect"], context_tags=["low_stakes"])
     
     n "She untangled her harness and began to call out to the others."
     i "Sound off if you can answer."
@@ -261,7 +257,7 @@ label prologue_m1:
 
     j "Mira?"
 
-    pause 0.5
+    pause 3.0
 
     n "Silence echoed in reply."
 
@@ -350,7 +346,6 @@ label prologue_m1:
             i "—You stay and try, I'll *do.*"
             n "Iria moved past him, her eyes hard."
             hide iria
-            $ interpret_action("iria", "prologue_rupture_calm", action_tags=["repair_boundary_renegotiation"], context_tags=["high_effort"])
         "Make it an order":
             $ rupture_tone = "order"
             j "I said no."
@@ -361,14 +356,12 @@ label prologue_m1:
             hide impact_flash
             with Dissolve(0.08)
             i "You're not the boss of me, Jack. You are not my *anything*."
-            $ interpret_action("iria", "prologue_rupture_order", action_tags=["rupture_boundary"], context_tags=["high_impact", "public"])
         "Drop formality and plead":
             $ rupture_tone = "plead"
             show jack neutral
             j "Iria, please don’t."
             show iria neutral
             n "She hesitated for one visible second. Then she hardened again."
-            $ interpret_action("iria", "prologue_rupture_plead", action_tags=["care_maintenance"], context_tags=["high_effort", "costly"])
             show iria angry
             i "You stay, then. Keep them together. Keep them alive. Do the thing you're good at."
             with move
@@ -377,7 +370,6 @@ label prologue_m1:
             $ rupture_tone = "move"
             n "Jack silently moved to the side, allowing Iria to pass."
             hide iria
-            $ interpret_action("iria", "prologue_rupture_move", action_tags=["rupture_boundary"], context_tags=["high_impact", "public"])
 
     play sound "audio/hatch_forced.ogg"
 

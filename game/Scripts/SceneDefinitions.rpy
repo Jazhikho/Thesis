@@ -2,6 +2,32 @@
 # Prologue-specific definitions live in PrologueDefinitions.rpy.
 # Replace Solid() placeholders with layered images when art is ready.
 
+init -3 python:
+
+    def thesis_bg(path):
+        """
+        Purpose: Scale a background image to the full logical stage size.
+
+        Parameters:
+            path: Path to the image file (relative to the game/ directory).
+
+        Returns:
+            A Ren'Py Transform for use in `scene` / `show` on the background layer.
+        """
+        return Transform(path, xysize=(1920, 1080), fit="cover")
+
+    def thesis_sprite(path):
+        """
+        Purpose: Scale a character sprite to a consistent on-screen height.
+
+        Parameters:
+            path: Path to the image file (relative to the game/ directory).
+
+        Returns:
+            A Ren'Py Transform for use with `show` and built-in positions (left, right, center).
+        """
+        return Transform(path, ysize=880, fit="contain")
+
 
 ## Supporting cast — speaking roles introduced after the Prologue
 
@@ -20,12 +46,7 @@ define faculty_officer = Character("Faculty Officer", color="#a0a0a8")
 
 ## Game-wide flags — set by story choices, read by gating logic
 
-default jack_reads_iria_flag = ""
-default jack_thinks_iria_reads_him_flag = ""
-default day2_interstitial_choice = ""
-default day3_joint_line_choice = ""
-default day3_seminar_approach = ""
-default day4_care_labor_choice = ""
+default day1_morning_jack_response_1 = ""
 
 
 ## Sprite size constants
@@ -37,85 +58,85 @@ define BUST_XY = (360, 720)
 ## Additional Jack expressions (Acts 1-4)
 ## Mapped to 4 available variants; replace with dedicated art when generated.
 
-image jack guarded    = "images/jack_annoyed.png"
-image jack tired      = "images/jack_sad.png"
-image jack regret     = "images/jack_sad.png"
-image jack resolve    = "images/jack_neutral.png"
-image jack softened   = "images/jack_happy.png"
-image jack shut_down  = "images/jack_sad.png"
-image jack listening  = "images/jack_neutral.png"
+image jack guarded    = thesis_sprite("images/jack_annoyed.png")
+image jack tired      = thesis_sprite("images/jack_sad.png")
+image jack regret     = thesis_sprite("images/jack_sad.png")
+image jack resolve    = thesis_sprite("images/jack_neutral.png")
+image jack softened   = thesis_sprite("images/jack_happy.png")
+image jack shut_down  = thesis_sprite("images/jack_sad.png")
+image jack listening  = thesis_sprite("images/jack_neutral.png")
 
 
 ## Additional Iria expressions (Acts 1-4)
 ## Mapped to 4 available variants; replace with dedicated art when generated.
 
-image iria angry              = "images/iria_annoyed.png"
-image iria skeptical          = "images/iria_annoyed.png"
-image iria tired              = "images/iria_sad.png"
-image iria focused            = "images/iria_neutral.png"
-image iria vulnerable         = "images/iria_sad.png"
-image iria controlled_distance = "images/iria_neutral.png"
-image iria defensive          = "images/iria_annoyed.png"
+image iria angry              = thesis_sprite("images/iria_annoyed.png")
+image iria skeptical          = thesis_sprite("images/iria_annoyed.png")
+image iria tired              = thesis_sprite("images/iria_sad.png")
+image iria focused            = thesis_sprite("images/iria_neutral.png")
+image iria vulnerable         = thesis_sprite("images/iria_sad.png")
+image iria controlled_distance = thesis_sprite("images/iria_neutral.png")
+image iria defensive          = thesis_sprite("images/iria_annoyed.png")
 
 
 ## Asuka sprites
 ## Mapped to 4 available variants; replace with dedicated art when generated.
 
-image asuka neutral  = "images/asuka_neutral.png"
-image asuka annoyed  = "images/asuka_annoyed.png"
-image asuka concerned = "images/asuka_sad.png"
-image asuka blunt    = "images/asuka_annoyed.png"
-image asuka leaving  = "images/asuka_neutral.png"
+image asuka neutral  = thesis_sprite("images/asuka_neutral.png")
+image asuka annoyed  = thesis_sprite("images/asuka_annoyed.png")
+image asuka concerned = thesis_sprite("images/asuka_sad.png")
+image asuka blunt    = thesis_sprite("images/asuka_annoyed.png")
+image asuka leaving  = thesis_sprite("images/asuka_neutral.png")
 
 
 ## Yuki sprites
 ## Mapped to 4 available variants; replace with dedicated art when generated.
 
-image yuki neutral  = "images/yuki_neutral.png"
-image yuki precise  = "images/yuki_neutral.png"
-image yuki concerned = "images/yuki_sad.png"
-image yuki wrong    = "images/yuki_sad.png"
+image yuki neutral  = thesis_sprite("images/yuki_neutral.png")
+image yuki precise  = thesis_sprite("images/yuki_neutral.png")
+image yuki concerned = thesis_sprite("images/yuki_sad.png")
+image yuki wrong    = thesis_sprite("images/yuki_sad.png")
 
 
 ## Raven sprites
 ## Only neutral/pragmatic used; single base image available for pragmatic.
 
-image raven neutral   = "images/raven_neutral.png"
-image raven pragmatic = "images/raven_neutral.png"
+image raven neutral   = thesis_sprite("images/raven_neutral.png")
+image raven pragmatic = thesis_sprite("images/raven_neutral.png")
 
 
 ## Cooper sprites (bust only — procedural pressure role)
 ## Single base image available; stern shares it until dedicated art is generated.
 
-image cooper neutral = "images/cooper.png"
-image cooper stern   = "images/cooper.png"
+image cooper neutral = thesis_sprite("images/cooper.png")
+image cooper stern   = thesis_sprite("images/cooper.png")
 
 
 ## Vale — single base image (one expression)
-image vale neutral = "images/vale.png"
+image vale neutral = thesis_sprite("images/vale.png")
 
 
 ## Eli — single image (dialogue-only role; no show call in scripts yet)
-image eli = "images/Eli.png"
+image eli = thesis_sprite("images/Eli.png")
 
 
 ## Backgrounds — Academy interiors
 
-image bg_infirmary_corridor = "images/bg_infirmary_corridor.png"
-image bg_briefing_room      = "images/bg_briefing_room.png"
-image bg_records_classroom  = "images/bg_records_classroom.png"
-image bg_seminar_room       = "images/bg_seminar_room.png"
-image bg_hearing_room       = "images/bg_hearing_room.png"
-image bg_supply_room        = "images/bg_supply_room.png"
-image bg_shower_room        = "images/bg_shower_room.png"
+image bg_infirmary_corridor = thesis_bg("images/bg_infirmary_corridor.png")
+image bg_briefing_room      = thesis_bg("images/bg_briefing_room.png")
+image bg_records_classroom  = thesis_bg("images/bg_records_classroom.png")
+image bg_seminar_room       = thesis_bg("images/bg_seminar_room.png")
+image bg_hearing_room       = thesis_bg("images/bg_hearing_room.png")
+image bg_supply_room        = thesis_bg("images/bg_supply_room.png")
+image bg_shower_room        = thesis_bg("images/bg_shower_room.png")
 
 
 ## Backgrounds — Academy exteriors
 
-image bg_covered_walkway      = "images/bg_covered_walkway.png"
-image bg_covered_walkway_rain = "images/bg_covered_walkway_rain.png"
-image bg_crash_site_day       = "images/bg_crash_site_day.png"
-image bg_ditch_line           = "images/bg_crash_site_day.png"  ## aliased to crash site — no separate scene
+image bg_covered_walkway      = thesis_bg("images/bg_covered_walkway.png")
+image bg_covered_walkway_rain = thesis_bg("images/bg_covered_walkway_rain.png")
+image bg_crash_site_day       = thesis_bg("images/bg_crash_site_day.png")
+image bg_ditch_line           = thesis_bg("images/bg_crash_site_day.png")  ## aliased to crash site — no separate scene
 
 
 ## Backgrounds — endings (art pending)

@@ -6,19 +6,19 @@ init -1 python:
 
 ## Narrator and speaking roles
 define n = Character(None, what_color="#dcdcdc")
-define j = Character("Jack", color="#a8c0e8")
-define i = Character("Iria", color="#e8b8c8")
+define j = Character("Jack", color="#4c3bec")
+define i = Character("Iria", color="#be2a2a")
 define mira = Character("Mira", color="#c8e8b8")
 define pilot = Character("Pilot", color="#b8b8d8")
 define underclassman1 = Character("First-year", color="#a0a0a0")
 define underclassman2 = Character("First-year", color="#909090")
 define other_students = Character("Other students", color="#888888")
 define scattered_laughter = Character(None, what_color="#a0a0a0")
-define silence_beat = Character(None, what_color="#808080")
 
 ## Prologue choice flags (persist across the scene)
 default prologue_tone = ""
 default prologue_priority = ""
+default prologue_action = ""
 default rupture_tone = ""
 
 ## Positions for extras

@@ -4,29 +4,29 @@
 # gets one read on Iria wrong, and speaks in concrete personal terms
 # rather than thematic aphorisms.
 
+#Jack is still processing the crash and the events of the night, Asuka will prod, trying to get him to talk, recognizing he needs to open up. Jack can respond with doubt, defensiveness, doubling down, or shutting down. Asuka gives her own thoughts, which is in line with Iria's decision, which again produces doubt, defensiveness, doubling down, or shutting down.
+
 label day1_morning:
 
     scene bg_infirmary_corridor
     with dissolve
 
     n "Early morning. The infirmary overflow corridor smelled like antiseptic, wet fabric, and something electrical that had burned hours ago and nobody had found yet."
-    n "Students from the crash were on cots. Some sleeping. Some pretending."
-    n "The storm had passed. Everything it left behind was gray."
+    n "Students from the crash were on cots. Some sleeping. Some still in shock."
 
     show jack tired at left
     with dissolve
 
     n "Jack had not slept."
-    n "He was sitting against the wall with a paper cup of coffee that had gone lukewarm sometime around four. A clipboard on one knee. Three forms he had read enough times that the words had stopped meaning anything."
-    n "He kept lifting the cup anyway. Not to drink. Just to have something in his hands that was not the memory of the hatch."
+    n "He was sitting against the wall with a paper cup of coffee that had gone lukewarm sometime around four. A data pad on one knee. A form on display he had read through enough times that the words had stopped meaning anything."
+    n "He kept fiddling with the cup. Not to drink. Just to have something in his hands that was not the memory of the hatch."
 
     show asuka concerned at right
     with dissolve
 
-    n "Asuka Creed came down the corridor too fast for the hour. Jacket over one shoulder, hair pulled back badly, and the expression she got when anger was doing the work worry usually did."
-
     asuka "Aniki."
 
+    n "Asuka Creed. Appeared out of nowhere, her jacket over one shoulder, hair pulled back badly, and the expression she got when anger was doing the work worry usually did."
     n "She dropped into the chair beside him hard enough to rattle the clipboard off his knee, caught it before it hit the floor, and shoved it back at him."
 
     asuka "Ya look terrible."
@@ -51,15 +51,21 @@ label day1_morning:
 
     j "Noted."
 
+    n "Asuka wasn't family, but she might as well have been. She and Jack had had spent every summer together here on Paradise since they were kids, and she had never been anything but his sister."
+
     asuka "Don't 'noted' me either."
 
     n "She grabbed the coffee cup out of his hand, sniffed it, and put it back with visible contempt."
 
     asuka "They find Mira?"
 
+    pause 3.0
+
     j "No."
 
-    n "Asuka went quiet for exactly one second. On her, that was the equivalent of a collapse."
+    n "Asuka went quiet."
+
+    show asuka sad
 
     asuka "She was in my practicum group. Last term."
 
@@ -69,13 +75,26 @@ label day1_morning:
 
     n "She stopped. Swallowed something. Kept going."
 
+    show asuka neutral
+
     asuka "Whatever. They're still looking, ne?"
 
     j "Yes."
 
     asuka "Good."
 
+    show asuka annoyed
+
     n "She rubbed her face with one hand. When she dropped it, she was angry again, which was easier."
+
+    if rupture_tone == "order":
+        show asuka neutral
+        asuka "It looks like she punched ya. Did she punch ya?"
+        j "..."
+        show asuka annoyed
+        asuka "I'm gonna find that b—"
+        j "Asuka. Please drop it?"
+        n "After a beat, Asuka rolled her eyes and moved on."
 
     asuka "And Iria?"
 
@@ -85,216 +104,136 @@ label day1_morning:
 
     j "No."
 
-    show asuka blunt
+    show asuka sad
 
-    asuka "So she ran out alone. In a storm. At night. Into terrain she didn't know. And came back with nothing."
+    n "They sat in silence for a moment."
 
-    j "Yes."
-
-    asuka "That's insane, Jack."
-
-    j "Asuka—"
-
-    asuka "No, seriously, that's— what was she thinking? She just left ya? Left the whole cabin? For what?"
-
-    n "He didn't answer. Because 'she was trying to find Mira' was true but it wasn't the whole thing, and the whole thing was a shape he couldn't hold yet."
-
-    asuka "I woulda punched her."
-
-    j "No you wouldn't."
-
-    asuka "Okay, I woulda yelled. A lot. Which is basically the same thing."
-
-    n "She kicked the leg of his chair."
-
-    asuka "Talk to me. Whacha think she was thinking?"
-
-    # CHOICE 1: How Jack reads Iria's decision to leave.
-    # This sets the interpretation frame for the entire game.
-    n "Why did she go?"
     menu:
-        "She couldn't leave Mira out there":
-            $ jack_reads_iria_flag = "duty_driven"
-
-            j "Not looking would have felt like... like leaving him to die."
-
-            show asuka annoyed
-            asuka "Doesn' make it smart."
-
-            j "I didn't say smart."
-
-            asuka "Nah, ya said it like it was noble. Which is worse, 'cause now ya making her the hero and ya the guy who watched."
-
-            n "That wasn't what he meant. But he could hear how it sounded."
-
+        "Maybe she was right to go out.":
+            $ day1_morning_jack_response_1 = "doubt"
+            show jack sad
+            j "Maybe she was right to go out."
+            asuka "Course she was. We don't leave people behind, ne?"
+            j "... I tried to stop her."
+            asuka "..."
+            j "... The whole situation is... just..."
+            n "Uncomfortably, Asuka shifted in her seat, looking away."
+            n "Jack looked down at his hands, then briefly shook his head, trying to clear his thoughts."
+            show jack neutral
+        "There were people in the cabin who needed me.":
+            $ day1_morning_jack_response_1 = "defensiveness"
+            show jack angry
+            j "Look, there were people in the cabin who needed me."
+            show asuka neutral
+            asuka "... I didn't say anything, aniki"
+            j "You don't have to, I know that look."
+            asuka "Yeah, so what? Still thinking she might be right..."
+            j "I was doing the right thing!"
+            asuka "Not saying you didn't..."
+            j "Good."
+            n "They sat in uncomfortably silence for a moment."
+            show jack neutral
+        "I made the right call.":
+            $ day1_morning_jack_response_1 = "doubling down"
+            show jack neutral
+            j "Going out into the storm was stupid. Iria should have known better."
+            asuka "I mean... Mira was still out there, aniki."
+            j "I know, but I made a judgement call. The right one."
+            asuka "If you say so, aniki..."
+            n "Jack shrugged. There wasn't much more to say, no uncertainty in his mind."
+        "Say nothing":
+            $ day1_morning_jack_response_1 = "shutting down"
+            show jack sad
             j "..."
+            asuka "Aniki, talk to me."
+            j "Nothing to say."
+            asuka "But—"
+            j "I'm not going to talk about this."
+            show asuka annoyed
+            asuka "Aniki, stop shutting me out."
+            n "He didn't answer."
 
-            asuka "Look, maybe she meant it that way. Maybe she just couldn't stand sitting still. Those ain't the same thing and ya don't get to pick which one it was for her."
+    asuka "Here me out, Aniki. Not sayin' ya did wrong. But... I prolly woulda gone out there too, so I get it."
 
-            $ interpret_action("iria", "jack_reads_duty_driven", action_tags=["repair_truth_disclosure"], context_tags=["low_stakes"])
+    j "... and I would have stopped you."
 
-        "She stops seeing obstacles once a person comes first":
-            $ jack_reads_iria_flag = "impulsive_loyal"
+    show asuka neutral
 
-            j "Once Iria decides a person comes first, she will blow through anything in the way. Orders. Terrain. Common sense. Whatever is there."
+    if rupture_tone == "order":
+        asuka "Ya think so? I woulda punched you too."
+    else:
+        asuka "Ya think so? I woulda punched you."
 
-            asuka "Sounds closer."
+    show jack angry
+    j "Aren't you supposed to take my side?"
+    asuka "I AM on your side, Aniki. I'm just sayin', I get it. Maybe she a little right, ne?"
 
-            j "Closer is not cleaner."
-
-            asuka "No, but at least ya calling it what it was. Dangerous."
-
-            j "She was not careless."
-
-            asuka "Neva said careless. Said dangerous. Those ain't the same thing and ya know it."
-
-            n "He did know it. He just did not want to be the one holding that word next to her name."
-
-            $ interpret_action("iria", "jack_reads_impulsive_loyal", action_tags=["rupture_misunderstanding"], context_tags=["low_stakes"])
-
-        "She thought I was wrong":
-            $ jack_reads_iria_flag = "defiant"
-
-            j "She thought I was wrong. And she wanted me to know it."
-
-            asuka "So this is about you now?"
-
-            j "That's not—"
-
-            asuka "Sounds like it. Sounds like 'she defied me and I'm mad about it.'"
-
-            j "That's not what I said."
-
-            asuka "It's what it sounds like from here, aniki."
-
-            n "He wanted to take it back. Not because it was wrong. Because hearing Asuka say it back made it sound petty, and the night had been too big for petty."
-
-            $ interpret_action("iria", "jack_reads_defiant", action_tags=["rupture_value_conflict"], context_tags=["low_stakes"])
-
-        "I don't know":
-            $ jack_reads_iria_flag = "refuses_read"
-
-            j "I don't know."
-
-            asuka "Bullshit."
-
-            j "Asuka."
-
-            asuka "No, seriously, bullshit. Ya sat in that cabin all night. Ya had nothin' to do but think. And ya tellin' me ya got no read on her at all?"
-
-            j "I'm telling you I don't have one I trust."
-
-            asuka "Well that's different. That's just ya being scared to pick wrong."
-
-            n "He didn't have anything to say to that."
-
-            $ interpret_action("iria", "jack_reads_refuses_read", action_tags=["repair_boundary_renegotiation"], context_tags=["low_stakes"])
-
-    # Shared transition — Asuka shifts to the second question.
-    n "She studied him for a second that felt longer than it was."
-
-    asuka "Whacha think she tellin' people ya did?"
-
-    # CHOICE 2: How Jack thinks Iria is telling the story of him.
-    # This sets his self-protective frame for future scenes.
-    n "What story is Iria telling about him?"
     menu:
-        "That I chose the cabin over Mira":
-            $ jack_thinks_iria_reads_him_flag = "chose_cabin"
-
-            j "That I chose the cabin over Mira."
-
-            asuka "Did ya?"
-
-            j "I chose the people I still had in front of me."
-
-            asuka "That not a no."
-
-            j "No."
-
-            # REVISION: less polished narration — rawer.
-            n "He wanted a version of that sentence that did not sound like a confession. He could not find one."
-
-            asuka "'Course she gonna be angry."
-
-        "That I hid behind procedure":
-            $ jack_thinks_iria_reads_him_flag = "procedural"
-
-            j "That I hid behind procedure."
-
-            asuka "Did ya?"
-
-            j "No."
-
-            asuka "Then don't start talkin' like her version gotta be the final one."
-
-            j "That is not how doubt works."
-
-            asuka "No, but it's how ya work. Ya hear one bad story about yaself and ya start furnishing the room."
-
-        "That I was trying to keep everyone alive, and she hated me for it":
-            $ jack_thinks_iria_reads_him_flag = "care_rejected"
-
-            j "That I was trying to keep everyone alive, and she hated me for what that meant."
-
-            asuka "Tha's either generous or stupid."
-
-            j "Those are not mutually exclusive."
-
-            asuka "With ya, it's prolly both."
-
-            n "He almost said 'maybe,' which would have proved her point so thoroughly it circled back around into something worse."
-
-        "That I was just in the way":
-            $ jack_thinks_iria_reads_him_flag = "beyond_reaching"
-
-            j "That I was just... the thing standing between her and the door."
-
-            asuka "Jack."
-
-            j "That's what it looked like."
-
-            asuka "Don't do that. Don't make yaself smaller than ya were."
-
-            j "I'm not."
-
-            asuka "Ya are. Ya literally just described yaself as furniture."
+        "...Maybe.":
+            $ day1_morning_jack_response_2 = "doubt"
+            show jack sad
+            j "... Maybe."
+            if day1_morning_jack_response_1 == "doubt":
+                j "... Fucking hell."
+        "I wasn't wrong, okay?":
+            $ day1_morning_jack_response_2 = "defensiveness"
+            if day1_morning_jack_response_1 == "defensiveness":
+                j "Why are you taking her side in this anyway? I was right!"
+            else:
+                j "I wasn't wrong, okay?"
+            j " This is getting nowhere, and it's starting to piss me off."
+        "No. It was a tough decision, but I made the right call.":
+            $ day1_morning_jack_response_2 = "doubling down"
+            show jack neutral
+            j "No. It was a tough decision, but I made the right call."
+        "Say nothing":
+            $ day1_morning_jack_response_2 = "shutting down"
+            show jack sad
+            j "..."
+            show asuka annoyed
+            asuka "Stop it Jack. Quit holdin' it in."
+            j "I don't have anything to say."
+            asuka "Idiot."
 
     # Closing — shared across all branches.
-    show asuka concerned
-
     n "Asuka stood up. She looked like she wanted to hit something."
 
     asuka "Look."
-    asuka "Ya don't owe anybody a prettier version of yaself than whatever ya were in that cabin. But ya also don't get to just— sit here and dissolve into the wall, okay?"
+    asuka "Ya don't owe anyone anythin'. But ya also don't get to just— ya know?"
 
-    j "I'm not dissolving."
-
-    asuka "Ya literally blending into the paint, aniki."
+    show jack neutral
+    j "Well stated."
 
     n "She punched his shoulder. Not gently."
 
-    asuka "I gotta go. They're reassigning Mira's practicum slot and somebody's gotta—"
+    asuka "You're so fucking frustrating, you know that?"
+
+    j "The feeling is mutual."
+
+    n "Asuka sighed and shook her head."
+
+    show asuka neutral
+
+    asuka "I gotta go. I'm just glad you're okay and not—"
 
     n "She stopped. Her jaw tightened."
 
-    asuka "Somebody's gotta cover it."
+    asuka "I'm glad you're okay."
 
     j "Asuka."
 
-    asuka "Don't. Don't do the nice voice. I'll start crying and then I'll have to kill ya and that's a lot of paperwork."
+    asuka "Don't. Don't do the nice voice. I'll start crying and then I'll have to kill ya."
 
     show asuka leaving
 
-    n "She was already moving. That was how Asuka handled things — she moved. Standing still was someone else's skill."
-
-    asuka "Don't be stupid while I'm gone."
-
-    n "She was around the corner before he could answer."
-    n "The corridor went quiet. The forms on his knee hadn't changed. The coffee was cold."
-    n "He sat there and tried to think about something that had a shape he could hold. Nothing came."
+    asuka "Just think about what I said, okay?"
 
     hide asuka
+
+    n "She was around the corner before he could answer."
+    n "The corridor went quiet. The coffee was cold."
+    n "He sat there and tried to think about something that had a shape he could hold. Nothing came."
+   
     with dissolve
 
     return
