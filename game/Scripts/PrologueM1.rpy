@@ -212,8 +212,6 @@ label prologue_m1:
 
     i "Not dead."
 
-    n "But certainly shaken."
-
     n "Rattled, Jack looked around the cabin. It was hard to see anything in the dark, but he could make out the forms of the other students in their seats, still strapped in."
     n "Then, with a flash of lightning, he saw that part of the cabin had been torn away, and beyond it, the jungle was visible in the distance."
 
@@ -260,7 +258,7 @@ label prologue_m1:
 
     i "Mira!"
 
-    n "Iria tried to exit the cabin, but Jack stops her."
+    n "Iria tried to exit the cabin, but Jack stopped her."
 
     pause 3.0
 
