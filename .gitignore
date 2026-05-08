@@ -28,3 +28,8 @@
 # IDE and editor
 .vscode/
 .idea/
+
+# Build artifacts / Ren'Py distribution outputs
+/Thesis-*-dists/
+/dists/
+*.zip
