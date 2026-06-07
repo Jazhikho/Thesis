@@ -26,6 +26,16 @@ Use this log for significant AI-assisted artifacts in this repository.
 - **Final Approver:** (pending)
 - **Commit Hash:** (pending)
 
+### 2026-06-07 - Codex Runtime Hotfix
+
+- **Task Purpose:** Fix a Day 1 briefing crash reported from the 1.0 build after the scene attempted to return into the later story sequence.
+- **Input Materials Used:** User-provided Ren'Py traceback screenshot; `game/Scripts/Day1Briefing.rpy`; release package copy under `ReleaseUpload/WhatWeLeftThere-1.0-win/`.
+- **AI Produced:** Removed trailing null-byte padding from `Day1Briefing.rpy` in source and release package copies; updated release notes.
+- **Human Actions / Input (Accepted / Rejected / Changed):** User reported the crash and asked whether it might affect all post-briefing scenes. Human review and final release approval remain pending.
+- **Validation Method:** Scanned all `.rpy` files for embedded null bytes; ran Ren'Py compile and lint on source; ran packaged lint on the release folder; pushed patched build to itch.io with Butler.
+- **Final Approver:** (pending)
+- **Commit Hash:** (pending)
+
 ### 2026-06-07 - Codex Built-In Image Generation
 
 - **Task Purpose:** Create dedicated final-scene background art for the three missing ending locations so all four endings have appropriate scene-specific visuals.

@@ -16,6 +16,7 @@
   - Added `game/images/bg_ending_transit_platform.png` for the distance ending: empty intra-campus transit platform with spatial separation and maintenance detail.
   - Updated `SceneDefinitions.rpy` so ending backgrounds use the dedicated art instead of placeholder aliases.
   - Synced `game/options.rpy` version to `1.0`.
+  - Removed null-byte padding from `Day1Briefing.rpy` so the briefing scene can return cleanly into the later story sequence.
 
 ## 1.1.0.0
 
