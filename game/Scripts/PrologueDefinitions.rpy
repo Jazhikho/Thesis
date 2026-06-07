@@ -54,16 +54,17 @@ image jack angry     = thesis_sprite("images/jack_annoyed.png")
 
 ## Iria — prologue expressions
 image iria neutral    = thesis_sprite("images/iria_neutral.png")
-image iria faint_smile = thesis_sprite("images/iria_happy.png")
+image iria faint_smile  = thesis_sprite("images/iria_happy.png")
+image iria slight_smile = thesis_sprite("images/iria_happy.png")
+image iria happy        = thesis_sprite("images/iria_happy.png")
 image iria caught     = thesis_sprite("images/iria_neutral.png")
 image iria grin       = thesis_sprite("images/iria_happy.png")
 image iria wary       = thesis_sprite("images/iria_annoyed.png")
 image iria turn       = thesis_sprite("images/iria_annoyed.png")
-image iria cold       = thesis_sprite("images/iria_annoyed.png")
 image iria hurt       = thesis_sprite("images/iria_sad.png")   ## used in PrologueM1 crash sequence
 image iria angry     = thesis_sprite("images/iria_annoyed.png")
-image iria cold     = thesis_sprite("images/iria_annoyed.png")
-image iria annoyed  = thesis_sprite("images/iria_annoyed.png")
+image iria cold      = thesis_sprite("images/iria_annoyed.png")
+image iria annoyed   = thesis_sprite("images/iria_annoyed.png")
 
 ## Mira — prologue only (single base image available)
 image mira neutral    = thesis_sprite("images/mira.png")

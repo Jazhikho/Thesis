@@ -1,6 +1,6 @@
-# Day 2 Interstitial — Four paths based on the player's choice in Day2Callback.
-# Each path is a self-contained scenelet that demonstrates a different
-# repair strategy (or deliberate non-action) and calls interpret_action.
+# Day 2 Interstitial — Four paths from Day2Callback choice.
+# Each is a self-contained midday scene demonstrating a different approach.
+# Cascade: day1_briefing_describe_choice affects texture in each path.
 
 label day2_interstitial:
 
@@ -23,7 +23,10 @@ label day2_interstitial_truth:
     scene bg_crash_site_day
     with dissolve
 
-    n "Midday at the route edge. Recovery markers still stood in wet soil where the ground had not swallowed them. The broken corridor through brush was narrower in daylight than it felt in memory."
+    stop ambience fadeout 1.0
+    play ambience "audio/rain_far.ogg" fadein 2.0
+
+    n "Midday at the route edge. Recovery markers in wet soil where the ground had not swallowed them. The corridor through brush was narrower in daylight than it had felt in memory."
 
     show jack guarded at left
     show raven neutral at right
@@ -37,7 +40,7 @@ label day2_interstitial_truth:
 
     raven "It usually does."
 
-    n "They moved along the marker line. Broken brush caught at their jackets. One flare burn was visible low to the ground near a ditch line."
+    n "They moved along the marker line. Broken brush. One flare burn low to the ground near a ditch."
 
     scene bg_ditch_line
     with dissolve
@@ -48,15 +51,15 @@ label day2_interstitial_truth:
 
     raven "There."
 
-    n "Jack crouched by the flare scar. Raven stayed standing, scanning the slope."
+    n "Jack crouched by the flare scar. Raven stayed standing, watching the slope."
 
-    j "She did get this far."
+    j "She got this far."
 
     raven "Looks like it."
 
     j "Recovery report said partial slide."
 
-    raven "Recovery reports also say 'partial' when nobody wants to commit to 'bad.'"
+    raven "Recovery says 'partial' when nobody wants to commit to 'bad.'"
 
     j "If she went down here in the dark, visibility would have been almost nothing."
 
@@ -70,15 +73,15 @@ label day2_interstitial_truth:
 
     raven "Probably was."
 
-    n "A beat."
+    pause 1.0
 
     raven "That does not make her crazy for making it."
 
     j "I did not say crazy."
 
-    raven "No. You use cleaner words. They leave nicer bruises."
+    raven "No. You use cleaner words."
 
-    n "Jack walked a little farther along the ditch line, then stopped at a torn strip of Academy fabric caught on a branch."
+    n "Jack walked further along the ditch, stopped at a torn strip of Academy fabric caught on a branch."
 
     j "That from Santos?"
 
@@ -100,23 +103,26 @@ label day2_interstitial_truth:
 
     raven "Good."
 
-    n "They stood in the wet silence a moment longer."
+    pause 1.0
 
     raven "So. What changed?"
 
     j "The ground is uglier than the room made it sound."
 
-    raven "That one I could've told you for free."
+    raven "That one I could have told you for free."
 
     j "And she was not wrong that time mattered."
 
-    raven "There it is."
+    if day1_briefing_describe_choice == "generous":
+        raven "You said as much in the briefing."
+        j "Saying it in a room is different from standing in it."
+        raven "Yeah. Don't lose that."
+    else:
+        raven "There it is."
+        j "I am still not giving her the whole argument."
+        raven "You do not have to. Just stop pretending yours was the only real one."
 
-    j "I am still not giving her the whole argument."
-
-    raven "You do not have to. Just stop pretending yours was the only real one."
-
-    n "Jack pocketed the strip of fabric."
+    n "Jack pocketed the fabric."
 
     $ interpret_action("iria", "day2_truth_site_inspection", action_tags=["repair_truth_disclosure"], context_tags=["high_effort", "costly"])
 
@@ -132,12 +138,15 @@ label day2_interstitial_care:
     scene bg_supply_room
     with dissolve
 
-    n "Midday in the infirmary overflow hall. Cots lined one wall. Damp field jackets hung from improvised hooks. A box of ration packs and folded blankets sat open near the nurses' station."
+    stop ambience fadeout 1.0
+    play ambience "audio/institutional_room_tone.ogg" fadein 2.0
+
+    n "Midday in the infirmary overflow hall. Cots along one wall. Damp field jackets on improvised hooks. A box of ration packs and folded blankets near the nurses' station."
 
     show jack tired at left
     with dissolve
 
-    n "Jack carried a stack of clean linens from one cot to the next. A first-year with a splinted wrist watched him approach and tried to sit straighter."
+    n "Jack carried linens from one cot to the next. A first-year with a splinted wrist watched him and tried to sit straighter."
 
     "First-year" "You do not have to do that yourself."
 
@@ -153,36 +162,32 @@ label day2_interstitial_care:
 
     j "Yes."
 
-    n "The student nodded and looked away."
+    n "The student nodded and looked at the wall."
 
-    n "Jack moved to the next cot. A second crash survivor was asleep with dried mud still on one sleeve. Jack folded the sleeve back carefully so the nurse could reach the IV line."
+    n "Jack moved to the next cot. A second survivor asleep with dried mud on one sleeve. He folded the sleeve back so the nurse could reach the IV line."
 
-    n "Across the room, Iria was at the supply counter signing for field gauze. She looked up once, saw him, and said nothing."
+    n "Across the room, Iria was at the supply counter signing for field gauze. She looked up once, saw him, said nothing."
 
-    n "Jack took two sealed meal packets from the box and left one on the edge of a cot where a student had been pretending not to ask for food."
+    n "Jack took two meal packets from the box and left one on the edge of a cot where a student had been pretending not to be hungry."
 
     "Student" "Thanks."
 
     j "Eat while it is still warm enough to pretend."
 
-    n "The nurse at the station checked a list and glanced at Jack."
-
     "Nurse" "Covier. Can you carry these to storage?"
 
     j "Yes."
 
-    n "He lifted a crate of replacement med kits and crossed the hall."
+    n "He lifted a crate of med kits and crossed the hall."
 
     show iria controlled_distance at right
     with dissolve
 
-    n "Iria stepped out of the supply room at the same time. They stopped just short of colliding."
+    n "Iria stepped out of the supply room at the same moment. They stopped short of colliding."
 
     i "You missed the easier route by about ten feet."
 
     j "So did you."
-
-    n "She took that in without answering."
 
     show jack guarded
 
@@ -198,16 +203,19 @@ label day2_interstitial_care:
 
     n "He stopped."
 
-    i "The girl in bed six is allergic to the adhesive on the standard field wrap. Use the blue tabs, not the white ones."
+    i "The girl in bed six is allergic to the standard field wrap adhesive. Blue tabs, not white."
 
     j "All right."
 
-    n "A beat."
+    pause 0.5
 
     j "Thank you."
 
-    n "Iria nodded once and went back into the supply room."
-    n "Jack continued down the hall with the crate."
+    if day1_briefing_describe_choice == "generous":
+        pause 0.8
+
+    n "Iria nodded and went back into the supply room."
+    n "Jack continued with the crate."
 
     hide iria
     with dissolve
@@ -218,7 +226,7 @@ label day2_interstitial_care:
 
 
 # -------------------------------------------------------
-# BOUNDARY: One clean move without reopening the fight
+# BOUNDARY: One clean move on the record
 # -------------------------------------------------------
 
 label day2_interstitial_boundary:
@@ -226,14 +234,16 @@ label day2_interstitial_boundary:
     scene bg_records_classroom
     with dissolve
 
-    n "Midday outside the records office. The corridor was quiet except for the low buzz of old lights and the scrape of a ventilation grille that needed fixing."
+    stop ambience fadeout 1.0
+    play ambience "audio/records_room_ambience.ogg" fadein 2.0
+
+    n "Midday outside the records office. Low buzz of old lights. A ventilation grille scraping somewhere it shouldn't."
 
     show jack guarded at left
     with dissolve
 
-    n "Jack stood at the narrow counter with two written statement forms in front of him. He signed his own, then looked at the blank addendum sheet clipped beneath it."
-    n "He wrote a short correction in the incident margin."
-    n "He tore the addendum free, folded it once, and walked it down the corridor toward the temporary supply room."
+    n "Jack stood at the counter with two statement forms. He signed his own. Then looked at the addendum sheet clipped beneath it."
+    n "He wrote a short correction. Tore the sheet free. Folded it once."
 
     scene bg_supply_room
     with dissolve
@@ -242,7 +252,10 @@ label day2_interstitial_boundary:
     show iria controlled_distance at right
     with dissolve
 
-    n "Iria was inside at a table, checking inventory against a printed list. Eli Jaeger stood near the door with a crate of bottled water in both hands."
+    n "Iria was at a table inside, checking inventory against a printed list. Eli Jaeger stood near the door with a crate of bottled water."
+
+    show eli at center
+    with dissolve
 
     n "Jack stopped at the threshold."
 
@@ -250,13 +263,13 @@ label day2_interstitial_boundary:
 
     j "I am not."
 
-    n "Jack held up the folded page."
+    n "He held up the folded page."
 
     j "Supplement for the record."
 
     i "You can leave it there."
 
-    n "He stepped just far enough inside to place it on the corner of the table, then backed away again."
+    n "He stepped just far enough inside to place it on the corner of the table. Then backed out."
 
     i "What is it?"
 
@@ -266,40 +279,44 @@ label day2_interstitial_boundary:
 
     j "That you left against the hold and not against the cabin."
 
-    n "Iria looked at the folded page but did not touch it."
+    n "Iria looked at the page. Did not touch it."
 
-    i "That is a very narrow act of conscience."
-
-    j "Yes."
-
-    i "Why do it?"
-
-    j "Because the first version was cleaner than it should have been."
-
-    n "Eli watched both of them and said nothing."
-
-    i "Are you asking for something?"
-
-    j "No."
-
-    n "A beat."
-
-    i "Then leave it."
-
-    j "All right."
-
-    n "Jack turned and went."
+    if day1_briefing_describe_choice == "generous":
+        i "That matches what you said in the briefing."
+        j "Yes."
+        i "Then why bring it here?"
+        j "Because the written version needed to match."
+        n "Eli shifted the crate in his hands."
+        i "All right."
+        j "All right."
+    else:
+        i "That is a very narrow act of conscience."
+        j "Yes."
+        i "Why do it?"
+        j "Because the first version was cleaner than it should have been."
+        n "Eli watched them both and said nothing."
+        i "Are you asking for something?"
+        j "No."
+        pause 1.0
+        i "Then leave it."
+        j "All right."
 
     hide jack
     with dissolve
 
-    n "Eli waited until Jack was out of earshot."
+    hide jack
+    with dissolve
+
+    n "Eli waited until Jack was gone."
 
     eli "That was small."
 
     i "Yes."
 
     eli "Small is not the same as useless."
+
+    hide eli
+    with dissolve
 
     n "Iria unfolded the page."
 
@@ -317,17 +334,20 @@ label day2_interstitial_silence:
     scene bg_covered_walkway
     with dissolve
 
-    n "Midday in the outer courtyard between the infirmary wing and the maintenance hall. The rain had stopped, but water still slipped from the metal overhang in regular drops."
+    stop ambience fadeout 1.5
+    play ambience "audio/rain_far.ogg" fadein 3.0
+
+    n "Midday in the outer courtyard. The rain had stopped, but water still slipped from the metal overhang in regular drops."
 
     show jack tired at left
     with dissolve
 
-    n "Jack sat on a bench with a paper cup gone cold in his hands. Students crossed the courtyard in twos and threes, speaking quietly when they spoke at all."
+    n "Jack sat on a bench with a paper cup gone cold. Students crossed the courtyard in twos and threes."
 
     show yuki neutral at right
     with dissolve
 
-    n "Yuki Mori stepped out from the infirmary side door with a binder under one arm. She noticed him, hesitated, then came over."
+    n "Yuki Mori came out the infirmary side door with a binder under one arm. She saw him, stopped, then came over."
 
     yuki "You are hiding in public."
 
@@ -341,33 +361,29 @@ label day2_interstitial_silence:
 
     yuki "Good. That would make this sadder."
 
-    n "Jack almost smiled."
+    n "A beat."
 
-    yuki "You are not going to fix this by saying the exact correct sentence at speed."
+    yuki "They announced the practicum reassignment this morning."
 
-    j "I know."
+    j "I heard."
 
-    yuki "You also are not going to fix it by refusing to exist until the room is safer."
+    yuki "I know that is not the actual thing. It is just what I keep thinking about."
 
-    j "I know."
-
-    n "She looked toward the infirmary door."
+    pause 1.0
 
     yuki "So what are you doing?"
 
     j "Nothing for one period."
 
-    yuki "Intentionally?"
+    yuki "On purpose?"
 
     j "Yes."
 
-    yuki "That might be wise. Or lazy. Hard to tell with you."
+    yuki "That might be wise. Or lazy. Hard to tell."
 
     j "I get that a lot."
 
-    yuki "You should."
-
-    n "A student exited the infirmary carrying folded laundry. Jack stood and took half the stack without being asked, then carried it to the hall table and returned to the bench without comment."
+    n "A student came out of the infirmary carrying folded laundry. Jack stood and took half the stack without being asked, carried it to the hall table, came back."
 
     yuki "That looked almost human."
 
@@ -375,11 +391,11 @@ label day2_interstitial_silence:
 
     show yuki precise
 
-    yuki "If she sees you, do not make the face."
+    yuki "If she sees you out here, do not make the face."
 
     j "What face?"
 
-    yuki "The one that says 'I have chosen restraint and would like credit immediately.'"
+    yuki "The one that says you chose restraint and would like credit for it."
 
     n "She left before he could answer."
 
@@ -389,6 +405,6 @@ label day2_interstitial_silence:
     n "A few minutes later, Iria crossed the far side of the courtyard with Eli. Jack saw her. He did not call out. She saw him. She did not stop."
     n "Both kept moving."
 
-    $ interpret_action("iria", "day2_silence_restraint", action_tags=["repair_time_space"], context_tags=["low_stakes"])
+    $ interpret_action("iria", "day2_silence_restraint", action_tags=["repair_time_space"], context_tags=["boundary_respect", "low_stakes"])
 
     return

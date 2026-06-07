@@ -1,23 +1,34 @@
-# Day 2 Pressure Callback — Jack + Raven.
-# Raven presents options. The choice at the end determines which
-# interstitial path the player takes.
+# Day 2 Callback — Jack + Raven. Route hangar, early morning.
+# Raven has heard the general shape of what happened in the briefing.
+# His read on Jack varies based on what Jack actually did in there.
+# The choice at the end sets which interstitial path plays.
+#
+# TODO: bg_supply_room is a stand-in. A route hangar background is needed.
+#
+# Cascading flags read:
+#   day1_briefing_describe_choice   → affects Raven's read of the briefing
+#   day1_morning_jack_response_2    → affects Raven's opening observation
+#   rupture_tone                    → affects Raven's read of what Iria heard
 
 label day2_callback:
 
-    scene bg_infirmary_corridor
+    scene bg_supply_room
     with dissolve
 
-    n "Early morning in the route hangar. One skimmer sat open under maintenance light with its side panel removed. The concrete was still damp from tracked-in rain."
+    play ambience "audio/hangar_exterior_ambience.ogg" fadein 2.0
+    play music "audio/midday_transition_music.ogg" fadein 2.0
+
+    n "Early morning in the route hangar. One skimmer sat open under maintenance light, side panel off. The concrete was still damp."
 
     show jack tired at left
     with dissolve
 
-    n "Jack was standing at a workbench with a statement packet, a route map, and a cup of coffee he had not finished."
+    n "Jack was at a workbench with a statement packet, a route map, and a cup of coffee he had not finished."
 
     show raven pragmatic at right
     with dissolve
 
-    n "Raven Stark came in through the side access door carrying a toolkit and stopped when he saw Jack already there."
+    n "Raven came in through the side access door with a toolkit, saw Jack, and kept walking to the bench."
 
     raven "You look like you slept in a filing cabinet."
 
@@ -25,7 +36,7 @@ label day2_callback:
 
     raven "That bad, huh."
 
-    n "Raven dropped the toolkit onto the bench, glanced at the statement packet, and whistled low through his teeth."
+    n "He dropped the toolkit, glanced at the statement packet."
 
     raven "Heard the briefing was fun."
 
@@ -35,69 +46,79 @@ label day2_callback:
 
     j "Raven."
 
-    raven "Okay, okay. I'm not here to make you feel better. I'm here because the skimmer still needs its panel replaced and you're standing next to my wrench."
+    raven "I'm not here to make you feel better. I'm here because the skimmer needs its panel replaced and you're standing next to my wrench."
 
-    n "Raven pulled the route map toward himself and looked over the marked corridor."
+    n "He pulled the route map toward himself and looked over the corridor."
 
-    raven "So. You still think you were right."
-
-    j "About keeping the cabin together. Yes."
-
-    raven "That was not the whole question."
-
-    j "No."
-
-    raven "There it is."
+    # Raven's read varies based on what Jack did in the briefing.
+    if day1_briefing_describe_choice == "generous":
+        raven "You gave her a fair framing in there."
+        j "It was accurate."
+        raven "Same thing, in a room like that."
+        j "She thought so."
+        raven "I know. That's the point."
+    elif day1_briefing_describe_choice == "directive":
+        raven "They heard you sound certain."
+        j "I was present."
+        raven "She heard you sound done with her. Those are different things."
+        j "I was not done."
+        raven "Does not matter much if she cannot hear it."
+    else:
+        raven "So. You still think you were right."
+        j "About keeping the cabin together. Yes."
+        raven "That was not the whole question."
+        j "No."
+        raven "There it is."
 
     n "Raven tapped one point on the map, then another."
-
-    raven "You know what people heard in there."
-
-    j "I was present."
-
-    raven "They heard you sound certain. She heard you sound finished."
-
-    j "I was not finished."
-
-    raven "Does not matter much if she cannot hear the difference."
-
-    j "..."
-
-    raven "You want the ugly version?"
-
-    j "You always assume I do."
-
-    raven "Only when you are already halfway there."
-
-    n "Raven looked at the map again."
 
     raven "Marker eight is not far if the slope took her the way recovery says. Farther in that weather. Less far now."
 
     j "You are making a point."
 
-    raven "Several. Here's the fun one. You can keep replaying that briefing room in your head until your brain wears a groove in it. Or you can come look at the actual ground and find out if your version of that night matches what's there."
+    raven "Several."
+
+    if day1_morning_jack_response_2 == "shutting down":
+        raven "You've been going quiet since yesterday. That's also a choice, and it's not nothing, but it's not enough on its own."
+    else:
+        raven "Here is the real one. You can keep replaying that briefing room until your brain wears a groove in it. Or you can come look at the actual ground and find out if your version of that night holds up."
 
     j "And if it does?"
 
-    raven "Then you're right for a real reason instead of a briefing-room reason. Those are different, by the way."
+    raven "Then you are right for a real reason instead of a briefing-room reason."
 
-    j "I wasn't loud."
+    j "And if it doesn't?"
 
-    raven "You were to her. Which is the only volume that matters right now, and you know it."
+    raven "Then you have something to work with that is not just her word against yours."
+
+    raven "Either way, better than the bench."
+
+    j "I was not loud."
+
+    if rupture_tone == "order":
+        raven "You were to her. Which is the only volume that mattered."
+    else:
+        raven "You were to her. Which is the only volume that matters right now."
 
     n "Raven slid the statement packet back toward Jack."
 
-    raven "Here is the rest of it. You have options."
+    raven "Here is what you have."
 
     j "I am listening."
 
-    raven "You can go back out and inspect the site with somebody who knows the route and does not panic when mud gets opinions."
+    raven "You can come out to the site. See the actual ground."
 
-    raven "You can do something useful for the crash survivors and let the room cool off."
+    raven "You can put the time into the crash survivors. Useful work, and it cools the room."
 
-    raven "You can stop trying to win the shape of the story and make one clean move that does not ask anything from her."
+    if day1_briefing_describe_choice == "generous":
+        raven "You already gave her something honest in that room. If you want to follow it through the record, there is a way to do that without making it a gesture."
+    else:
+        raven "You can make one clean move on the record without reopening the argument."
 
-    raven "Or you can keep your mouth shut for once and see whether not pressing it makes the next conversation less stupid."
+    if day1_morning_jack_response_2 == "shutting down":
+        raven "Or you can keep your mouth shut and hope the pressure settles on its own. I'll tell you now that's the least likely of the four to do anything."
+    else:
+        raven "Or you can stay quiet and see if not pressing it makes the next room less stupid."
 
     j "That is your refined guidance?"
 
@@ -105,41 +126,40 @@ label day2_callback:
 
     n "Jack looked down at the map."
 
-    raven "Do not answer yet. I am still being annoying."
-
-    raven "If you go back out there, do not do it to prove she was wrong."
+    raven "One more thing. If you go to the site — do not go to prove she was wrong."
 
     j "I would not."
 
-    raven "Good. Because if you do, you will come back with exactly the evidence you were already planning to find."
+    raven "Good. Because you will come back with exactly the evidence you went looking for. Every time."
 
-    j "And if I do not go?"
-
-    raven "Then do not hide in paperwork and call it restraint."
-
-    j "If I ask you to come with me?"
+    j "And if I ask you to come?"
 
     raven "Then I bring boots."
 
     n "Raven picked up his toolkit."
 
-    raven "Pick something, Jack. Anything. Just stop standing here pretending the workbench is a career."
+    raven "Pick something. Anything. The workbench is not a plan."
 
-    # CHOICE: Which interstitial path does the player take?
-    n "What does Jack do with the free period?"
     menu:
-        "Go with Raven to re-inspect the crash site":
+        "Go to the crash site with Raven.":
             $ day2_interstitial_choice = "truth"
-        "Take on practical work for the crash survivors":
+            show raven neutral
+            raven "Before noon. And wear something you don't mind getting muddy."
+        "Spend the period with the crash survivors.":
             $ day2_interstitial_choice = "care"
-        "Make one clean move without reopening the fight":
+            show raven neutral
+            raven "Good. Don't make it look like penance."
+        "Correct the record on something.":
             $ day2_interstitial_choice = "boundary"
-        "Say little and let the pressure settle":
+            show raven neutral
+            if day1_briefing_describe_choice == "generous":
+                raven "You already moved in that direction. This is just whether you sharpen it."
+            else:
+                raven "Small move. Don't follow it up with a speech."
+        "Stay out of it for now.":
             $ day2_interstitial_choice = "silence"
-
-    show raven neutral
-
-    raven "If you want the site, find me before noon."
+            show raven neutral
+            raven "Your call. Don't call it strategy."
 
     hide raven
     with dissolve

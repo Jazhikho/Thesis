@@ -9,6 +9,9 @@ label day3_seminar:
     scene bg_seminar_room
     with dissolve
 
+    play ambience "audio/institutional_room_tone.ogg" fadein 2.0
+    play music "audio/prologue_soft.ogg" fadein 4.0 volume 0.5
+
     n "Morning in a small route-analysis classroom. A storm track was projected across the front wall above a topographic map of the corridor. Six tables had been arranged in pairs. Most of the class was already seated."
 
     n "Printed worksheets, marker logs, and impact diagrams were stacked at the front."
@@ -133,6 +136,8 @@ label day3_seminar:
 
     n "She added it."
 
+    show jack listening
+
     # The failure points — this is where the scene turns.
     j "Information failure."
 
@@ -168,6 +173,9 @@ label day3_seminar:
 
     n "He put the pen down. Picked it up again. Put it down."
 
+    show jack tired
+    pause 1.5
+
     j "I... made it sound like staying was the only answer. Like the hold was done."
 
     show iria vulnerable
@@ -184,17 +192,13 @@ label day3_seminar:
 
     j "Yeah."
 
-    n "Neither of them moved. The room kept going around them — papers, pens, the projector clicking — and they just sat there with those two sentences between them like something that had been buried and dug up."
+    n "Neither of them moved. The room kept going around them — papers, pens, the projector clicking."
 
-    # CHOICE 1: How Jack responds to Iria's admission.
-    # This is the emotional core of the scene.
-    n "What does Jack say to that?"
     menu:
         "You were not wrong that time mattered":
             j "You were not wrong that time mattered."
 
             show iria skeptical
-            n "Iria looked at him sharply."
 
             i "That is not the same as saying I was right."
 
@@ -203,8 +207,6 @@ label day3_seminar:
             i "Still."
 
             n "She looked back down at the worksheet."
-
-            n "He had not planned to say that."
 
             $ interpret_action("iria", "seminar_validates_urgency", action_tags=["repair_truth_disclosure"], context_tags=["public", "high_effort", "costly"])
 
@@ -264,8 +266,6 @@ label day3_seminar:
 
     n "He placed the worksheet between them."
 
-    # CHOICE 2: The joint line. The most consequential decision in the game.
-    n "What line goes into the joint box?"
     menu:
         "We failed to establish a shared picture of the emergency before acting":
             $ day3_joint_line_choice = "shared_picture"
@@ -378,6 +378,9 @@ label day3_seminar:
 
         n "She turned away first. He let her."
 
-    n "Walking back through the corridor, the story he had been telling himself about the crash felt different. He was not sure how. He was not sure when it changed."
+    n "Walking back through the corridor, the story he had been telling himself about the crash felt different — smaller in some places. Heavier in others. He kept walking."
+
+    stop music fadeout 3.0
+    stop ambience fadeout 2.0
 
     return

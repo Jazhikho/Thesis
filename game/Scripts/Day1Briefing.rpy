@@ -1,147 +1,165 @@
-# Day 1 Briefing — Jack + Iria in front of Director Vale.
+# Day 1 Briefing — Jack + Iria + Director Vale + Safety Officer.
 # First time in the same room since the crash. Formal setting.
-# Two choice points: how Jack describes Iria's decision, and whether
-# he would make the same call again.
+#
+# Cascading flags:
+#   prologue_action     → which triage choices are available; affects Iria's opening line
+#   rupture_tone        → affects Iria's first challenge in the room
+#   day1_morning_jack_response_1/2 → affect the "why stand there" moment and Choice 2 gating
+#
+# New flags set here:
+#   day1_briefing_jack_response_1   → how Jack accounts for himself (used in Day 2)
+#   day1_briefing_describe_choice   → how Jack frames Iria (affects Iria's Choice 3 reaction)
 
 label day1_briefing:
 
     scene bg_briefing_room
     with dissolve
 
-    n "Mid-morning. The briefing room smelled like damp coats and hard white light."
-    n "Route maps were pinned along the rear wall. A recorder was already running. Several crash survivors sat along the back row, quiet and restless."
+    play ambience "audio/institutional_room_tone.ogg" fadein 2.0
 
-    show jack neutral at left
-    show iria neutral at right
+    n "Mid-morning. The briefing room smelled like damp coats and hard white light."
+    n "Route maps pinned along the rear wall. A recorder already running. Crash survivors along the back row — quiet, restless, watching."
+
+    show jack guarded at left
+    show iria controlled_distance at right
     with dissolve
 
     n "Jack and Iria stood on opposite sides of the same table. Neither sat."
+    n "They did not look at each other. Not yet."
+
+    pause 1.0
+
+    n "Then they did."
+
+    pause 1.5
+
     hide jack
     hide iria
-    show director vale neutral at center
+    show vale neutral at center
     with dissolve
-    vale "This is a preliminary review, not a fault hearing."
 
+    vale "This is a preliminary review. Not a fault hearing."
     vale "We are establishing sequence, conditions, and current needs."
-
     vale "Accuracy matters. Precision matters. If you are uncertain, say uncertain."
-
     vale "Covier. Rodriguez. Start at the point after impact."
 
-    show jack neutral at left
+    show jack guarded at left
     with dissolve
     show vale neutral at right
     with move
-    
 
-    j "Immediately after the impact, the emergency lights came on. The cabin was tilted. The pilot was unconscious. We had multiple injured students and a breach near the rear."
+    j "Emergency lights came on. Cabin was tilted. Pilot was unconscious. Multiple injured students. A breach near the rear."
 
-    vale "Who took charge of the cabin?"
+    vale "Who took charge?"
 
     menu:
-        "I did":
+        "I did.":
             $ day1_briefing_jack_response_1 = "triage"
             j "I initiated triage and headcount."
-        "No one exactly took charge":
+        "No one took charge exactly.":
             $ day1_briefing_jack_response_1 = "no_charge"
-            j "No one exactly took charge. We all did what we could."
-        "I checked the outside for survivors. I found nothing." if prologue_action == "check_outside":
+            j "No one took charge exactly. We all did what we could."
+        "I went outside to check for survivors." if prologue_action == "check_outside":
             $ day1_briefing_jack_response_1 = "outside"
-            j "I checked the outside for survivors. I found nothing."
-        "I went for the pilot. Iria stayed behind to count the students." if prologue_action == "secure_pilot":
+            j "I went outside to check for survivors. I found nothing beyond the immediate perimeter."
+        "I went for the pilot. Iria ran headcount inside." if prologue_action == "secure_pilot":
             $ day1_briefing_jack_response_1 = "outside"
-            j "I went outside the craft to check on the pilot. Iria stayed behind to count the students."
+            j "The cockpit door was jammed. I went outside to reach the pilot from the rear. Iria ran headcount inside."
 
-    show value neutral at center
+    show vale neutral at center
     with move
-    show iria neutral at right
+    show iria controlled_distance at right
     with dissolve
 
+    # Iria's first challenge — varies by what Jack claimed and how the rupture went.
     if day1_briefing_jack_response_1 == "outside":
-        i "Right, *YOU* could run outside, but *I* couldn't?"
-        vale "Ms. Rodriguez, please."
-        n "Iria crossed her arms and looked away."
-    else:
         if rupture_tone == "order":
-            i "No, you ran outside, then came back in trying to tell us what to do like some kinda hero."
-        elif rupture_tone == "plead":
-            i "You went outside first."
-        elif rupture_tone == "calm":
-            i "Pfft. Right. You were running around all over the place trying to figure out what to do."
-        elif rupture_tone == "move" and day1_briefing_jack_response_1 == "no_charge":
-            i "You're being too vague. You went —"
-            vale "Ms. Rodriguez, please."
-            n "Iria crossed her arms and looked away."
-        else: 
-            i "Bullshit."
+            i "He ran outside, came back in, and then told the rest of us we couldn't move."
+        else:
+            i "He went outside. Then came back in and said no one leaves."
+        vale "Ms. Rodriguez."
+        n "She stopped. Didn't look away."
+    elif rupture_tone == "order":
+        i "He went outside first. Then came back and acted like that didn't happen."
+    elif rupture_tone == "plead":
+        i "He went outside first."
+    elif rupture_tone == "calm":
+        i "He went outside, came back, and then told us to stay put."
+    elif day1_briefing_jack_response_1 == "no_charge" and rupture_tone == "move":
+        i "That's vague. He went outside —"
+        vale "Ms. Rodriguez."
+        n "She crossed her arms and looked away."
+    else:
+        i "Bullshit."
 
-    n "A short silence. Vale watched them closely."
+    n "A short silence. Vale watched them."
 
-    vale "Well, Ms. Rodriguez? You might as well clarify the record."
+    vale "Ms. Rodriguez. You might as well clarify the record."
 
     hide jack
     with dissolve
-    show vale at left
+    show vale neutral at left
     with move
 
     if prologue_action == "secure_pilot":
-        i "When we crashed, Jack asked me to check the others while he checked on the pilot. The door to the cockpit was jammed shut, so Jack went outside to go around the craft."
+        i "When we crashed, Jack asked me to check on the others while he checked on the pilot. The cockpit door was jammed, so he went outside to go around the craft."
     else:
-        i "When we crashed, Jack rushed outside. I thought it was important to check on the others."
+        i "When we crashed, Jack went outside. I checked on the others."
 
-    i "When he returned, he ordered everyone to stay in the transport."
+    i "When he returned, he told everyone to stay inside the transport."
 
-    if day1_morning_jack_response_1 != "shutting down" and day1_morning_jack_response_2 != "shutting down":
+    # Flag-based: Jack adds a line here if he wasn't completely shut down with Asuka.
+    if not (day1_morning_jack_response_1 == "shutting down" and day1_morning_jack_response_2 == "shutting down"):
         show vale neutral at center
         with move
-        show jack neutral at left
+        show jack guarded at left
         with dissolve
         if day1_morning_jack_response_2 == "doubt":
-            j "... It seemed like the right thing to do at the time."
-        elif day1_morning_jack_response_1 == "defensiveness" or day1_morning_jack_response_2 == "defensiveness":
-            j "I was trying to make sure that no one wandered off into the storm."
+            j "...It seemed like the right call at the time."
         elif day1_morning_jack_response_2 == "doubling down":
-            j "I made a judgement call."
-        else: 
-            j "I was trying to make sure that no one wandered off into the storm."
+            j "I made a judgment call."
+        else:
+            j "I was trying to keep anyone else from going into the storm."
+    else:
+        show vale neutral at center
+        with move
+        show jack guarded at left
+        with dissolve
 
-    i "I had completed a count by then and realized that we were missing someone."
+    i "I had completed a count and realized we were short."
 
-    n "There was a pause."
+    pause 1.0
 
     j "That she was not in the cabin. Not that pursuit was safe."
 
     i "I did not say safe."
 
-    vale "Did either of you have visual confirmation of Santos outside the transport?"
+    safety_officer "Did either of you have visual confirmation of Santos outside the transport?"
 
     j "No."
 
     i "No."
 
-    safety_officer "Did either of you have a stable route read beyond the immediate crash perimeter?"
+    safety_officer "A stable route read beyond the crash perimeter?"
 
     j "No."
 
     i "No."
 
-    vale "Then tell me where the disagreement actually began."
+    vale "Tell me where the disagreement began."
 
-    n "Jack and Iria looked at each other for the first time since the scene began."
+    n "They looked at each other."
 
     j "When Rodriguez tried to leave the cabin."
 
     i "When Covier decided the hold was the whole answer."
 
     vale "One at a time."
-
     vale "Mr. Covier. Say it plainly."
 
-    # CHOICE 1: How Jack describes Iria's decision to Vale.
-    # This is the first public interpretation of the rupture.
-    n "How does Jack describe what she did?"
     menu:
-        "She moved because Santos was ours and she thought delay meant losing her":
+        "She moved because Santos was ours and she thought delay meant losing her." if not (day1_morning_jack_response_1 in ("doubling down", "shutting down") and day1_morning_jack_response_2 in ("doubling down", "shutting down")):
+            $ day1_briefing_describe_choice = "generous"
             j "She moved because Santos was one of ours and she thought delay meant losing her."
 
             i "That is closer."
@@ -166,7 +184,8 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_describe_duty", action_tags=["repair_truth_disclosure"], context_tags=["public", "high_effort"])
 
-        "She chose pursuit over the cabin after the hold was called":
+        "She chose pursuit over the cabin after the hold was called.":
+            $ day1_briefing_describe_choice = "factual"
             j "She chose pursuit over the cabin after the hold was called."
 
             i "You say that like the cabin and Mira were two separate problems."
@@ -181,7 +200,8 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_describe_pursuit", action_tags=["rupture_value_conflict"], context_tags=["public"])
 
-        "She made a judgment I could not support":
+        "She made a judgment I could not support.":
+            $ day1_briefing_describe_choice = "contained"
             j "She made a judgment I could not support."
 
             vale "Support or stop?"
@@ -192,7 +212,7 @@ label day1_briefing:
 
             safety_officer "Clarify that."
 
-            i "He wants the clean version where he was responsible and I was impossible."
+            i "He wants the version where he was responsible and I was impossible."
 
             j "That is not what I said."
 
@@ -200,12 +220,13 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_describe_judgment", action_tags=["rupture_boundary"], context_tags=["public"])
 
-        "I told her not to go":
+        "I told her not to go.":
+            $ day1_briefing_describe_choice = "directive"
             j "I told her not to go."
 
             vale "On what grounds."
 
-            j "Visibility, terrain, injured students, compromised beacon, unconscious pilot."
+            j "Visibility. Terrain. Injured students. Compromised beacon. Unconscious pilot."
 
             i "And because he thought that should settle it."
 
@@ -215,10 +236,9 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_describe_told_no", action_tags=["rupture_boundary"], context_tags=["public", "high_impact"])
 
-    # Iria's statement — shared across branches.
     vale "Ms. Rodriguez. Why did you leave."
 
-    i "Mira was missing. The breach was open. Every minute we sat in there was a minute she was alone in a storm."
+    i "Mira was missing. The breach was open. Every minute we sat there was a minute she was alone in a storm."
 
     safety_officer "You left alone."
 
@@ -230,7 +250,7 @@ label day1_briefing:
 
     vale "Covier went outside the cabin himself after impact. Is that correct?"
 
-    j "I did a perimeter check. Brought two students back in. Recovered the pilot."
+    j "Perimeter check. Brought two students back in. Recovered the pilot."
 
     i "He went outside. He used his judgment. Then he stood in front of the breach and told me I could not use mine."
 
@@ -256,34 +276,52 @@ label day1_briefing:
 
     vale "Then why stand there?"
 
-    n "He didn't answer for a second. His hands were flat on the table."
+    n "His hands were flat on the table."
 
-    j "Because I didn't know what else to do."
+    # How Jack gets to the honest answer depends on how open he's been.
+    if day1_morning_jack_response_1 == "shutting down" and day1_morning_jack_response_2 == "shutting down":
+        # Fully closed. He gives something defended first.
+        show jack guarded
+        j "I was managing what was in front of me."
+        vale "That is not an answer."
+        pause 2.0
+        show jack tired
+        j "Because I didn't know what else to do."
+    elif day1_morning_jack_response_2 == "doubling down":
+        # Has been defending most of the morning. Still tries to justify before breaking.
+        j "I was trying to keep the cabin from losing anyone else."
+        vale "Mr. Covier."
+        pause 1.5
+        j "Because I didn't know what else to do."
+    else:
+        # Showed some vulnerability with Asuka. It comes out here too.
+        pause 2.0
+        j "Because I didn't know what else to do."
 
-    n "The room was quiet for a second after that."
+    show iria focused
 
     safety_officer "When Ms. Rodriguez left the cabin, what did you do?"
 
-    j "I stayed with the injured, closed the breach as much as we could, and continued triage."
+    j "I stayed with the injured. Closed the breach as much as we could. Continued triage."
+
+    if rupture_tone == "plead":
+        pause 1.5
 
     i "He did."
 
-    n "That landed harder than either of them wanted it to."
-
     vale "Would you make the same call again?"
 
-    n "The room went still."
-
-    # CHOICE 2: Would Jack make the same call?
-    # This reveals whether he is doubling down or beginning to question.
-    n "Would he?"
+    # Choice 3: Iria's reactions vary by both Jack's answer AND how he described her earlier.
     menu:
-        "I would keep the survivors together":
+        "I would keep the survivors together.":
             j "I would keep the survivors together."
 
-            i "And Santos?"
-
-            j "If I could."
+            if day1_briefing_describe_choice == "generous":
+                i "And Santos? You called her one of ours."
+                j "If I could."
+            else:
+                i "And Santos?"
+                j "If I could."
 
             i "But not if it cost the shape of the room."
 
@@ -291,12 +329,10 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_same_call_survivors", action_tags=["rupture_value_conflict"], context_tags=["public"])
 
-        "I would not pretend it solved the whole problem":
+        "I would not pretend it solved the whole problem.":
             j "I would not pretend it solved the whole problem."
 
             show iria skeptical
-
-            n "Iria looked at him, sharp and brief."
 
             vale "Then what did it solve?"
 
@@ -304,9 +340,13 @@ label day1_briefing:
 
             i "And left the first one in the dark."
 
+            if day1_briefing_describe_choice == "generous":
+                pause 1.0
+                i "That's something."
+
             $ interpret_action("iria", "briefing_same_call_imperfect", action_tags=["repair_truth_disclosure"], context_tags=["public", "high_effort"])
 
-        "I still think splitting the cabin was worse":
+        "I still think splitting the cabin was worse.":
             j "I still think splitting the cabin was worse."
 
             i "Then say that. Not responsible. Not necessary. Worse."
@@ -317,7 +357,7 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_same_call_worse", action_tags=["rupture_value_conflict"], context_tags=["public", "high_impact"])
 
-        "I do not know":
+        "I do not know.":
             j "I do not know."
 
             safety_officer "You acted quickly at the scene."
@@ -328,7 +368,6 @@ label day1_briefing:
 
             $ interpret_action("iria", "briefing_same_call_unknown", action_tags=["repair_boundary_renegotiation"], context_tags=["public"])
 
-    # Shared closing.
     vale "Enough."
 
     n "Vale closed the file in front of him."
@@ -339,20 +378,28 @@ label day1_briefing:
 
     vale "Do not confuse conviction with clarity. We are still looking for Santos. Do not turn this into a performance for the rest of the cohort."
 
-    n "He looked past them to the students in the back row. A few of them looked down."
+    n "He looked past them to the students in the back row. A few of them looked at the floor."
 
     vale "Dismissed."
 
-    n "Chairs scraped. Papers shifted. The room started moving again around Jack and Iria."
+    n "Chairs scraped. Papers shifted."
 
-    n "Jack reached for his copy of the statement packet at the same time Iria reached for hers. Their hands stopped short of touching. Neither yielded first. Then both pulled back."
+    n "Jack reached for his copy of the statement packet at the same time Iria reached for hers."
+
+    pause 1.0
+
+    n "Their hands stopped short of touching."
+
+    pause 1.0
+
+    n "Neither yielded. Then both pulled back."
 
     i "After you."
 
     j "No. Go ahead."
 
-    n "Iria took the packet and stepped away from the table."
-    n "Jack waited until she had already reached the door before he moved."
-    n "Neither of them looked back."
+    n "She took the packet and stepped away from the table."
+    n "He waited until she had already reached the door."
+    n "Then he moved."
 
-    return
+    return                                                                                                                                                                                                                               

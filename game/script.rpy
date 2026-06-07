@@ -5,10 +5,12 @@
 
 default day2_interstitial_choice = ""
 default day3_seminar_approach = ""
+default day3_joint_line_choice = ""
+default day4_care_labor_choice = ""
 
 label start:
 
-    "What We Left There — Development Build"
+    "What We Left There"
 
     menu:
         "Play game":
@@ -37,8 +39,8 @@ label game_start:
     call day4_care_labor from _call_day4_care_labor
     call day4_crisis from _call_day4_crisis
     call endings from _call_endings
+    call credits from _call_credits_main
 
-    "Thank you for playing What We Left There."
     return
 
 
@@ -54,8 +56,8 @@ label game_start_day1:
     call day4_care_labor from _call_day4_care_labor_day1_start
     call day4_crisis from _call_day4_crisis_day1_start
     call endings from _call_endings_day1_start
+    call credits from _call_credits_day1
 
-    "Thank you for playing What We Left There."
     return
 
 
@@ -102,6 +104,9 @@ label scene_hooks_menu:
             jump start
         "Endings":
             call endings from _call_hook_endings
+            jump start
+        "Credits":
+            call credits from _call_hook_credits
             jump start
         "Back":
             jump start

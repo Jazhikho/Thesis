@@ -18,6 +18,8 @@ label day4_crisis:
     scene bg_covered_walkway_rain
     with dissolve
 
+    play ambience "audio/rain_far.ogg" fadein 2.0
+
     n "Evening. The rain came back harder than forecast."
 
     show jack guarded at left
@@ -25,6 +27,7 @@ label day4_crisis:
 
     n "Jack was crossing the covered walkway toward the equipment bay when his radio crackled."
 
+    play sound "audio/radio_crackle.ogg"
     radio "All available logistics personnel to transit staging. Storm cell has shifted. Recovery team near marker six is requesting emergency extraction. Repeat — recovery team requesting extraction."
 
     n "He started running before the message finished."
@@ -39,7 +42,8 @@ label day4_crisis:
     with dissolve
 
     n "She looked at him. He looked at her."
-    n "Four days ago, this moment would have been an argument about who moved first."
+
+    pause 1.5
 
     # STATE-GATED CRISIS VARIANTS
 
@@ -62,13 +66,13 @@ label day4_crisis_coordinated:
     show iria focused
     show jack resolve
 
+    play music "audio/crisis_underscore.ogg" fadein 1.5
+
     i "Marker six. Recovery team is three people. Storm window is closing."
 
     j "What do we have?"
 
     i "One skimmer rated for the weather. Room for five. The corridor is the same one we crashed in."
-
-    n "She said it like a fact, not a wound. He heard it the same way."
 
     j "Pilot?"
 
@@ -88,7 +92,7 @@ label day4_crisis_coordinated:
 
     i "Good."
 
-    n "They worked side by side at the map. She called out coordinates. He marked the contingencies. When she hesitated at the storm-boundary estimate, he said 'split the difference and add thirty seconds,' and she did, without arguing, because it was the right call and they both knew it."
+    n "They worked side by side at the map. She called out coordinates. He marked the contingencies. When she hesitated at the storm-boundary estimate, he said 'split the difference and add thirty seconds,' and she did."
 
     n "A faculty officer came over, looked at the route plan, and approved it in under a minute."
 
@@ -98,14 +102,13 @@ label day4_crisis_coordinated:
 
     j "Yes?"
 
+    show iria focused
     i "The fallback is good."
 
+    show jack softened
     j "The primary is better."
 
-    n "She almost smiled. He almost let himself see it."
     n "The skimmer launched into rain. They stood at the staging table and watched the tracker until the signal stabilized."
-
-    n "It was not forgiveness. It was not even peace. It was two people who had learned, through four days of damage and repair, that they could still build something that held weight when it mattered."
 
     $ interpret_action("iria", "crisis_coordinated", action_tags=["care_maintenance"], context_tags=["high_effort", "costly"])
 
@@ -117,6 +120,8 @@ label day4_crisis_cautious:
     show iria focused
     show jack listening
 
+    play music "audio/crisis_underscore.ogg" fadein 1.5
+
     i "Marker six. Recovery team needs extraction."
 
     j "I saw the route map."
@@ -127,13 +132,11 @@ label day4_crisis_cautious:
 
     i "Same one."
 
-    n "Neither of them said 'where we crashed.' They did not need to."
-
     j "What is the plan?"
 
     i "I have a primary corridor. I need someone to check the timing against the storm window."
 
-    n "She slid the map toward him. Not pushing it. Offering."
+    n "She slid the map toward him."
 
     j "Your timing on the second leg is aggressive."
 
@@ -151,7 +154,7 @@ label day4_crisis_cautious:
 
     n "He did. She watched him do it. When he finished, she checked the numbers herself, then nodded."
 
-    n "It was not seamless. There were pauses where one of them checked with the other before acting, small deliberate moments of verification that would not have been necessary between people who fully trusted each other. But the verification was not suspicion. It was care."
+    n "It was not seamless. There were pauses where one of them checked with the other before acting — small deliberate gaps that would not have been there before."
 
     n "The faculty officer approved the plan. The skimmer launched."
 
@@ -171,6 +174,8 @@ label day4_crisis_functional:
     show iria focused
     show jack guarded
 
+    play music "audio/crisis_underscore.ogg" fadein 2.5 volume 0.6
+
     i "Marker six. Extraction request."
 
     j "I heard."
@@ -187,7 +192,7 @@ label day4_crisis_functional:
 
     n "The skimmer launched."
 
-    n "They stood on opposite sides of the staging table and watched the tracker. Neither spoke. The silence was not hostile. It was efficient. It was the sound of two people who had decided that working together did not require liking what had happened between them."
+    n "They stood on opposite sides of the staging table and watched the tracker. Neither spoke."
 
     n "The signal stabilized. The team was en route."
 
@@ -251,14 +256,13 @@ label day4_crisis_aftermath:
     scene bg_covered_walkway_rain
     with dissolve
 
+    stop music fadeout 2.0
+
     show jack tired at left
     with dissolve
 
     n "Later. The staging room had emptied. The rain had not stopped. The comm reported the recovery team was safe."
 
-    n "Jack stood on the covered walkway and let the sound of the water fill the space where the adrenaline had been."
-
-    n "The last time weather and an emergency had collided, she had disappeared into the dark and he had stayed behind."
-    n "Tonight had been different."
+    n "Jack stood on the covered walkway and let the sound of the rain be the only thing that needed answering."
 
     return

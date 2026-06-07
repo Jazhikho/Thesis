@@ -1,112 +1,129 @@
-# Day 4 Hearing — Formal review of the crash response.
-# Maps to storyboard S7. Cooper presides. Jack and Iria must give
-# accounts in the same room under institutional pressure.
-# The hearing outcome varies by accumulated relationship state.
+# Day 4 Hearing — Formal conduct review.
+# Cooper was incorrectly used here as faculty. Replaced with Vale,
+# who presided over the Day 1 preliminary review and is the correct
+# institutional figure to escalate to a formal review.
+#
+# Cascade:
+#   day3_joint_line_choice  → affects Vale's reading of the worksheet
+#   day1_briefing_describe_choice → Vale may note the record's evolution
+#   iria_state              → gates Iria's responses (not player choice)
 
 label day4_hearing:
 
     scene bg_hearing_room
     with dissolve
 
-    n "Morning. The hearing room was smaller than the briefing room and better lit, which made it worse. Two chairs faced a table where Rachel Cooper sat with a printed summary, a recorder, and a faculty safety officer Jack had not seen before."
-    n "There were no students in the back row this time. Just walls."
+    play ambience "audio/institutional_room_tone.ogg" fadein 2.0
+
+    n "Morning. The hearing room was smaller than the briefing room and better lit, which made it worse."
+    n "Two chairs faced a table where Director Vale sat with a printed summary and a recorder. A faculty safety officer Jack had not seen before stood to one side."
+    n "No students in the back row this time. Just walls."
 
     show jack guarded at left
     show iria controlled_distance at right
     with dissolve
 
-    cooper "Sit down."
+    show vale neutral at center
+    with dissolve
 
-    n "They sat. The chairs were close enough that Jack could hear Iria's breathing. Neither of them commented on it."
+    vale "Sit down."
 
-    cooper "Sit down. Both of you."
+    n "They sat. The chairs were close enough that Jack could hear Iria breathing. Neither commented on it."
 
-    n "Cooper's voice was level."
+    vale "This is a formal conduct review. Not a disciplinary hearing. Not yet."
 
-    cooper "This is a formal conduct review. Not a disciplinary hearing. Not yet."
-
-    n "She let the 'not yet' sit. She was good at that — making the room feel the weight of what she wasn't saying."
-
-    cooper "I have the report. The worksheet. Your statements. What I don't have is a version of this that makes sense."
+    vale "I have the preliminary report, the route worksheet, and your individual statements. What I need is a version of this that holds together."
 
     safety_officer "You will each answer when addressed. Do not speak over each other. Do not address each other unless invited to."
 
-    cooper "Covier. The crash-site hold. Whose call was that?"
+    vale "Covier. The crash-site hold. Yours?"
 
-    j "Mine."
+    j "Yes."
 
-    cooper "On what authority?"
+    vale "On what authority."
 
-    j "Situational. Pilot was unconscious. No senior officer present. I had the clearest line of sight to the cabin state."
+    j "Situational. Pilot was unconscious. No senior officer present. I had the clearest read on cabin state."
 
-    cooper "Rodriguez. Do you agree with that characterization?"
+    vale "Rodriguez. Do you agree with that characterization?"
 
-    # State-gated response from Iria.
     $ _iria_state = get_relationship_state("iria")
 
     if _iria_state.shared_reality >= 0.4:
         i "He took charge. I didn't agree with what he did with it, but... yeah. He took charge."
-        n "That was more than she'd given him anywhere before. Cooper noticed. Jack noticed too."
     elif _iria_state.trust >= 0.3:
         i "He took charge. Whether he should have is a different question."
-        n "Measured. More measured than she'd been two days ago. Like she was choosing her words for the first time instead of throwing them."
     else:
         i "He decided he was in charge and then he stood in my way."
-        n "Flat. Not angry. Worse — done."
 
-    cooper "The worksheet from yesterday's seminar lists the information failure as — let me read this — 'the breach and missing passenger status were identified before cabin conditions were fully controlled.'"
+    # Vale reads from the worksheet — varies by joint line choice.
+    if day3_joint_line_choice == "unsigned":
+        vale "The route worksheet from yesterday identifies two conduct failures individually. The joint summary line is blank."
+        vale "Can either of you tell me why."
+        pause 1.5
+        j "We could not agree on a shared sentence."
+        i "We agreed on the individual failures. Not on what to call them together."
+        vale "That is a distinction this record is going to carry forward."
+    else:
+        vale "The worksheet lists the information failure as: 'the breach and missing passenger status were identified before cabin conditions were fully controlled.'"
+        vale "Whose language."
+        j "Mine."
+        i "I approved it."
 
-    cooper "Whose language is that?"
+        vale "The conduct failures. Covier: 'I made the hold sound finished.' Rodriguez: 'I left without making room for anyone else to move with me.'"
+        n "Vale set the worksheet down."
+        vale "Two different failures."
+        j "Yes."
 
-    j "Mine."
+        if day3_joint_line_choice == "shared_picture":
+            vale "Your joint summary reads: 'We failed to establish a shared picture of the emergency before acting.'"
+            vale "That is a significant thing to agree to in writing."
+            j "It was accurate."
+            i "We thought so."
+        elif day3_joint_line_choice == "urgency_control":
+            vale "Joint summary: 'Urgency and control split the room before either could be translated.'"
+            j "Yes."
+            vale "That is also a specific thing to put in a record."
+        else:
+            vale "The joint summary is on file."
 
-    i "I approved it."
+    # Check for consistency with Day 1 briefing framing
+    if day1_briefing_describe_choice == "generous" and day3_joint_line_choice != "unsigned":
+        vale "Mr. Covier. Your Day 1 framing of Ms. Rodriguez's decision was notably more charitable than your written statement. The worksheet reflects a similar evolution."
+        j "The spoken version was accurate. The written version needed correcting."
+        vale "Noted."
 
-    cooper "And the conduct failure. You wrote: 'I made the hold sound finished.' She wrote: 'I left without making room for anyone else to move with me.'"
+    vale "I am going to ask you both something. Honest answers. Not brave ones. Not clean ones."
 
-    n "Cooper set the worksheet down."
+    vale "Mr. Covier. If you could go back to the moment Ms. Rodriguez moved toward the breach — knowing what you know now — what would you do differently?"
 
-    cooper "Those are two different failures."
-
-    j "Yes."
-
-    cooper "They are also two people who have been thinking about this."
-
-    n "That was not a compliment. It was an observation about what thinking looks like when it still has not reached agreement."
-
-    # The critical question.
-    cooper "I am going to ask you both something and I want honest answers. Not brave ones. Not clean ones. Honest."
-
-    cooper "Mr. Covier. If you could go back to the moment Ms. Rodriguez moved toward the breach — knowing what you know now — what would you do differently?"
-
-    # CHOICE 1: Jack's answer to Cooper.
-    n "What would he have done?"
     menu:
-        "I would have gone with her":
+        "I would have gone with her.":
             j "I would have gone with her."
 
-            n "The room went very quiet."
+            pause 1.0
 
-            cooper "Leaving the cabin."
+            vale "Leaving the cabin."
 
-            j "Leaving someone else in charge of the cabin and going with her. So she was not alone."
+            show jack tired
+            j "Leaving someone else in charge and going with her. So she was not alone."
 
             show iria vulnerable
 
             n "Iria did not look at him. But she stopped looking away."
 
-            cooper "That is a significant revision."
+            vale "That is a significant revision."
 
             j "It is an honest one."
 
             $ interpret_action("iria", "hearing_would_go_with", action_tags=["repair_truth_disclosure"], context_tags=["public", "high_effort", "costly"])
 
-        "I would have made the hold sound less like a wall":
+        "I would have made the hold sound less like a wall.":
             j "I would have made the hold sound less like a wall."
 
-            cooper "Meaning."
+            vale "Meaning."
 
-            j "Meaning I would have said 'not yet' instead of 'no.' I would have told her I heard what she was trying to do before I told her why I thought she should not."
+            show jack regret
+            j "Meaning 'not yet' instead of 'no.' I would have told her I heard what she was trying to do before I told her why I thought she should not."
 
             show iria skeptical
 
@@ -116,10 +133,10 @@ label day4_hearing:
 
             $ interpret_action("iria", "hearing_would_soften_hold", action_tags=["repair_boundary_renegotiation"], context_tags=["public", "high_effort"])
 
-        "I would still hold the cabin":
+        "I would still hold the cabin.":
             j "I would still hold the cabin."
 
-            cooper "Even knowing the outcome."
+            vale "Even knowing the outcome."
 
             j "The outcome is that everyone in the cabin survived. I cannot regret that."
 
@@ -129,74 +146,70 @@ label day4_hearing:
 
             j "I do not have an answer for Mira that does not cost someone else."
 
-            n "The room felt smaller after that."
-
             $ interpret_action("iria", "hearing_would_still_hold", action_tags=["rupture_value_conflict"], context_tags=["public", "high_impact"])
 
-        "I do not know":
+        "I do not know.":
             j "I do not know."
 
-            cooper "That is not an answer this room can use."
+            vale "That is not an answer this room can use."
 
             j "It is the only honest one I have."
 
-            n "Cooper studied him for a long moment."
+            pause 1.5
 
-            cooper "Fair enough."
+            vale "Fair enough."
 
             $ interpret_action("iria", "hearing_unknown", action_tags=["repair_time_space"], context_tags=["public"])
 
-    # Cooper turns to Iria.
-    cooper "Ms. Rodriguez. Same question. What would you do differently?"
+    vale "Ms. Rodriguez. Same question. What would you do differently?"
 
-    # Iria's answer is state-gated — not a player choice.
     if _iria_state.trust >= 0.4 and _iria_state.shared_reality >= 0.4:
         i "I would have taken thirty seconds to make a plan before I went. I would have told him I was going instead of telling him to move."
 
-        n "Jack looked at the worksheet in front of Cooper. The sentence they had written together. The sentence that was ugly enough to be true."
+        n "Jack looked at the worksheet on the table between them."
 
         i "I still would have gone."
 
-        cooper "Noted."
+        vale "Noted."
 
     elif _iria_state.trust >= 0.25:
         i "I would have asked for a partner instead of going alone."
 
-        cooper "Would you have waited for one?"
+        vale "Would you have waited for one?"
 
         i "I do not know."
 
-        cooper "That is at least consistent."
+        vale "That is at least consistent."
 
     else:
         i "I would not change the decision. I would change who I expected to understand it."
 
-        n "That was aimed at Jack and they both knew it."
-
-        cooper "Rodriguez."
+        vale "Rodriguez."
 
         i "That was honest. You asked for honest."
 
-    # Closing.
-    cooper "This review is suspended pending recovery operations. Neither of you is cleared for solo field assignments until further notice."
+    vale "This review is suspended pending recovery operations. Neither of you is cleared for solo field assignments until further notice."
 
-    cooper "You are both assigned to joint logistics for the remainder of the week. That is not a reward. It is a practical decision."
+    vale "You are both assigned to joint logistics for the remainder of the week. That is not a reward. It is a practical decision."
 
-    n "She closed the file."
+    n "Vale closed the file."
 
-    cooper "Dismissed."
+    vale "Dismissed."
 
-    n "They stood. The chairs scraped. The recorder clicked off."
-    n "In the corridor outside, the institutional light was the same flat white it always was. Jack turned left. Iria turned right."
+    play sound "audio/chair_scrape.ogg"
+    n "They stood. Chairs scraped. The recorder clicked off."
+    n "Jack turned left into the corridor. Iria turned right."
     n "Then she stopped."
 
     if _iria_state.warmth >= 0.3:
         i "Jack."
         j "Yes?"
         i "That was not nothing. What you said in there."
-        n "She walked away before he could answer. But she had said it."
+        n "She walked away before he could answer."
     else:
-        n "She did not turn around. He did not call after her."
-        n "The corridor emptied between them."
+        n "She did not turn around."
+        n "The corridor emptied."
+
+    stop ambience fadeout 2.0
 
     return

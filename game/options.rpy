@@ -12,7 +12,7 @@
 ##
 ## The _() surrounding the string marks it as eligible for translation.
 
-define config.name = _("Thesis")
+define config.name = _("What We Left There")
 
 
 ## Determines if the title given above is shown on the main menu screen. Set
@@ -23,7 +23,7 @@ define gui.show_name = True
 
 ## The version of the game.
 
-define config.version = "0.0.6.0"
+define config.version = "1.0"
 
 
 ## Text that is placed on the game's about screen. Place the text between the
@@ -37,7 +37,7 @@ define gui.about = _p("""
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,
 ## or semicolons.
 
-define build.name = "Thesis"
+define build.name = "WhatWeLeftThere"
 
 
 ## Sounds and music ############################################################
@@ -183,6 +183,11 @@ init python:
     build.classify('**/.**', None)
     build.classify('**/#**', None)
     build.classify('**/thumbs.db', None)
+    build.classify('Docs/**', None)
+    build.classify('*.docx', None)
+    build.classify('*-dists/**', None)
+    build.classify('*-dists*/**', None)
+    build.classify('build_dump.json', None)
 
     ## To archive files, classify them as 'archive'.
 
@@ -206,4 +211,4 @@ init python:
 ## The username and project name associated with an itch.io project, separated
 ## by a slash.
 
-# define build.itch_project = "renpytom/test-project"
+define build.itch_project = "jazhikho/what-we-left-there"

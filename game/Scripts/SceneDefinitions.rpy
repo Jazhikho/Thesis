@@ -59,6 +59,8 @@ default renewed_trust.motive_intelligibility = 0.5
 default renewed_trust.shared_reality = 0.75
 
 default day1_morning_jack_response_1 = ""
+default day1_morning_jack_response_2 = ""
+default day1_briefing_describe_choice = ""
 
 
 ## Sprite size constants
@@ -97,6 +99,7 @@ image iria defensive          = thesis_sprite("images/iria_annoyed.png")
 image asuka neutral  = thesis_sprite("images/asuka_neutral.png")
 image asuka annoyed  = thesis_sprite("images/asuka_annoyed.png")
 image asuka concerned = thesis_sprite("images/asuka_sad.png")
+image asuka sad      = thesis_sprite("images/asuka_sad.png")
 image asuka blunt    = thesis_sprite("images/asuka_annoyed.png")
 image asuka leaving  = thesis_sprite("images/asuka_neutral.png")
 
@@ -108,13 +111,17 @@ image yuki neutral  = thesis_sprite("images/yuki_neutral.png")
 image yuki precise  = thesis_sprite("images/yuki_neutral.png")
 image yuki concerned = thesis_sprite("images/yuki_sad.png")
 image yuki wrong    = thesis_sprite("images/yuki_sad.png")
+image yuki happy    = thesis_sprite("images/yuki_happy.png")
+image yuki annoyed  = thesis_sprite("images/yuki_annoyed.png")
 
 
 ## Raven sprites
-## Only neutral/pragmatic used; single base image available for pragmatic.
+## Mapped to 4 available variants.
 
 image raven neutral   = thesis_sprite("images/raven_neutral.png")
 image raven pragmatic = thesis_sprite("images/raven_neutral.png")
+image raven honest    = thesis_sprite("images/raven_annoyed.png")  ## dry/blunt
+image raven concerned = thesis_sprite("images/raven_sad.png")
 
 
 ## Cooper sprites (bust only — procedural pressure role)
@@ -151,8 +158,8 @@ image bg_crash_site_day       = thesis_bg("images/bg_crash_site_day.png")
 image bg_ditch_line           = thesis_bg("images/bg_crash_site_day.png")  ## aliased to crash site — no separate scene
 
 
-## Backgrounds — endings (art pending)
+## Backgrounds — endings
 
-image bg_ending_walkway          = Solid("#101820")
-image bg_ending_quiet_room       = Solid("#141a20")
-image bg_ending_transit_platform = Solid("#0c1018")
+image bg_ending_walkway          = thesis_bg("images/bg_ending_walkway.png")
+image bg_ending_quiet_room       = thesis_bg("images/bg_ending_quiet_room.png")
+image bg_ending_transit_platform = thesis_bg("images/bg_ending_transit_platform.png")

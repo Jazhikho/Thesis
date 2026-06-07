@@ -1,31 +1,29 @@
-# Day 2 Support-Pressure — Jack + Yuki.
-# Evening scene. Yuki delivers the seminar assignment and reflects
-# on what Jack did during the interstitial.
-#
-# COMMITTEE REVISION: Yuki has her own stake in the crisis (she's
-# processing Mira's disappearance and the institutional response).
-# She gets one read on Jack's situation wrong. Her language is
-# concrete and personal rather than aphoristic.
+# Day 2 Support-Pressure — Jack + Yuki. Evening.
+# Yuki delivers the seminar schedule. She has her own stake in the crisis.
+# She gets one read wrong per branch — not a designed error, just a person
+# applying her own framework to someone she doesn't have complete information about.
 
 label day2_support_pressure:
 
     scene bg_records_classroom
     with dissolve
 
-    n "Evening in a small records classroom near the route wing. Half the overhead lights were off. A route map was still projected across the front wall, washed pale by the dimmed room."
+    stop ambience fadeout 2.0
+    stop music fadeout 2.0
+    play ambience "audio/records_room_ambience.ogg" fadein 2.0
+    play music "audio/midday_transition_music.ogg" fadein 2.0
+
+    n "Evening. A small records classroom near the route wing. Half the overheads off. A route map still projected on the front wall, washed pale."
 
     show jack tired at left
     with dissolve
 
-    n "Jack was alone at one of the desks with a copied marker log, a blank statement supplement, and a pen he had not moved in several minutes."
+    n "Jack was at one of the desks with a copied marker log and a pen he had not moved in several minutes."
 
     show yuki neutral at right
     with dissolve
 
-    n "The classroom door opened. Yuki Mori stepped inside with a binder tucked against her chest. She stopped when she saw him, like she was deciding whether to come in or leave him alone."
-    n "She came in. She set the binder on the front desk. She did not sit down."
-
-    n "For a few seconds, neither of them said anything. Yuki stood near the projected map with her hands folded on the binder, looking at the route corridor like she was reading it."
+    n "The door opened. Yuki stopped when she saw him, decided, came in. She set her binder on the front desk. She did not sit down."
 
     yuki "...I brought tea. But I drank it on the way here because I forgot I was bringing it for you."
 
@@ -35,235 +33,214 @@ label day2_support_pressure:
 
     j "You don't have to."
 
-    n "She stayed standing. She had a way of being in a room without taking up space — not shrinking, exactly, but waiting. Letting the room decide if it wanted her there."
+    n "She stood near the projected map with her hands on the binder, looking at the route corridor."
 
-    yuki "Today was... a lot."
+    yuki "Today was a lot."
 
     j "Yeah."
 
-    n "Another silence. She shifted the binder in her arms."
+    n "She shifted the binder."
 
-    yuki "They reassigned Mira's practicum group. I was, um—"
+    yuki "They reassigned Mira's practicum group. I was — I was supposed to be her peer mentor this term. She hadn't signed the form yet."
 
-    n "She stopped. Started again."
+    n "She stopped."
 
-    yuki "I was supposed to be her peer mentor this term. She hadn't signed the form yet. I keep thinking about that. The form. Which is... I know it doesn't matter. It's just what my brain decided to—"
+    yuki "I keep thinking about the form. Which I know doesn't matter. It's just what my brain keeps—"
 
-    n "She trailed off and looked at the wall."
+    n "She looked at the wall."
 
     j "I know."
 
     yuki "Yeah."
 
-    n "She sat down on the edge of the front desk, carefully, like she wasn't sure she was allowed."
+    n "She sat down on the edge of the front desk."
 
-    yuki "Asuka told me a little. About last night."
+    yuki "Asuka told me a little. About yesterday."
 
     j "She talks too much."
 
     yuki "She was worried. That's different."
 
-    n "Jack didn't argue with that. Yuki had a way of saying true things so quietly that arguing with them felt cruel."
-
     # Conditional commentary based on which interstitial the player chose.
     if day2_interstitial_choice == "truth":
-        yuki "Raven mentioned you went to the crash site."
 
-        j "He mentioned that, did he."
+        yuki "Raven mentioned you went out there."
 
-        yuki "No. The mud did."
+        j "He didn't have to. The mud did."
+
+        yuki "Did it help?"
 
         j "The ground is worse than the room made it sound."
 
-        yuki "That usually happens when people are trying to survive a room instead of a situation."
+        yuki "Yeah. It usually is."
 
-        j "She was not wrong that time mattered."
-
-        yuki "And you were not wrong that a broken cabin was still a problem."
-
-        j "Those do not seem to like each other."
-
-        # REVISION: more concrete, less aphoristic.
-        yuki "No. But they can both be in the same report without one of them having to lose."
+        pause 1.0
 
         show yuki concerned
 
-        # REVISION: Yuki gets one read WRONG — she assumes the site visit was about building a case.
-        yuki "Just be careful tomorrow. Going to the site — that looks like preparation. Like you are gathering ammunition."
+        yuki "Just — wash the boots before tomorrow. Literally. She sees mud on your boots and she's going to think you went out there to build a case against her."
 
         j "That is not why I went."
 
-        yuki "I believe you. But she might not. And if she sees mud on your boots and thinks you went out there to prove her wrong, the ground truth will not matter."
+        yuki "I know that. But if she thinks it, it doesn't matter what you found out there."
 
-        n "He had not considered that. It was not what he had done. But Yuki was describing how it could look to someone who was already hurt, and the description was close enough to sting."
+        j "That is not a fair read."
 
-        j "That is not a fair reading."
+        yuki "No. But it's the one she might have."
 
-        yuki "No. But... that does not mean she will see it the way you did."
+        n "He had not thought about the boots. He had thought about the fabric in his pocket, the flare scar, what Raven said about the slope."
 
     elif day2_interstitial_choice == "care":
-        yuki "You spent the period in overflow."
+
+        yuki "You were in overflow all afternoon."
 
         j "There was work."
 
-        yuki "Yes."
+        yuki "Mm."
 
-        n "A beat."
+        pause 0.5
 
-        yuki "You were useful."
+        yuki "She was there?"
 
-        j "That is not difficult."
+        j "For a bit."
 
-        yuki "No. Staying useful when you are angry usually is."
+        yuki "Did she say anything to you?"
 
-        j "I was not angry."
+        j "She told me about an allergy thing. For one of the students."
 
-        show yuki precise
+        yuki "And you helped with it."
 
-        yuki "That sentence would land better if you were worse at jaw tension."
+        j "Yes."
 
-        j "..."
+        yuki "..."
 
-        yuki "For what it is worth, she noticed."
+        show yuki concerned
 
-        j "I did not do it for her."
+        yuki "I think she noticed you were there. I'm just not sure she's figured out what to do with that yet."
 
-        yuki "I know."
+        j "I didn't do it for her."
 
-        # REVISION: concrete language about what care does and does not accomplish.
-        yuki "But here is the thing people get wrong about doing the work. They think it finishes the conversation. It does not. It earns you the right to have it without her thinking you are performing."
+        yuki "I know. That's sort of the problem."
 
-        # REVISION: Yuki wrong — she underestimates how much the care mattered to Iria.
-        yuki "I am not sure she sees the difference yet. Between Jack-doing-penance and Jack-because-it-needed-doing."
+        j "What?"
 
-        n "That was not quite right. Jack had seen Iria's face in the supply room — the brief, careful attention she gave the med kit information. That was not someone who could not see the difference. That was someone deciding whether to trust what she saw."
-        n "But he did not correct Yuki. Partly because he was not sure enough. Partly because admitting he had noticed Iria noticing felt like claiming something he had not earned."
+        yuki "If you'd done it for her, she'd know how to read it. You didn't, so she doesn't."
+
+        n "That was slightly off. He had seen Iria's face in the supply room — the small, careful pause before she passed him the allergy information."
 
     elif day2_interstitial_choice == "boundary":
-        yuki "I heard you amended your statement."
 
-        j "That travels quickly."
+        yuki "I heard you went to records."
 
-        yuki "Most things do when people are looking for any new shape the story could take."
+        j "I corrected the statement."
+
+        yuki "Which part?"
+
+        j "That she left against the hold. Not against the cabin."
+
+        yuki "That's a small thing."
+
+        j "Yes."
+
+        yuki "..."
+
+        show yuki concerned
+
+        yuki "Are you doing it because it needed doing, or because you're trying to — I don't know. I just want to make sure it's not—"
 
         j "It needed correcting."
 
-        yuki "Yes."
+        yuki "Okay. I believe you."
 
-        j "It was small."
+        pause 0.5
 
-        yuki "Also yes."
+        yuki "I just don't want tomorrow to look like you've been building something. If she walks in and it looks like you've been working the record all day — that might not land the way you want it to."
 
-        show yuki precise
+        j "I know."
 
-        # REVISION: concrete, not aphoristic.
-        yuki "Small corrections are underrated. The first version of that statement was doing work you did not ask it to do."
+        yuki "Okay."
 
-        j "Meaning."
-
-        yuki "Meaning it made staying sound like the whole answer instead of half of one. The addendum narrows that."
-
-        # REVISION: Yuki wrong — she assumes the correction was strategic rather than genuine.
-        yuki "Just make sure tomorrow does not look like a campaign. One correction followed by a seminar where you happen to sound reasonable — that starts to look like a strategy, not a conscience."
-
-        n "It was not a strategy. But Jack could see how it might look that way to someone watching the sequence instead of living it. The problem was that Yuki was right about the optics and wrong about the motive, and both of those things were true at the same time."
+        n "She had not quite believed him."
 
     else:
+
         yuki "You were quiet today."
 
-        j "That can happen."
+        j "Yes."
 
-        yuki "Not by accident, this time."
+        yuki "The whole day."
 
-        j "I thought pressing it again would make it worse."
+        j "Yes."
 
-        yuki "Maybe."
+        pause 1.0
 
-        j "That is not especially helpful."
+        yuki "Was that what you wanted to do, or what you ended up doing?"
 
-        yuki "It is still accurate."
+        j "..."
 
-        show yuki precise
+        j "Both, probably."
 
-        # REVISION: concrete rather than aphoristic.
-        yuki "There is a version of quiet that gives someone room. And there is a version that just makes you invisible in a way that looks careful."
+        yuki "Yeah."
 
-        j "What is the difference?"
+        show yuki concerned
 
-        yuki "Whether she knows you are doing it on purpose."
+        yuki "She was quiet too, from what I saw. I don't know what she made of yours."
 
-        # REVISION: Yuki wrong — she reads his silence as avoidance when it was genuine restraint.
-        yuki "From the outside, today looked like you decided not to be in the story for a while. And that can feel like its own kind of message."
+        j "Probably nothing."
 
-        n "That was not what he had been doing. Or maybe it was. The line between restraint and retreat had been thinner than he wanted to admit since the briefing room."
-        n "He did not have a rebuttal. Not because she was right. Because she was describing a version of him that was close enough to the real one to make the difference hard to locate."
+        yuki "Maybe. Or maybe nothing is also something she's paying attention to."
+
+        n "He had not been sending a message. He had just been — not pressing."
 
     # Shared continuation — the seminar assignment.
     show yuki neutral
 
-    n "Yuki opened her binder, removed a printed schedule slip, and set it on the desk in front of him."
+    n "Yuki opened her binder and pulled out a printed schedule slip."
 
     yuki "You and Iria are both assigned to route reconstruction seminar tomorrow morning."
 
     j "Assigned."
 
-    yuki "That is the polite version."
+    yuki "Vale and faculty safety. They decided that putting you in the same room with a task to complete counts as progress."
 
-    j "Vale?"
-
-    yuki "And faculty safety. They decided putting you in the same room under fluorescent lights counts as progress."
-
-    n "Jack picked up the slip and read it."
+    n "Jack took the slip."
 
     yuki "It is not a hearing."
 
-    j "That does not mean it will feel better."
+    j "It will not feel like it isn't."
 
-    yuki "No. It does mean you should not treat it like closing argument."
+    yuki "No."
 
-    n "A beat."
+    pause 1.0
 
-    # REVISION: Yuki's own feeling surfaces here — she's worried, not just advising.
-    yuki "I want this to go well, Jack. Not for the Academy. For you. And for her. Because if it does not, the version of this story where you are both just fine gets harder to maintain every day."
+    yuki "I just hope it goes okay. I know that doesn't give you anything to work with. But."
 
-    j "Does she know that?"
+    n "She picked up the binder."
 
-    yuki "Probably not. Neither do you, most of the time."
-
-    n "She took the binder back into her arms."
-
-    yuki "Answer the question that is in front of you tomorrow. Not the whole week. Not the whole night. Just the question."
-
-    # CHOICE: How does Jack intend to enter the seminar?
-    n "How will Jack enter that room?"
     menu:
-        "Prepared to listen before clarifying":
+        "Let her go first.":
             $ day3_seminar_approach = "listening"
             $ interpret_action("iria", "day2_approach_listening", action_tags=["repair_boundary_renegotiation"], context_tags=["low_stakes"])
 
-        "Prepared to make his reasoning plain":
+        "Say what actually happened, plainly.":
             $ day3_seminar_approach = "clarifying"
             $ interpret_action("iria", "day2_approach_clarifying", action_tags=["repair_truth_disclosure"], context_tags=["low_stakes"])
 
-        "Focused on the task, not the relationship":
+        "Do the worksheet. Just do the worksheet.":
             $ day3_seminar_approach = "task_first"
             $ interpret_action("iria", "day2_approach_task_first", action_tags=["repair_time_space"], context_tags=["low_stakes"])
 
-        "Expecting the conversation to fail":
+        "Get through it without making it worse.":
             $ day3_seminar_approach = "braced"
             $ interpret_action("iria", "day2_approach_braced", action_tags=["rupture_neglect"], context_tags=["low_stakes"])
 
-    show yuki neutral
-
-    yuki "Do not rehearse speeches in here all night. It makes the room unbearable for everyone else tomorrow."
+    yuki "Don't rehearse. It never sounds the way you think it will."
 
     hide yuki
     with dissolve
 
-    n "She exited."
-    n "Jack looked at the printed assignment slip in his hand."
-    n "Tomorrow he would be in the same room as Iria again, with a worksheet and fluorescent lights and the whole weight of the crash between them."
-    n "He was not ready. He did not think she was either."
-    n "That might have been the only thing they still agreed on."
+    n "The route map was still on the wall."
+    n "He had the slip."
 
     return
+

@@ -1,5 +1,22 @@
 # Version history
 
+## 1.0
+
+- **release:** Version 1.0 release preparation.
+  - Final release version is `1.0`.
+  - Updated the release title metadata from `Thesis` to `What We Left There`.
+  - Removed the `Development Build` label from the start menu.
+  - Added itch project metadata for `jazhikho/what-we-left-there`.
+  - Excluded source docs, `.docx` files, and generated distribution folders from release packages.
+  - Restored or added loadable audio cues required by scripted scenes: records/hangar ambience, radio crackle, crisis underscore, chair scrape, shuttle arrival, warning alarm, and post-crash ringing.
+  - Added a minimal relationship runtime compatibility layer so story calls to `interpret_action`, `ensure_relationship_state`, and outcome resolution no longer crash after the prototype relationship source files were orphaned.
+  - Added dedicated ending background art for all final outcome scenes.
+  - Added `game/images/bg_ending_walkway.png` for the renewed trust and cautious trust endings: first clear morning on the covered walkway, drying post-rain puddles, open composition for character sprites.
+  - Added `game/images/bg_ending_quiet_room.png` for the functional cooperation ending: neutral records-desk corridor with bureaucratic Academy atmosphere.
+  - Added `game/images/bg_ending_transit_platform.png` for the distance ending: empty intra-campus transit platform with spatial separation and maintenance detail.
+  - Updated `SceneDefinitions.rpy` so ending backgrounds use the dedicated art instead of placeholder aliases.
+  - Synced `game/options.rpy` version to `1.0`.
+
 ## 1.1.0.0
 
 - **revision:** Character voice pass across all 11 scene files, driven by character data document.

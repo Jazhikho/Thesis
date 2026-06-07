@@ -31,12 +31,15 @@ label ending_renewed_trust:
     scene bg_ending_walkway
     with dissolve
 
+    stop ambience fadeout 2.0
+    play music "audio/ending_renewed_trust_music.ogg" fadein 2.0
+
     n "The next morning was the first clear one since the crash."
 
     show jack softened at left
     with dissolve
 
-    n "Jack found Iria on the covered walkway where the rain usually pooled in the low spots. The puddles were drying. The light had that specific Paradise quality — warm and slightly too bright, like the planet was trying to make up for something."
+    n "Jack found Iria on the covered walkway where the rain usually pooled in the low spots. The puddles were drying."
 
     show iria tired at right
     with dissolve
@@ -49,11 +52,11 @@ label ending_renewed_trust:
 
     j "That makes two of us."
 
-    n "He sat beside her. Not close enough to touch. Close enough to matter."
+    n "He sat beside her."
 
-    n "For a while, neither of them said anything. The walkway was empty. The academy hummed in the distance — generators, water pipes, the faint clatter of someone in the kitchens."
+    n "Neither of them said anything for a while. The walkway was empty. The Academy hummed in the distance — generators, water pipes, the faint clatter of someone in the kitchens."
 
-    n "For a while, neither of them said anything. Iria turned the thermos in her hands."
+    n "Iria turned the thermos in her hands."
 
     i "The worksheet. The sentence we wrote."
 
@@ -71,7 +74,7 @@ label ending_renewed_trust:
 
     j "Yeah. It is."
 
-    n "He almost laughed. She almost did too. They didn't. But they were closer to it than they'd been in four days."
+    n "He almost laughed. She almost did too. They didn't."
 
     n "He almost smiled. She saw it."
 
@@ -93,11 +96,16 @@ label ending_renewed_trust:
 
     i "And I'm not running through it."
 
-    n "She held out the thermos. He took it. Their hands touched and neither of them pulled away."
+    n "She held out the thermos. He took it."
+
+    pause 1.5
+
+    n "Their hands touched and neither of them pulled away."
+
+    pause 2.0
 
     n "It was not the same as before the crash. It was not going to be."
 
-    n "But it held."
     n "But it held."
 
     scene black
@@ -120,7 +128,8 @@ label ending_cautious_trust:
     scene bg_ending_walkway
     with dissolve
 
-    n "The next morning had the cautious quality of a place deciding whether to trust the weather."
+    stop ambience fadeout 2.0
+    play music "audio/ending_cautious_trust_music.ogg" fadein 2.0
 
     show jack guarded at left
     with dissolve
@@ -138,7 +147,7 @@ label ending_cautious_trust:
 
     i "I know. That is why I brought them here."
 
-    n "A beat. The kind that used to be easy between them and was now something they had to cross deliberately, like a gap in a footpath."
+    n "A beat."
 
     j "Iria."
 
@@ -150,7 +159,7 @@ label ending_cautious_trust:
 
     j "I mean—"
 
-    n "He stopped. The sentence he'd been building fell apart halfway through. There was no clean way to say 'I don't know if you hate me or not and I don't know how to ask.'"
+    n "He stopped."
 
     j "Yeah. I just... don't know."
 
@@ -162,19 +171,19 @@ label ending_cautious_trust:
 
     i "It's more than yesterday."
 
-    n "He wanted to say something larger. Something that matched the size of what the crash had broken. But the larger sentences kept sounding like closings, and this was not a closing. It was a threshold."
-
     j "I will take the box."
 
     i "Thank you."
 
     n "Their hands touched on the box lid. Neither pulled away fast. Neither lingered."
 
+    pause 1.5
+
     j "Tomorrow?"
 
     i "Tomorrow we will see."
 
-    n "She walked back toward the supply building. Halfway there, she looked back — not to check on him, exactly, but to confirm he was still there. He was."
+    n "She walked back toward the supply building. Halfway there, she looked back. He was still there."
 
     scene black
     with dissolve
@@ -194,6 +203,8 @@ label ending_functional_cooperation:
 
     scene bg_ending_quiet_room
     with dissolve
+
+    play music "audio/ending_functional_music.ogg" fadein 2.0
 
     n "The next morning, logistics ran on schedule for the first time since the crash."
 
@@ -225,7 +236,7 @@ label ending_functional_cooperation:
 
     n "He kept walking. She kept walking."
 
-    n "At the end of the corridor, he looked back — not because he expected her to have stopped, but because some part of him had not yet accepted that this was what they were now."
+    n "At the end of the corridor, he looked back."
 
     n "She had not stopped. She was already turning the corner."
 
@@ -249,12 +260,14 @@ label ending_distance:
     scene bg_ending_transit_platform
     with dissolve
 
+    play music "audio/ending_distance_music.ogg" fadein 3.0
+
     n "The next morning, Jack was reassigned to a different logistics section."
 
     show jack shut_down at left
     with dissolve
 
-    n "He found out from the printed roster, not from Cooper, and not from Iria. His name had been moved to the column on the right side of the page. Hers stayed on the left."
+    n "He found out from the printed roster, not from Vale, and not from Iria. His name had been moved to the column on the right side of the page. Hers stayed on the left."
 
     n "He did not ask why. He did not think he needed to."
 
@@ -267,7 +280,7 @@ label ending_distance:
 
     n "They saw each other."
 
-    n "The platform was not wide. Maybe twenty meters. A reasonable person could have crossed it in the time it takes to decide whether to speak."
+    n "The platform was not wide. Maybe twenty meters."
 
     n "Neither of them moved."
 
@@ -275,6 +288,7 @@ label ending_distance:
 
     n "He stayed where he was."
 
+    play sound "audio/shuttle_arrive.ogg"
     n "A shuttle arrived. She got on. He did not."
 
     n "The platform emptied."
@@ -292,6 +306,9 @@ label ending_distance:
     n "Jack continued."
     n "Iria continued."
     n "They did not continue together."
-    n "That was not what either of them had wanted. It was what they had allowed. And in time, they would learn to call it something that sounded less like failure and more like the truth."
+    n "That was not what either of them had wanted. It was what they had built."
+
+    scene black
+    with dissolve
 
     return
