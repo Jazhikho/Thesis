@@ -4,9 +4,11 @@ This document defines the thesis prototype: a narrative game whose relationship 
 
 ## Overview
 
-- **Working title:** Thesis  
+- **Title:** What We Left There  
 - **Genre:** Narrative / relationship-focused (Ren'Py).  
-- **Platform:** PC (Ren'Py), Web, Android.
+- **Release targets:** Windows and Web via Ren'Py/itch.io.
+- **Release version:** 1.0.
+- **Source of truth:** The current Ren'Py scripts under `game/Scripts/` and `game/script.rpy`. Earlier outline documents are secondary references only.
 
 The game uses a **mostly linear macro-structure** with **stateful relational variation** at the scene, dialogue, and affordance level. Relationships are modeled as trajectories that can stabilize into renewed trust, cautious trust, functional cooperation without intimacy, distance, or termination—not only “repaired” or “failed.” The system resists optimization: the player cannot reliably solve for a single “best” relationship outcome via obvious right answers or meter farming.
 
@@ -25,6 +27,60 @@ The game uses a **mostly linear macro-structure** with **stateful relational var
 - **Repair affordances and response resolution** — Which repair actions are available; response selection by tags and state (cascade: character → archetype → generic); no visible approval meter or “right answer” feedback.
 - **Narrative gating and scene variants** — Scene/quest availability and variant selection keyed by relationship state, outcome, and process mode; reconverging spine with stateful texture.
 - **Scope constraints** — One or two central relationships; mostly linear structure; bounded interpretive tags; persistent outcomes; scene families that reconverge. No social-sim sprawl.
+
+## Current release implementation
+
+The release build is a complete Ren'Py narrative prototype centered on Jack Covier and Iria Rodriguez in the four days after the transport crash and Mira Santos's disappearance. The current playable sequence is:
+
+1. `PrologueM1.rpy` — crash, triage, and the breach rupture.
+2. `Day1Morning.rpy` — Jack and Asuka; Jack's posture is set for the briefing.
+3. `Day1Briefing.rpy` — Jack, Iria, and Director Vale establish the preliminary record.
+4. `Day2Callback.rpy` and `Day2Interstitial.rpy` — Raven scene and one repair attempt path: truth, care, boundary, or silence.
+5. `Day3Evening.rpy` — Yuki strategy scene; Jack decides what he believes and how he will enter the hearing.
+6. `Day4Hearing.rpy` — formal conduct review with Director Vale and route safety officers; the public record determines institutional and relational consequences.
+7. `Endings.rpy` — renewed trust, cautious trust, functional cooperation, or distance, with Mira unresolved and the search continuing.
+8. `Credits.rpy` — scrolling closing credits with the end credits music cue.
+
+### Implemented story flow
+
+```text
+START
+  |
+  v
+Prologue crash -> breach response (calm / order / plead / move)
+  |
+  v
+Day 1 Morning posture -> Day 1 Briefing framing
+  |
+  v
+Day 2 path: truth / care / boundary / silence
+  |
+  v
+Day 3 strategy: right / wrong / uncertain + hearing approach
+  |
+  v
+Day 4 Hearing
+  |-- CP1: defend / reasoned defend / uncertain / minimum
+  |-- Judgment of Iria: violation / split / endorse / decline
+  |-- Amendment or closing revision when applicable
+  v
+Outcome scoring + record cap
+  |-- renewed_trust
+  |-- cautious_trust
+  |-- functional_cooperation
+  `-- distance
+```
+
+### Implemented outcome logic
+
+The final outcome is resolved from the relationship axes through `RelationshipRuntimeCompat.rpy` and `RelationshipOutcomeLogic.py`. The hearing adds a public-record cap: renewed trust requires Jack to put Iria's reasoning on record through a split judgment or a coherent endorsement. If the axes would otherwise produce renewed trust but the public record leaves Iria's reasoning unsupported, the ending resolves to cautious trust instead.
+
+The four release endings are all valid outcomes:
+
+- **Renewed trust** — Public acknowledgment plus sufficient relational repair.
+- **Cautious trust** — Some repair holds, but not enough to restore full confidence.
+- **Functional cooperation** — Jack and Iria can work together without restored closeness.
+- **Distance** — The rupture stabilizes into separation, usually through illegibility, inconsistency, or hard relational damage.
 
 ## Mechanics Required by the Prototype GDD Framework
 
@@ -160,7 +216,16 @@ If any of these conditions fail, the prototype no longer minimally satisfies the
 
 ### Mechanical MVP
 
-*(To be completed in the first development meeting.)*
+The release build satisfies the mechanical MVP through the current Ren'Py implementation:
+
+- **Playable spine:** `game/script.rpy` calls the full game in order from prologue through credits.
+- **Central relationship:** Jack/Iria is tracked through five axes: trust, warmth, boundary_respect, motive_intelligibility, and shared_reality.
+- **Stateful choice memory:** Key choices set stable flags across the full route: prologue tone/action/rupture, Day 1 briefing framing and subchoices, Day 2 repair path, Day 3 self-assessment/hearing approach, and Day 4 hearing record.
+- **Interpretive effects:** `RelationshipRuntimeCompat.rpy` applies branch-specific axis changes and interprets choices by context rather than by universal approval values.
+- **Outcome resolution:** `RelationshipOutcomeLogic.py` scores the final axis state into renewed_trust, cautious_trust, functional_cooperation, or distance; `Endings.rpy` applies the public-record cap.
+- **Indirect feedback:** The player sees no visible approval meter. Relationship state is expressed through dialogue, access, institutional consequences, and final scene texture.
+- **Release credits:** `Credits.rpy` provides a timed scrolling credit roll over `audio/end_credits.ogg`.
+- **Release documentation:** `Docs/What_We_Left_There_Master_Script_Updated.docx` is regenerated from the Ren'Py scripts and includes a general story-flow chart from `Docs/BranchMap.md`.
 
 ---
 

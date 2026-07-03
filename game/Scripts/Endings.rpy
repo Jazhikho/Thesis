@@ -1,314 +1,324 @@
-# Endings — Four stable outcome variants.
-# Maps to storyboard S12. The final conversation or non-conversation.
-# Each ending is a self-contained scene that defines what the
-# relationship has become.
+# Endings — single scene, four outcome variants.
+# Outcome state gates the scene content. Institutional standing gates
+# the record text at opening and epilogue.
+#
+# The final situation is carried by dialogue. Narration is limited to
+# setting details and physical action — no editorializing.
+#
+# Cap rule: renewed_trust requires Jack to have put Iria's reasoning
+# on record in the hearing (day4_iria_judgment = split, or a coherent
+# endorse). Without that, the cap is cautious_trust regardless of axes.
 
 label endings:
 
-    # Derive final outcome state.
     python:
         resolve_outcome_state("iria")
         recompute_relational_condition("iria")
         _final_state = get_relationship_state("iria")
         _final_outcome = _final_state.outcome_state
 
+        # Derive Jack's institutional standing from hearing
+        _day1_uncertain = (day1_briefing_describe_choice == "generous" and day1_briefing_generous_leaf in ("same_call_no", "unknown")) or day1_briefing_procedural_leaf == "move_not_sure_wrong"
+        if day4_hearing_cp3 == "full_revision" and day2_interstitial_choice == "truth" and truth_conclusion == "iria_was_right":
+            jack_institutional_standing = "amended_with_grounds"
+        elif day4_hearing_cp3 == "full_revision":
+            jack_institutional_standing = "amended_unclear"
+        elif day4_hearing_cp1 == "uncertain":
+            if _day1_uncertain:
+                # Doubt was already on the Day 1 record — the accounts are consistent.
+                jack_institutional_standing = "noted"
+            elif day4_amendment == "yes":
+                # He formally amended when the panel asked. Processed, not flagged.
+                jack_institutional_standing = "amended_unclear"
+            else:
+                jack_institutional_standing = "inconsistency_flagged"
+        elif day4_hearing_cp1 in ("clear_defense", "reasoned_defense"):
+            jack_institutional_standing = "cleared"
+        else:
+            jack_institutional_standing = "noted"
+
+        # Derive Iria's standing from Jack's lead assessment (reprimand severity)
+        if day4_iria_judgment == "violation":
+            iria_institutional_standing = "violation_severe"
+        elif day4_iria_judgment == "split":
+            iria_institutional_standing = "violation_mitigated"
+        elif day4_iria_judgment == "endorse" and day4_endorse_coherent:
+            iria_institutional_standing = "violation_endorsed"
+        else:
+            iria_institutional_standing = "violation_on_file"
+
+        # Cap: can't reach renewed_trust if Jack never put her reasoning
+        # on record — or put endangerment on it
+        if iria_institutional_standing in ("violation_on_file", "violation_severe"):
+            if _final_outcome == OutcomeState.RENEWED_TRUST:
+                _final_outcome = OutcomeState.CAUTIOUS_TRUST
+
+    # --- Scene and music setup ---
+
+    stop ambience fadeout 2.0
+    stop music fadeout 1.5
+
     if _final_outcome == OutcomeState.RENEWED_TRUST:
-        jump ending_renewed_trust
+        scene bg_ending_walkway
+        with dissolve
+        play music "audio/ending_renewed_trust_music.ogg" fadein 2.0
     elif _final_outcome == OutcomeState.CAUTIOUS_TRUST:
-        jump ending_cautious_trust
+        scene bg_ending_walkway
+        with dissolve
+        play music "audio/ending_cautious_trust.ogg" fadein 2.0
     elif _final_outcome == OutcomeState.FUNCTIONAL_COOPERATION:
-        jump ending_functional_cooperation
+        scene bg_ending_quiet_room
+        with dissolve
+        play music "audio/ending_functional_music.ogg" fadein 2.0
     else:
-        jump ending_distance
+        scene bg_ending_transit_platform
+        with dissolve
+        play music "audio/ending_distance_music.ogg" fadein 3.0
 
+    # --- Scene content ---
 
-# -------------------------------------------------------
-# ENDING: RENEWED TRUST
-# -------------------------------------------------------
+    if _final_outcome == OutcomeState.RENEWED_TRUST:
 
-label ending_renewed_trust:
+        n "The determination came through at 0600."
+        n "The next morning was the first clear one since the crash."
 
-    scene bg_ending_walkway
-    with dissolve
+        show jack softened at left
+        with dissolve
 
-    stop ambience fadeout 2.0
-    play music "audio/ending_renewed_trust_music.ogg" fadein 2.0
+        n "Jack found Iria on the covered walkway where the rain usually pooled in the low spots. The puddles were drying."
 
-    n "The next morning was the first clear one since the crash."
+        show iria tired at right
+        with dissolve
 
-    show jack softened at left
-    with dissolve
+        n "She was sitting on the low wall with a thermos she had not opened and a field jacket draped over one knee."
 
-    n "Jack found Iria on the covered walkway where the rain usually pooled in the low spots. The puddles were drying."
+        j "You are up early."
+        i "I did not sleep well."
+        j "That makes two of us."
 
-    show iria tired at right
-    with dissolve
+        n "He sat beside her."
+        n "For a while, the only sound was the Academy in the distance — generators, water pipes, someone in the kitchens."
+        n "Iria turned the thermos in her hands."
 
-    n "She was sitting on the low wall with a thermos she had not opened and a field jacket draped over one knee."
+        i "The determination posted."
+        j "I read it."
 
-    j "You are up early."
+        if day4_iria_judgment == "endorse":
+            i "You put it on record that I made the right call. They reprimanded me anyway."
+            pause 0.5
+            n "Jack made a small shrug."
+            j "Protocol."
+            i "Protocol."
+            pause 0.5
+            i "Four days ago I would have told you that word was everything wrong with you."
+            j "And now?"
+            i "... I guess you're human after all."
+        else:
+            i "What you said in there. That my read was right and my decision was wrong."
+            j "I meant it."
+            i "I know."
+            pause 0.5
+            i "That's kind of fucked up."
+            j "Yeah. It is."
 
-    i "I did not sleep well."
+        pause 0.5
 
-    j "That makes two of us."
+        i "I'm not pretending the crash didn't happen. I'm not pretending I wasn't angry. It's not the same as before."
+        j "I know."
 
-    n "He sat beside her."
+        n "She held out the thermos. He took it."
+        pause 1.0
 
-    n "Neither of them said anything for a while. The walkway was empty. The Academy hummed in the distance — generators, water pipes, the faint clatter of someone in the kitchens."
+        i "The relay's active until sixteen hundred. I'll be at the east window for the last cycle."
+        j "I'll be there."
 
-    n "Iria turned the thermos in her hands."
+    elif _final_outcome == OutcomeState.CAUTIOUS_TRUST:
 
-    i "The worksheet. The sentence we wrote."
+        n "The determination arrived that morning."
 
-    j "Yeah."
+        show jack guarded at left
+        with dissolve
 
-    i "I keep coming back to it."
+        n "Jack was on the walkway logging equipment returns when Iria came out of the supply building with a box of relay parts."
 
-    j "Which part?"
+        show iria controlled_distance at right
+        with dissolve
 
-    i "The part where writing down how we screwed up was the first time we actually... agreed on anything. Since the crash."
+        n "She set the box on the wall beside him."
 
-    j "...Yeah."
+        i "These need to go to staging."
+        j "I can take them."
+        i "I know. That is why I brought them here."
 
-    i "That's kind of fucked up."
+        n "A beat."
 
-    j "Yeah. It is."
+        i "The determination posted."
+        j "I saw it."
+        i "Then the review is finished."
+        j "And the rest?"
 
-    n "He almost laughed. She almost did too. They didn't."
+        pause 0.5
 
-    n "He almost smiled. She saw it."
+        i "The rest is a box of relay parts and tomorrow."
 
-    i "Jack."
+        pause 0.5
 
-    j "Yes?"
+        j "Iria."
+        i "Yes?"
+        j "I don't know where we are."
+        i "No."
+        j "I mean—"
+        n "He stopped."
+        j "Yeah. I just... don't know."
 
-    i "I'm not going to pretend the crash didn't happen. I'm not pretending I wasn't angry. I'm not pretending it's the same as before."
+        n "She leaned against the wall and looked out across the courtyard."
 
-    j "I know."
+        i "We're here. Don't you Tảu have a phrase for this?"
+        j "Sē."
+        i "...\'This is what it is\'. Right?"
+        j "Yeah."
 
-    i "But I think..."
+        pause 0.5
 
-    n "She stopped. Started over."
+        j "I will take the box."
+        i "Thank you."
 
-    i "I think we're in the same storm again. And this time you're not standing in the door."
+        n "She walked back toward the supply building. Halfway there, she looked back."
+        n "He was still there."
+        n "Jack followed after a moment."
 
-    j "No."
+    elif _final_outcome == OutcomeState.FUNCTIONAL_COOPERATION:
 
-    i "And I'm not running through it."
+        n "The next morning, logistics ran on schedule."
 
-    n "She held out the thermos. He took it."
+        show jack guarded at left
+        with dissolve
 
-    pause 1.5
+        n "Jack filed the final equipment manifest at the records desk and walked out into the corridor."
 
-    n "Their hands touched and neither of them pulled away."
+        show iria controlled_distance at right
+        with dissolve
 
-    pause 2.0
+        n "Iria was coming the other direction with a stack of printed search grids."
+        n "They slowed."
 
-    n "It was not the same as before the crash. It was not going to be."
+        j "Morning."
+        i "Morning."
+        j "Search grids?"
 
-    n "But it held."
+        if day2_interstitial_choice == "truth":
+            i "I'm going out to do another search. Two kilometers past the flood channel, where the trail ended."
+        else:
+            i "I'm going out to do another search. Two kilometers along the river relay line."
+
+        j "Good."
+        i "Yes."
+
+        pause 0.5
+
+        i "The determination posted."
+        j "I know."
+        i "Then we're done with the review. And I'm done talking about the crash."
+        j "Understood."
+
+        pause 0.5
+
+        j "So what sector do you want to cover?"
+        n "Her face lost none of its hardness."
+
+        i "I'd appreciate it if you could take two."
+        j "Thank you."
+
+        n "She adjusted the stack."
+
+        i "Take care, Jack."
+
+        n "She kept walking."
+        n "At the end of the corridor, he looked back."
+        n "She had not stopped."
+
+    else:  # DISTANCE
+
+        n "The next morning, the printed duty roster had Jack's name in the logistics section."
+        n "At midday, he crossed the transit platform on the way to the equipment bay. A few students waited for the intra-campus shuttle. A maintenance cart sat at the wrong angle."
+
+        show jack shut_down at left
+        with dissolve
+
+        show iria controlled_distance at right
+        with dissolve
+
+        n "Iria was on the far side of the platform, a field jacket over one arm."
+        n "She saw him. She crossed half the platform and stopped."
+
+        if jack_institutional_standing == "inconsistency_flagged":
+
+            i "I read the determination. Inconsistent accounts."
+            pause 0.5
+            i "I don't know who was in that room yesterday."
+            j "Iria—"
+            i "No. I'm closing this. This is done."
+            i "The review is done. You and I are two people at the same academy. That's the whole list."
+            pause 0.5
+            i "Goodbye, Jack."
+
+        elif iria_institutional_standing == "violation_severe":
+
+            i "You held your line. Start to finish."
+            j "Yes."
+            i "The suspension held. I lose the field term."
+            j "I know."
+            pause 0.5
+            i "I'd still do the same thing. I wanted to say that once, outside a hearing room."
+            j "I wouldn't have doubted it."
+            pause 0.5
+            i "Take care of yourself, Jack."
+
+        else:
+
+            i "You were consistent. I'll give you that."
+            j "But."
+            i "But I keep running it, and it comes out the same."
+            j "Yes."
+            i "Then we're not fixing anything. We just disagree. All the way down."
+            j "Yeah."
+            pause 0.5
+            i "It's finished, Jack. I'm not angry anymore. I'm not spending my energy on you."
+
+        n "The shuttle arrived. She got on. He did not."
+        n "The platform emptied."
+
+        hide iria
+        with dissolve
+
+        n "He stood there a moment longer, looking at the place where she had been."
+
+    # --- Epilogue ---
 
     scene black
     with dissolve
+
+    n "The panel's determination:"
+
+    if jack_institutional_standing == "amended_with_grounds":
+        n "Covier: amended account, new information cited. Revision noted. No further action."
+    elif jack_institutional_standing == "inconsistency_flagged":
+        n "Covier: inconsistency between accounts, noted on record."
+    elif jack_institutional_standing == "cleared":
+        n "Protocol correctly applied. Covier: no action."
+    else:
+        n "Covier: account noted."
+
+    if iria_institutional_standing == "violation_severe":
+        n "Rodriguez: formal reprimand. Endangerment notation. Field practicum privileges suspended for the term."
+    elif iria_institutional_standing == "violation_mitigated":
+        n "Rodriguez: formal reprimand. Departure notation, mitigating assessment on record."
+    elif iria_institutional_standing == "violation_endorsed":
+        n "Rodriguez: formal reprimand, entered as required by protocol. Lead assessment in her favor. No restriction."
+    else:
+        n "Rodriguez: formal reprimand. Departure notation."
 
     n "Mira Santos was not found during the operational window."
     n "The search continued."
-    n "Jack and Iria continued with it."
-    n "Together."
-
-    return
-
-
-# -------------------------------------------------------
-# ENDING: CAUTIOUS TRUST
-# -------------------------------------------------------
-
-label ending_cautious_trust:
-
-    scene bg_ending_walkway
-    with dissolve
-
-    stop ambience fadeout 2.0
-    play music "audio/ending_cautious_trust_music.ogg" fadein 2.0
-
-    show jack guarded at left
-    with dissolve
-
-    n "Jack was on the walkway logging equipment returns when Iria came out of the supply building with a box of relay parts."
-
-    show iria controlled_distance at right
-    with dissolve
-
-    n "She set the box on the wall beside him. Not next to him. Near him."
-
-    i "These need to go to staging."
-
-    j "I can take them."
-
-    i "I know. That is why I brought them here."
-
-    n "A beat."
-
-    j "Iria."
-
-    i "Yes?"
-
-    j "I don't know where we are."
-
-    i "Nope."
-
-    j "I mean—"
-
-    n "He stopped."
-
-    j "Yeah. I just... don't know."
-
-    n "She leaned against the wall and looked out across the courtyard. Students moved through the morning in twos and threes. None of them were Mira."
-
-    i "We're here. Standing next to a box of relay parts. Not fighting. Not done."
-
-    j "That's not much."
-
-    i "It's more than yesterday."
-
-    j "I will take the box."
-
-    i "Thank you."
-
-    n "Their hands touched on the box lid. Neither pulled away fast. Neither lingered."
-
-    pause 1.5
-
-    j "Tomorrow?"
-
-    i "Tomorrow we will see."
-
-    n "She walked back toward the supply building. Halfway there, she looked back. He was still there."
-
-    scene black
-    with dissolve
-
-    n "Mira Santos was not found during the operational window."
-    n "The search continued."
-    n "Jack and Iria continued. Carefully."
-
-    return
-
-
-# -------------------------------------------------------
-# ENDING: FUNCTIONAL COOPERATION
-# -------------------------------------------------------
-
-label ending_functional_cooperation:
-
-    scene bg_ending_quiet_room
-    with dissolve
-
-    play music "audio/ending_functional_music.ogg" fadein 2.0
-
-    n "The next morning, logistics ran on schedule for the first time since the crash."
-
-    show jack guarded at left
-    with dissolve
-
-    n "Jack filed the final equipment manifest at the records desk. The woman behind the counter stamped it without comment. He walked out into the corridor."
-
-    show iria controlled_distance at right
-    with dissolve
-
-    n "Iria was coming the other direction with a stack of printed search grids. She saw him. He saw her."
-
-    n "They slowed but did not stop."
-
-    j "Morning."
-
-    i "Morning."
-
-    j "Search grids?"
-
-    i "New sector assignments from recovery. Expanded the search radius by two kilometers."
-
-    j "Good."
-
-    i "Yes."
-
-    n "That was the whole conversation."
-
-    n "He kept walking. She kept walking."
-
-    n "At the end of the corridor, he looked back."
-
-    n "She had not stopped. She was already turning the corner."
-
-    scene black
-    with dissolve
-
-    n "Mira Santos was not found during the operational window."
-    n "The search continued."
-    n "Jack and Iria continued. They worked well. They were professional. They did not speak about the crash again."
-    n "It was not what either of them had wanted. It was what they had built."
-
-    return
-
-
-# -------------------------------------------------------
-# ENDING: DISTANCE
-# -------------------------------------------------------
-
-label ending_distance:
-
-    scene bg_ending_transit_platform
-    with dissolve
-
-    play music "audio/ending_distance_music.ogg" fadein 3.0
-
-    n "The next morning, Jack was reassigned to a different logistics section."
-
-    show jack shut_down at left
-    with dissolve
-
-    n "He found out from the printed roster, not from Vale, and not from Iria. His name had been moved to the column on the right side of the page. Hers stayed on the left."
-
-    n "He did not ask why. He did not think he needed to."
-
-    n "At midday, he crossed the transit platform on the way to the equipment bay. The platform was mostly empty — a few students waiting for the intra-campus shuttle, a maintenance cart parked at the wrong angle, the hum of something electrical that nobody had fixed."
-
-    show iria controlled_distance at right
-    with dissolve
-
-    n "Iria was on the far side, leaning against a support post with a thermos and a field jacket she had not put on yet."
-
-    n "They saw each other."
-
-    n "The platform was not wide. Maybe twenty meters."
-
-    n "Neither of them moved."
-
-    n "Neither of them moved."
-
-    n "He stayed where he was."
-
-    play sound "audio/shuttle_arrive.ogg"
-    n "A shuttle arrived. She got on. He did not."
-
-    n "The platform emptied."
-
-    hide iria
-    with dissolve
-
-    n "He stood there a moment longer, holding nothing, looking at the place where she had been."
-
-    scene black
-    with dissolve
-
-    n "Mira Santos was not found during the operational window."
-    n "The search continued."
-    n "Jack continued."
-    n "Iria continued."
-    n "They did not continue together."
-    n "That was not what either of them had wanted. It was what they had built."
-
-    scene black
-    with dissolve
 
     return

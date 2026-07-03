@@ -87,7 +87,9 @@ define gui.title_text_size = 75
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-define gui.main_menu_background = "gui/main_menu.png"
+## Main menu uses the cover art, cropped to 16:9 (keeps title and faces,
+## trims sky above and foreground below) and scaled to the 1920x1080 gui.
+define gui.main_menu_background = Transform("images/cover_art.png", crop=(0, 80, 1402, 788), xysize=(1920, 1080))
 define gui.game_menu_background = "gui/game_menu.png"
 
 

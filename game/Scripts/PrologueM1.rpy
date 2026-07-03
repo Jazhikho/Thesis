@@ -11,13 +11,12 @@ label prologue_m1:
         iria_state.boundary_respect = 0.7
         iria_state.motive_intelligibility = 0.5
         iria_state.shared_reality = 0.75
-        iria_state.outcome_state = OutcomeState.RENEWED_TRUST
         iria_state.condition_band = "healthy"
 
     scene black
     play ambience "audio/rain_far.ogg" fadein 2.0
 
-    n "The rains of Paradise's equitorial jungle were an entity unto themselves."
+    n "The rains of Paradise's equatorial jungle were an entity unto themselves."
     n "Like a curtain drawn across the sky, they would gather in wait, watching the world below."
     n "The jungle itself was a living thing, a vast organism that breathed and moved and changed with the seasons."
     n "A misstep could always lead to disaster - could lead to being swallowed whole by the jungle."
@@ -35,6 +34,7 @@ label prologue_m1:
 
     show jack neutral at left
     show iria neutral at right
+    with dissolve
 
     i "They're staring."
 
@@ -54,32 +54,33 @@ label prologue_m1:
             i "Maybe they're just stupid."
             j "Iria."
             show iria neutral
-            $ interpret_action("iria", "prologue_tone_dense", action_tags=["rupture_neglect"], context_tags=["low_stakes"])
+            $ adjust_relationship_axes("iria", trust=-0.02, warmth=-0.03, shared_reality=-0.01)
         "Maybe they think we're a couple.":
             $ prologue_tone = "tease"
             j "Maybe they think we're a couple."
             i "That's not a thing."
             j "Oh?"
             show iria happy
-            $ interpret_action("iria", "prologue_tone_tease", action_tags=["care_maintenance"], context_tags=["low_stakes"])
+            $ adjust_relationship_axes("iria", trust=0.02, warmth=0.03)
         "Maybe I got something on my face?":
             $ prologue_tone = "deflect"
             j "Maybe I got something on my face?"
             show iria neutral
             i "What?"
             j "I don't know. Maybe it's just a coincidence."
-            $ interpret_action("iria", "prologue_tone_deflect", action_tags=["repair_time_space"], context_tags=["low_stakes"])
+            $ adjust_relationship_axes("iria", boundary_respect=0.01)
         "It's not often they see their sempais outside of class.":
             $ prologue_tone = "direct"
             j "It's not often they see their sempais outside of class."
             show iria neutral
             i "Huh. I guess that makes sense."
-            $ interpret_action("iria", "prologue_tone_direct", action_tags=["care_maintenance"], context_tags=["low_stakes"])
+            $ adjust_relationship_axes("iria", trust=0.02, warmth=0.03)
 
     n "With a shrug, she looked out the window."
 
     show mira neutral at center
     show iria neutral
+    with dissolve
 
     mira "For the record, if this was a date, I win the pool."
 
@@ -106,15 +107,13 @@ label prologue_m1:
 
     j "Santos."
 
-    n "He didn't raise his voice. He didn't have to. Jack's shoulders were always set against an invisible burden, like he'd been born bracing against wind."
-    n "His cloak of duty hung around him, a second skin. A natural leader, however reluctantly."
-
     show mira annoyed
     mira "Yes, sir."
 
     n "She clipped it back in."
 
     hide mira
+    with dissolve
 
     i "And there it is..."
 
@@ -128,6 +127,8 @@ label prologue_m1:
 
     n "The pilot's voice crackled overhead, chopped thin by old speakers."
 
+    play sound "audio/radio_crackle.ogg" volume 0.4
+
     pilot "Approaching outer route marker seven. Weather cell has shifted east. We'll be taking the lower corridor."
     pilot "Remain seated and keep harnesses secured."
 
@@ -136,6 +137,7 @@ label prologue_m1:
 
     show jack neutral at left
     show iria neutral at right
+    with dissolve
 
     n "Beyond the glass, Paradise darkened by degrees."
     n "Not night. Not yet. Just cloud mass folding over the distant lights of the city, blue-white towers shrinking behind curtains of rain."
@@ -143,23 +145,25 @@ label prologue_m1:
 
     j "Better safe than sorry, right?"
 
-    i "Please. Gag me with a spoon."
+    i "Peddle your bullshit somewhere else."
 
     pause 0.5
 
     show mira neutral
+    with dissolve
 
     mira "You think they'll cancel tomorrow's field block?"
 
     i "Not unless the relay tower falls over. And even then they'd make us write about resilience."
 
-    mira "Would Professor Cooper really do that?"
+    mira "Would they really make us write reflections?"
 
-    i "Pfft. Try three reflections and a journaling exercise."
+    i "Pfft. Three reflections and a journaling exercise."
 
     hide mira
+    with dissolve
 
-    j "She'd be right to."
+    j "The point stands."
 
     i "God, you're such a narc."
 
@@ -167,15 +171,20 @@ label prologue_m1:
 
     i "There really isn't."
 
+    play sound "audio/radio_crackle.ogg" volume 0.5
     play sound "audio/alarm_soft.ogg"
 
     pilot "Correction. Turbulence front ahead."
     pilot "All students, eyes forward. No movement unless instructed."
 
+    stop music fadeout 0.8
+    stop ambience fadeout 1.0
+
     with vpunch
     n "The skimmer shuddered."
     with vpunch
     n "One bounce. Then another, harder, the hull giving a metallic groan that ran under their feet."
+    with vpunch
 
     show iria wary
     show jack wary
@@ -185,6 +194,8 @@ label prologue_m1:
     j "No."
 
     play sound "audio/turbulence_hit.ogg"
+    hide jack
+    hide iria
     scene bg_skimmer_tilt
     with vpunch
 
@@ -200,6 +211,7 @@ label prologue_m1:
 
     scene black
     with vpunch
+    stop ambience fadeout 0.3
     play ambience "audio/ringing.ogg"
 
     pause 3.0
@@ -218,35 +230,43 @@ label prologue_m1:
     n "Someone was crying quietly like they were trying not to get in trouble for it."
 
     show jack hurt at left
+    with dissolve
 
     j "Iria?"
 
     show iria hurt at right
+    with dissolve
 
     i "Not dead."
 
-    n "But certainly shaken."
+    n "Her voice came out flat."
 
-    n "Rattled, Jack looked around the cabin. It was hard to see anything in the dark, but he could make out the forms of the other students in their seats, still strapped in."
-    n "Then, with a flash of lightning, he saw that part of the cabin had been torn away, and beyond it, the jungle was visible in the distance."
+    n "Jack looked around the cabin. Emergency strips turned faces into silhouettes. Forms still strapped in their seats."
+    show impact_flash
+    with Dissolve(0.04)
+    hide impact_flash
+    with Dissolve(0.12)
+    n "Lightning found the rear of the hull — a torn gash, jungle beyond, rain cutting horizontal through the opening."
 
     menu:
         "Secure the pilot":
             $ prologue_action = "secure_pilot"
-            j "Check the others, I'm going to check the pilot."
-            i "Yeah, I'm fine, nothing broken."
-            j "I... I could see you're ok, I meant —"
+            j "Check the others. I'm going for the pilot."
+            i "Yeah, I'm fine. Nothing broken."
+            j "I can see that. I meant —"
             i "— Just go."
             n "After a beat, Jack moved toward the front of the cabin, but stopped - the door was jammed shut."
-            n "Making a quick decision, Jack moved through the open hatch, and disappeared into the rain filled darkness."
+            n "Making a quick decision, Jack moved through the open hatch, and disappeared into the rain-filled darkness."
             hide jack
-            $ interpret_action("iria", "prologue_priority_pilot", action_tags=["care_maintenance"], context_tags=["high_effort", "costly"])
+            with dissolve
+            $ adjust_relationship_axes("iria", trust=0.03, warmth=0.04)
         "Check the outside for survivors":
             $ prologue_action = "check_outside"
-            n "Jack moved through the open hatch, and disappeared into the rain filled darkness."
+            n "Jack moved through the open hatch, and disappeared into the rain-filled darkness."
             hide jack
+            with dissolve
             i "Ugh. Typical."
-            $ interpret_action("iria", "prologue_priority_cabin", action_tags=["rupture_neglect"], context_tags=["low_stakes"])
+            $ adjust_relationship_axes("iria", trust=-0.04, warmth=-0.04, motive_intelligibility=-0.03)
 
     n "She untangled her harness and began to call out to the others."
     i "Sound off if you can answer."
@@ -254,9 +274,10 @@ label prologue_m1:
     n "Jack returned as Iria was finishing her count."
 
     show jack neutral at left
+    with dissolve
     j "Everyone stay inside the transport. Do not move away from the crash site."
     j "Storm interference is severe, the beacon may not hold, and recovery will be tracking the hull. We stay together. We stay visible. Nobody leaves this cabin."
-    n "He turned to Iria, seeing a look of concern on her face."
+    n "He turned to Iria. Her jaw was tight. Her eyes were already on the breach."
 
     j "Headcount?"
 
@@ -281,7 +302,8 @@ label prologue_m1:
     n "Iria tried to move toward the breach. Jack stepped in front of it."
 
     show jack guarded
-    pause 2.0
+    show iria cold
+    pause 1.0
 
     j "Nobody leaves the cabin."
 
@@ -289,7 +311,7 @@ label prologue_m1:
 
     i "She is out there."
 
-    j "There was no sign of her. The jungle is not a place to go wandering, even if there wasn't a storm."
+    j "There was no sign of her. The jungle is not a place to go wandering, even without a storm."
 
     show iria angry
 
@@ -301,7 +323,7 @@ label prologue_m1:
 
     j "I'm being rational."
 
-    i "Oh, *I'm* being irrational?"
+    i "Oh, {i}I'm{/i} being irrational?"
 
     show jack annoyed
 
@@ -323,7 +345,7 @@ label prologue_m1:
 
     j "I know the terrain. I had a purpose. I —"
 
-    i "— And *I* have a purpose. Mira is out there."
+    i "— And {i}I{/i} have a purpose. Mira is out there."
 
     j "We have injured people —"
 
@@ -349,44 +371,53 @@ label prologue_m1:
 
     i "— You've got one second."
 
+    # The rupture itself costs the relationship on every path. This is the
+    # value-conflict event — public, heated, unresolved. The menu below tones
+    # severity; it does not decide whether damage happened.
+    $ adjust_relationship_axes("iria", trust=-0.05, warmth=-0.08, motive_intelligibility=-0.06, shared_reality=-0.14)
+
     menu:
         "Try to calm her and think of a plan":
             $ rupture_tone = "calm"
             j "Just— wait. One minute. Let me think of something."
             i "One second's up."
             j "I know she is out there. I'm trying to—"
-            i "—You stay and try, I'll *do.*"
+            i "—You stay and try, I'll {i}do{/i}."
             n "Iria moved past him, her eyes hard."
             hide iria
-            $ interpret_action("iria", "prologue_rupture_calm", action_tags=["repair_boundary_renegotiation"], context_tags=["high_effort"])
+            with dissolve
+            $ adjust_relationship_axes("iria", trust=0.02, boundary_respect=0.04)
         "Make it an order":
             $ rupture_tone = "order"
             j "I said no."
+            play sound "audio/punch.ogg"
             show impact_flash
             with Dissolve(0.02)
             show jack hurt at hit_left
             with hpunch
             hide impact_flash
             with Dissolve(0.08)
-            i "You're not the boss of me, Jack. You are not my *anything*."
+            i "You're not the boss of me, Jack. You are not my {i}anything{/i}."
             hide iria
-            $ interpret_action("iria", "prologue_rupture_order", action_tags=["rupture_boundary"], context_tags=["high_impact", "public"])
+            with dissolve
+            $ adjust_relationship_axes("iria", trust=-0.07, warmth=-0.05, boundary_respect=-0.12, shared_reality=-0.04)
         "Drop formality and plead":
             $ rupture_tone = "plead"
             show jack neutral
             j "Iria, please don't."
             show iria neutral
             n "She hesitated for one visible second. Then she hardened again."
-            $ interpret_action("iria", "prologue_rupture_plead", action_tags=["care_maintenance"], context_tags=["high_effort", "costly"])
+            $ adjust_relationship_axes("iria", trust=0.02, warmth=0.04)
             show iria angry
             i "You stay, then. Keep them together. Keep them alive. Do the thing you're good at."
-            with move
             hide iria
+            with dissolve
         "Move":
             $ rupture_tone = "move"
             n "Jack silently moved to the side, allowing Iria to pass."
             hide iria
-            $ interpret_action("iria", "prologue_rupture_move", action_tags=["rupture_boundary"], context_tags=["high_impact", "public"])
+            with dissolve
+            $ adjust_relationship_axes("iria", trust=0.06, warmth=-0.04, boundary_respect=0.1, shared_reality=-0.02)
 
     play sound "audio/hatch_forced.ogg"
 
@@ -396,11 +427,13 @@ label prologue_m1:
     with dissolve
 
     show jack hurt at left
+    with dissolve
 
     j "Iria!"
 
     pause 3.0
 
+    play sound "audio/rain_far.ogg" volume 0.4
     n "Jack stared into the opening one beat too long. Then someone behind him cried out in pain."
 
     scene bg_crash_interior_dark

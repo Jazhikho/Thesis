@@ -8,7 +8,7 @@
   - Removed the `Development Build` label from the start menu.
   - Added itch project metadata for `jazhikho/what-we-left-there`.
   - Excluded source docs, `.docx` files, and generated distribution folders from release packages.
-  - Restored or added loadable audio cues required by scripted scenes: records/hangar ambience, radio crackle, crisis underscore, chair scrape, shuttle arrival, warning alarm, and post-crash ringing.
+  - Restored or added loadable audio cues required by scripted scenes: records/hangar ambience, radio crackle, cautious-trust ending music, chair scrape, shuttle arrival, warning alarm, and post-crash ringing.
   - Added a minimal relationship runtime compatibility layer so story calls to `interpret_action`, `ensure_relationship_state`, and outcome resolution no longer crash after the prototype relationship source files were orphaned.
   - Added dedicated ending background art for all final outcome scenes.
   - Added `game/images/bg_ending_walkway.png` for the renewed trust and cautious trust endings: first clear morning on the covered walkway, drying post-rain puddles, open composition for character sprites.
@@ -17,6 +17,13 @@
   - Updated `SceneDefinitions.rpy` so ending backgrounds use the dedicated art instead of placeholder aliases.
   - Synced `game/options.rpy` version to `1.0`.
   - Removed null-byte padding from `Day1Briefing.rpy` so the briefing scene can return cleanly into the later story sequence.
+  - Updated `Day4Hearing.rpy` so the formal review responds to the specific Day 1 briefing record, including generous, defer, shared-split, contained, procedural, and uncertainty subpaths.
+  - Filled incomplete uncertainty-branch dialogue in the hearing.
+  - Removed narrative glosses and recap summaries from `Day4Hearing.rpy` and `Endings.rpy`; relationship outcomes are carried by dialogue, blocking, records, and visible behavior.
+  - Regenerated `Docs/What_We_Left_There_Master_Script.docx` and `Docs/What_We_Left_There_Master_Script_Updated.docx` from the current Ren'Py source scripts, including a story-flow chart from `Docs/BranchMap.md`.
+  - Updated `Docs/GDD.md` and `Docs/WhatWeLeftThereGDD.docx` to reflect the current release implementation, source-of-truth scripts, release targets, and mechanical MVP.
+  - Replaced obsolete `im.Crop` / `im.Scale` main-menu background code with a `Transform` crop/scale so Ren'Py lint is clean.
+  - Replaced the static credits cards with a timed scrolling credit roll over `audio/end_credits.ogg`.
 
 ## 1.1.0.0
 

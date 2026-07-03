@@ -10,10 +10,9 @@ label day1_morning:
     with dissolve
 
     stop ambience fadeout 2.0
-    play ambience "audio/rain_far.ogg" fadein 3.0
     play music "audio/day1_morning_music.ogg" fadein 3.0
 
-    n "Early morning. The infirmary overflow corridor smelled like antiseptic and something electrical that had burned hours ago and nobody had found yet."
+    n "The infirmary overflow corridor smelled like antiseptic and something electrical that had burned hours ago and nobody had found yet."
     n "Students from the crash were on cots along the far wall. Some sleeping. Some not."
 
     show jack tired at left
@@ -26,10 +25,11 @@ label day1_morning:
     with dissolve
 
     n "Asuka Creed came down the corridor too fast for the hour. Jacket over one shoulder, hair pulled back badly."
-
-    with vpunch
-
+    n "Abruptly she hugged Jack wordlessly, holding him wordlessly. He returned the hug, and then let her go as she stepped back."
     n "She dropped into the chair beside him hard enough to rattle the clipboard off his knee, caught it before it hit the floor, and shoved it back."
+
+    play sound "audio/chair_scrape.ogg" volume 0.7
+    with hpunch
 
     asuka "Aniki."
 
@@ -66,7 +66,7 @@ label day1_morning:
         asuka "...What happened to your face?"
         j "Nothing."
         show asuka annoyed
-        asuka "I'm gonna —"
+        asuka "I'm gonna get that B—"
         j "Asuka."
         asuka "She —"
         j "Please drop it."
@@ -82,7 +82,7 @@ label day1_morning:
 
     n "Asuka went quiet."
 
-    pause 1.5
+    pause 2.0
 
     asuka "She was in my practicum group. Field practicum, last term."
     asuka "She'd show up with better notes than anyone and spend the whole session talking when she shoulda been listening, and her write-up would still be the best one, and it was so —"
@@ -113,44 +113,51 @@ label day1_morning:
 
     n "Asuka looked at the cots. The students on them."
 
-    asuka "She really just left."
+    asuka "...maybe if you'd gone with her, ya know?"
 
     menu:
-        "\"She went for Mira.\"":
+        "\"... would that have made a difference?\"":
+            $ day1_morning_jack_response_1 = "doubt"
+            show jack sad
+            j "... would that have made a difference?"
+            asuka "Well, you kinda grew up here, ne? I mean... maybe... with the two of ya..."
+            n "Jack rubbed his face with one hand without responding."
+            asuka "...I didn't mean -"
+            j "- No, I know... The whole situation is... just..."
+            n "Uncomfortably, Asuka shifted in her seat, looking away."
+            n "Jack looked down at his hands, then briefly shook his head, trying to clear his thoughts."
+            show jack neutral
+        "\"It wouldn't have made a difference.\"":
             $ day1_morning_jack_response_1 = "defensiveness"
-            j "She went for Mira."
+            show jack angry
+            j "It wouldn't have made a difference."
             show asuka neutral
-            asuka "Alone. In the storm."
-            j "Yes."
-            n "Asuka was quiet for a second."
-            asuka "At least she —"
-            n "She stopped herself."
-            asuka "Never mind."
-            j "Yeah."
-        "\"She thought I was wrong.\"":
+            asuka "... you can't know that, aniki..."
+            j "There's no point in hypotheticals."
+            asuka "..."
+            j "Don't."
+            asuka "I didn't say anything."
+            j "You don't have to, I know that look."
+            asuka "Yeah, so what? Still thinking she might be right..."
+            j "That's one opinion."
+            asuka "Not saying you didn't-"
+            j "- Good."
+            n "They sat in uncomfortable silence for a moment."
+            show jack neutral
+        "\"I know what you mean. But that wasn't the right call.\"":
             $ day1_morning_jack_response_1 = "doubling down"
-            j "She thought I was wrong."
-            show asuka neutral
-            asuka "Were ya?"
-            pause 1.0
-            asuka "...Okay."
-            n "She let it sit."
-        "\"What time is the review?\"":
+            show jack neutral
+            j "I know what you mean. But that wasn't the right call."
+            asuka "If you say so, aniki..."
+            n "Jack shrugged. There wasn't much more to say."
+        "Say nothing":
             $ day1_morning_jack_response_1 = "shutting down"
-            j "What time is the review?"
-            show asuka annoyed
-            asuka "Mid-morning. Vale's running a preliminary — ya've got time."
-            n "A beat."
-            asuka "That wasn't what I was asking, aniki."
-            j "I know."
-        "Say nothing.":
-            $ day1_morning_jack_response_1 = "shutting down"
+            show jack sad
             j "..."
-            asuka "Aniki."
-            pause 1.5
-            show asuka annoyed
-            asuka "Okay. Fine."
-            n "She let it go. For now."
+            asuka "Aniki, talk to me."
+            j "Nothing to say."
+            asuka "But—"
+            j "I'm not going to talk about this."
 
     show asuka neutral
 
@@ -171,9 +178,9 @@ label day1_morning:
 
     show jack guarded
 
-    j "Aren't you supposed to take my side?"
+    j "I thought you were on my side."
 
-    show asuka annoyed
+    show asuka blunt
 
     asuka "I AM on your side."
 
@@ -194,16 +201,18 @@ label day1_morning:
             asuka "I'm saying maybe ya both were."
             j "That doesn't help."
             asuka "No. Probably not."
-        "\"The cabin was the right call.\"":
+        "\"A little right is not the same as right.\"":
             $ day1_morning_jack_response_2 = "doubling down"
             show jack guarded
-            j "The cabin was the right call."
-            asuka "Sure."
-            j "It was."
+            j "A little right is not the same as right."
+            asuka "Oh come on, aniki."
+            j "Asuka, I wish Iria had found her."
+            pause 1.0
+            j "That still doesn't mean it was the right call."
             asuka "...Sure, aniki."
         "Nothing.":
             $ day1_morning_jack_response_2 = "shutting down"
-            show jack tired
+            show jack shut_down
             j "..."
             show asuka annoyed
             asuka "Jack."
@@ -226,6 +235,7 @@ label day1_morning:
 
     n "She hit his shoulder on the way past. Not hard."
 
+    play sound "audio/punch.ogg" volume 0.3
     with hpunch
 
     asuka "You're so frustrating."
@@ -244,9 +254,5 @@ label day1_morning:
 
     n "She was around the corner before he could answer."
 
-    n "The coffee was cold. The clipboard hadn't changed."
-
     stop music fadeout 3.0
-    stop ambience fadeout 4.0
-
     return

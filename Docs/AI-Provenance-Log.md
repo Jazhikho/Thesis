@@ -16,6 +16,36 @@ Use this log for significant AI-assisted artifacts in this repository.
 
 ## Entries
 
+### 2026-07-03 - Codex
+
+- **Task Purpose:** Prepare version 1 release materials and release builds from the current Ren'Py source-of-truth scripts.
+- **Input Materials Used:** User release request; `CLAUDE.md`; current `game/Scripts/*.rpy`; `game/script.rpy`; `Docs/BranchMap.md`; `Docs/GDD.md`; existing master script and GDD `.docx` files; Ren'Py lint/compile output; pytest output.
+- **AI Produced:** Regenerated both master script `.docx` files from current Ren'Py scripts with a story-flow chart and canonical source appendix; updated `Docs/GDD.md` and `Docs/WhatWeLeftThereGDD.docx`; set release metadata to version 1.0; removed an obsolete GUI image-manipulator warning; converted the credits to a timed scrolling roll over the end credits track; prepared release notes.
+- **Human Actions / Input (Accepted / Rejected / Changed):** User requested source-of-truth document sync, last-minute release checks, clean commit, and Butler upload to itch.io for Windows and Web. Human review and final approval remain pending until release verification.
+- **Validation Method:** Ren'Py lint, Ren'Py compile, Python relationship outcome tests, document structural validation, and release build/upload checks.
+- **Final Approver:** (pending)
+- **Commit Hash:** (pending)
+
+### 2026-07-03 - Codex
+
+- **Task Purpose:** Apply the no-editorial-narration standard to `Endings.rpy` so ending outcomes are shown through dialogue, blocking, documents, and visible behavior.
+- **Input Materials Used:** User follow-up request; `CLAUDE.md`; `game/Scripts/Endings.rpy`; `game/Scripts/Day4Hearing.rpy`; `VERSION.md`; `game/options.rpy`.
+- **AI Produced:** Removed relationship-state summary narration from the ending epilogue; preserved institutional determination and search-status facts; updated version metadata.
+- **Human Actions / Input (Accepted / Rejected / Changed):** User requested the ending be held to the same standards as the Day 4 hearing. Human review, acceptance, rejection, and final approval remain pending.
+- **Validation Method:** Ren'Py validation and Python test suite after edits.
+- **Final Approver:** (pending)
+- **Commit Hash:** (pending)
+
+### 2026-07-03 - Codex
+
+- **Task Purpose:** Check `Day4Hearing.rpy` against `Day1Briefing.rpy` for branch continuity, fill incomplete hearing dialogue, and remove narrative glosses/recaps from the Day 4 hearing scene.
+- **Input Materials Used:** User request; `CLAUDE.md`; `game/Scripts/Day1Briefing.rpy`; `game/Scripts/Day4Hearing.rpy`; `game/Scripts/Day3Evening.rpy`; `game/Scripts/Endings.rpy`; `game/Scripts/SceneDefinitions.rpy`; `VERSION.md`.
+- **AI Produced:** Revised Day 4 hearing dialogue and record checks for Day 1 briefing branches/subchoices; completed incomplete uncertainty-branch dialogue; replaced recap/editorial narration with observable behavior/action and formal hearing questions; updated version metadata.
+- **Human Actions / Input (Accepted / Rejected / Changed):** User requested the consistency check and prose cleanup. Human review, acceptance, rejection, and final approval remain pending.
+- **Validation Method:** Ren'Py validation and Python test suite after edits.
+- **Final Approver:** (pending)
+- **Commit Hash:** (pending)
+
 ### 2026-06-07 - Codex
 
 - **Task Purpose:** Fix release-blocking runtime crashes caused by missing relationship-system API definitions during playthrough.

@@ -144,11 +144,8 @@ game/Scripts/
   Day1Briefing.rpy          — Jack + Iria + Vale (preliminary review)
   Day2Callback.rpy          — Jack + Raven (route hangar, options for the day)
   Day2Interstitial.rpy      — Four repair-strategy paths (truth/care/boundary/silence)
-  Day2SupportPressure.rpy   — Jack + Yuki (records classroom, seminar assignment)
-  Day3Seminar.rpy           — Jack + Iria forced joint worksheet (dramatic hinge)
+  Day3Evening.rpy           — Jack + Yuki (records classroom, evening before hearing)
   Day4Hearing.rpy           — Formal review (NOTE: Cooper role needs correction)
-  Day4CareLabor.rpy         — Quiet repair through action
-  Day4Crisis.rpy            — Late emergency, state-gated crisis variants
   Endings.rpy               — Four stable outcome endings
 
 Docs/
