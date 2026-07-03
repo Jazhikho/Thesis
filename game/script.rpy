@@ -28,6 +28,8 @@ default iria_institutional_standing = ""
 
 label start:
 
+    stop music fadeout 1.0
+
     call prologue_m1 from _call_prologue_m1
     call day1_morning from _call_day1_morning
     call day1_briefing from _call_day1_briefing

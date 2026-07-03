@@ -24,6 +24,10 @@
   - Updated `Docs/GDD.md` and `Docs/WhatWeLeftThereGDD.docx` to reflect the current release implementation, source-of-truth scripts, release targets, and mechanical MVP.
   - Replaced obsolete `im.Crop` / `im.Scale` main-menu background code with a `Transform` crop/scale so Ren'Py lint is clean.
   - Replaced the static credits cards with a timed scrolling credit roll over `audio/end_credits.ogg`.
+  - Added a zoomed-out 16:9 main-menu cover background derived from `cover_art.png`.
+  - Normalized the cautious-trust ending music filename and ending script reference so all four endings load their respective music cues.
+  - Updated rolling credits with Kevin MacLeod music attribution and Freesound CC0 sound credits; synced `Docs/Assets.md`.
+  - Set main-menu music to `ending_functional_music.ogg` and fade it out when a new game starts.
 
 ## 1.1.0.0
 

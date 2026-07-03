@@ -16,11 +16,21 @@ Use this log for significant AI-assisted artifacts in this repository.
 
 ## Entries
 
+### 2026-07-03 - Cursor (Composer)
+
+- **Task Purpose:** Finalize release attribution, main-menu presentation, and audio cue consistency.
+- **Input Materials Used:** User direction on music/sound credits; Kevin MacLeod track list; Freesound CC0 source filenames in `Docs/Assets.md`; existing `game/Scripts/Credits.rpy`, `game/options.rpy`, and `game/script.rpy`.
+- **AI Produced:** Updated rolling credits with Kevin MacLeod and per-creator Freesound CC0 attributions; rebuilt `Docs/Assets.md` attribution tables; set `config.main_menu_music` to `ending_functional_music.ogg`; added `stop music` at `label start`; normalized cautious-trust ending music filename in `Endings.rpy`; main-menu cover art asset reference in `gui.rpy`.
+- **Human Actions / Input (Accepted / Rejected / Changed):** User supplied music and sound credit requirements and requested main-menu music plus fade on game start.
+- **Validation Method:** File review against in-game audio references and credits roll content.
+- **Final Approver:** (pending)
+- **Commit Hash:** (pending)
+
 ### 2026-07-03 - Codex
 
 - **Task Purpose:** Prepare version 1 release materials and release builds from the current Ren'Py source-of-truth scripts.
 - **Input Materials Used:** User release request; `CLAUDE.md`; current `game/Scripts/*.rpy`; `game/script.rpy`; `Docs/BranchMap.md`; `Docs/GDD.md`; existing master script and GDD `.docx` files; Ren'Py lint/compile output; pytest output.
-- **AI Produced:** Regenerated both master script `.docx` files from current Ren'Py scripts with a story-flow chart and canonical source appendix; updated `Docs/GDD.md` and `Docs/WhatWeLeftThereGDD.docx`; set release metadata to version 1.0; removed an obsolete GUI image-manipulator warning; converted the credits to a timed scrolling roll over the end credits track; prepared release notes.
+- **AI Produced:** Regenerated both master script `.docx` files from current Ren'Py scripts with a story-flow chart and canonical source appendix; updated `Docs/GDD.md` and `Docs/WhatWeLeftThereGDD.docx`; set release metadata to version 1.0; removed an obsolete GUI image-manipulator warning; converted the credits to a timed scrolling roll over the end credits track; created a zoomed-out 16:9 main-menu cover background from the existing cover art; normalized cautious-trust ending music filename/script reference; prepared release notes.
 - **Human Actions / Input (Accepted / Rejected / Changed):** User requested source-of-truth document sync, last-minute release checks, clean commit, and Butler upload to itch.io for Windows and Web. Human review and final approval remain pending until release verification.
 - **Validation Method:** Ren'Py lint, Ren'Py compile, Python relationship outcome tests, document structural validation, and release build/upload checks.
 - **Final Approver:** (pending)

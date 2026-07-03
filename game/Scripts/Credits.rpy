@@ -1,7 +1,7 @@
 # Credits.rpy - End credits sequence for What We Left There.
 # Called after endings. Plays audio/end_credits.ogg while credits scroll.
 
-define credits_roll_duration = 72.0
+define credits_roll_duration = 92.0
 
 transform credits_roll(duration=credits_roll_duration):
     ypos config.screen_height + 80
@@ -78,18 +78,18 @@ screen rolling_credits():
 
         use credit_section(
             "GAME DESIGN AND PRODUCTION",
-            [ "Christopher Delgesso" ]
+            [ "Christopher Del Gesso" ]
         )
 
         use credit_section(
             "NARRATIVE DESIGN AND WRITING",
-            [ "Christopher Delgesso" ]
+            [ "Christopher Del Gesso" ]
         )
 
         use credit_section(
             "AI-ASSISTED SCRIPTING AND DEVELOPMENT",
             [
-                "Anthropic Claude",
+                "Anthropic Claude and OpenAI Codex",
                 "Narrative systems, Ren'Py development, and script structure",
             ]
         )
@@ -106,10 +106,9 @@ screen rolling_credits():
         use credit_section(
             "MUSIC",
             [
-                "Prologue, Aftermath, Morning After, Midday",
-                "Renewed Trust, Cautious Trust",
-                "Functional Cooperation, Distance",
-                "End Credits",
+                "Kevin MacLeod",
+                "\"Floating Cities\", \"Lost Frontier\", \"Disquiet\", \"Despair and Triumph\"",
+                "\"Heavy Heart\", \"Leaving Home\", \"Private Reflection\", \"Long Note Three\"",
                 "Adapted by Forgewalker Studios",
             ]
         )
@@ -117,10 +116,17 @@ screen rolling_credits():
         use credit_section(
             "SOUND DESIGN AND AMBIENT AUDIO",
             [
-                "Skimmer Cabin Interior, Distant Rain, Rain on Hull",
-                "Crash Sequence, Turbulence Impact, Emergency Hatch",
-                "Warning Alarm, Institutional Room Tone",
+                "All sounds used under Creative Commons 0 (Freesound.org)",
                 "Adapted by Forgewalker Studios",
+                "audeption — Rain on Hull",
+                "sandermotions — Distant Rain",
+                "mikhalin1992 — Crash Sequence, Turbulence Impact",
+                "ilmari_freesound — Emergency Hatch",
+                "dsg — Warning Alarm",
+                "skrafft — Skimmer Cabin Interior",
+                "xkeril — Institutional Room Tone, Records Room",
+                "blaastaal — Hangar Exterior Ambience",
+                "CaptainYulef — Punch Impact",
             ]
         )
 
@@ -138,11 +144,6 @@ screen rolling_credits():
 
         null height 36
 
-        text "Mira Santos was not found." style "credits_name_text"
-        text "The search continues." style "credits_note_text"
-
-        null height 500
-
 label credits:
 
     $ quick_menu = False
@@ -155,6 +156,7 @@ label credits:
     stop ambience fadeout 1.5
     pause 0.5
     play music "audio/end_credits.ogg" fadein 3.0
+    play sound "audio/rain_far.ogg"
 
     call screen rolling_credits
 

@@ -65,7 +65,7 @@ label endings:
     elif _final_outcome == OutcomeState.CAUTIOUS_TRUST:
         scene bg_ending_walkway
         with dissolve
-        play music "audio/ending_cautious_trust.ogg" fadein 2.0
+        play music "audio/ending_cautious_trust_music.ogg" fadein 2.0
     elif _final_outcome == OutcomeState.FUNCTIONAL_COOPERATION:
         scene bg_ending_quiet_room
         with dissolve
