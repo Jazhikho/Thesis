@@ -29,6 +29,9 @@
 .vscode/
 .idea/
 
+# Local documentation (not versioned in this repo)
+/Docs/
+
 # Build artifacts / Ren'Py distribution outputs
 /Thesis-*-dists/
 /dists/

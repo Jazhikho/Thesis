@@ -298,27 +298,5 @@ label endings:
     scene black
     with dissolve
 
-    n "The panel's determination:"
-
-    if jack_institutional_standing == "amended_with_grounds":
-        n "Covier: amended account, new information cited. Revision noted. No further action."
-    elif jack_institutional_standing == "inconsistency_flagged":
-        n "Covier: inconsistency between accounts, noted on record."
-    elif jack_institutional_standing == "cleared":
-        n "Protocol correctly applied. Covier: no action."
-    else:
-        n "Covier: account noted."
-
-    if iria_institutional_standing == "violation_severe":
-        n "Rodriguez: formal reprimand. Endangerment notation. Field practicum privileges suspended for the term."
-    elif iria_institutional_standing == "violation_mitigated":
-        n "Rodriguez: formal reprimand. Departure notation, mitigating assessment on record."
-    elif iria_institutional_standing == "violation_endorsed":
-        n "Rodriguez: formal reprimand, entered as required by protocol. Lead assessment in her favor. No restriction."
-    else:
-        n "Rodriguez: formal reprimand. Departure notation."
-
-    n "Mira Santos was not found during the operational window."
-    n "The search continued."
-
+    n "Briefly, Jack wondered - if he had made different choices, would he have ended up in the same place?"
     return
