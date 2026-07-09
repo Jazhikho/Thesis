@@ -152,6 +152,6 @@ Docs/
   Character Analysis — What We Left There.md   — Full character profiles (this session)
   GDD.md                                       — System design reference
   CompletionPlan.md                            — Phase plan, dramatic structure
-  What_We_Left_There_Master_Script_Updated.docx — Full script with expanded prologue
+  What_We_Left_There_Master_Script.docx        — Full narrative-form script, generated from game/Scripts/*.rpy
   I. Character Data.docx                       — Universe-wide character backgrounds
 ```

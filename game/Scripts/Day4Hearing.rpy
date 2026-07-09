@@ -18,6 +18,8 @@
 #   6. Closing window; findings; post-hearing residue.
 #
 # Cascading flags read:
+#   day1_command_claim              → consistency check on "who took charge" (Day 1) vs.
+#                                     being addressed as acting lead here
 #   day1_briefing_describe_choice  → consistency gap between Day 1 and hearing
 #   day2_interstitial_choice        → truth path surfaces in the search report
 #   day4_hearing_approach           → Jack's stated intent going in (set Day3Evening)
@@ -439,6 +441,14 @@ label day4_after_cp1_uncertain:
     # --- Beat 4: The panel solicits Jack's judgment of Iria's departure ---
 
     pause 0.5
+
+    if day1_command_claim == "shared":
+        vale "On Day 1, you told this panel that no one specifically took charge at the site. This panel is addressing you today as the acting lead."
+        j "I know."
+        vale "Is that consistent with your account?"
+        j "It's consistent with what happened. I didn't call it that then."
+        $ adjust_relationship_axes("iria", motive_intelligibility=0.02)
+        pause 0.5
 
     vale "Mr. Covier. You were acting section lead at the site. The panel solicits your assessment of Ms. Rodriguez's departure. It will be entered as a factor in the determination."
 

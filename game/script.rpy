@@ -3,6 +3,7 @@
 
 # The game starts here.
 
+default day1_command_claim = ""
 default day1_briefing_describe_choice = ""
 default day1_briefing_generous_leaf = ""
 default day1_briefing_shared_split_stop = ""

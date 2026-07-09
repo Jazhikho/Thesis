@@ -7,6 +7,7 @@
 #   day1_morning_jack_response_1/2 → affect prelude, describe-Iria gating, and "why stand there"
 #
 # New flags set here:
+#   day1_command_claim              → claimed / shared — how Jack answers "Who took charge?"
 #   day1_briefing_describe_choice   → how Jack frames Iria (generous, defer, shared_split,
 #                                     factual, contained, procedural)
 #   day1_briefing_shared_split_stop → stop-reason id (shared_split follow-up and why-stand menu)
@@ -51,8 +52,14 @@ label day1_briefing:
 
     vale "Who took charge?"
 
-    j "I did."
-    
+    menu:
+        "I did.":
+            $ day1_command_claim = "claimed"
+            j "I did."
+        "No one, exactly. We did what needed doing.":
+            $ day1_command_claim = "shared"
+            j "No one, exactly. We did what needed doing."
+
     vale "And then?"
 
     if prologue_action == "check_outside":
