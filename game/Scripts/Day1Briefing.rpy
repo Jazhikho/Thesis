@@ -311,7 +311,7 @@ label day1_briefing:
                 show iria focused
                 i "Then why did you try to stop me?"
                 $ _stop_tier = _shared_split_tier
-                call briefing_stop_reason_menu
+                call briefing_stop_reason_menu from _call_briefing_stop_reason_menu
             elif _shared_split_tier == "skeptical":
                 show iria skeptical
                 if rupture_tone == "order":
@@ -530,7 +530,7 @@ label day1_briefing:
         vale "Then why stand there?"
         n "His hands were flat on the table."
         $ _stop_tier = get_shared_split_iria_response_tier()
-        call briefing_stop_reason_menu
+        call briefing_stop_reason_menu from _call_briefing_stop_reason_menu_1
 
     show iria focused
 
